@@ -122,6 +122,29 @@ footer{padding:48px 0 60px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #E6DCC8;padding-top:28px}
 footer .links{gap:22px}
 
+
+.soon{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--kraft-soft);color:var(--kraft-ink);border:1px solid #E6D3B0;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.members{display:flex;margin:6px 0 16px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:3px solid var(--card);margin-right:-10px;font-size:15px}
+.invite{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1.5px dashed var(--kraft);border-radius:14px;background:var(--cream);margin-top:12px}
+.code{font-family:ui-monospace,'SF Mono',monospace;font-size:20px;letter-spacing:.18em;color:var(--kraft-ink)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.album .cover{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:56px;position:relative;box-shadow:0 20px 40px -28px rgba(74,53,32,.6)}
+.album .cover .play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--amber);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:15px}
+.album h3{font-family:var(--serif);font-weight:400;font-size:21px;margin-top:14px}
+.album p{font-size:14px;color:var(--mute)}
+.chat{background:var(--ink);color:#F4F7EE;border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(27,36,24,.6)}
+.chat .top{display:flex;align-items:center;gap:10px;font-size:14px;opacity:.85;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.bub{max-width:85%;padding:12px 16px;border-radius:18px;margin-top:12px;font-size:15px;line-height:1.45}
+.bub.me{margin-left:auto;background:var(--amber);color:var(--ink);border-bottom-right-radius:6px}
+.bub.ai{background:#2A3626;border-bottom-left-radius:6px}
+.bub.ai ul{margin:8px 0 0;padding-left:18px}
+.why{font-size:12px;opacity:.65;margin-top:8px}
+.chat .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chat .acts span{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+.chat .inp{margin-top:16px;display:flex;justify-content:space-between;align-items:center;background:#2A3626;border-radius:999px;padding:10px 10px 10px 18px;font-size:14px;opacity:.9}
+.chat .inp b{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--ink);display:grid;place-items:center}
+@media (max-width:900px){.shelf{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
   .links{display:none}
   .hero{padding:24px 0 64px}
@@ -152,7 +175,7 @@ footer .links{gap:22px}
 <nav>
   <div class="wrap">
     <a class="logo" href="#"><svg width="30" height="33"><use href="#bag"/></svg>sackerl</a>
-    <div class="links"><a href="#how">How it works</a><a href="#home">Your home</a><a href="#recipes">Recipes</a><a href="#privacy">Privacy</a></div>
+    <div class="links"><a href="#how">How it works</a><a href="#home">Your home</a><a href="#recipes">Recipes</a><a href="#household">Household</a><a href="#assistant">Assistant</a></div>
     <a class="btn btn-primary" href="#join">Get early access</a>
   </div>
 </nav>
@@ -252,11 +275,62 @@ footer .links{gap:22px}
   </div>
 </section>
 
-<section id="privacy">
-  <div class="quote wrap">
-    <span class="eyebrow">Shared, not exposed</span>
-    <blockquote class="serif" style="margin-top:18px">"One list for the whole flat. Everyone sees what's in the fridge — and nobody buys the third jar of mustard."</blockquote>
-    <cite>Households share stock with people they invite. Your receipts and data stay private to your home.</cite>
+<section id="household">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Shared household</span>
+      <h2 class="serif" style="font-size:clamp(34px,4vw,48px);line-height:1.1;margin-top:12px">One kitchen, everyone in the loop.</h2>
+      <p style="color:var(--ink-soft);margin-top:14px;font-size:18px">Invite your partner, kids or flatmates. Everyone sees what's in the fridge — and nobody buys the third jar of mustard.</p>
+      <ul class="ticks">
+        <li>Join with an invite code — both sides approve</li>
+        <li>Shared stock and shopping list, live for everyone</li>
+        <li>Receipts and personal data stay private to your home</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="row-t" style="margin-top:0;font-size:15px">Familie Huber <span>4 members</span></div>
+      <div class="members"><span class="av" style="background:var(--sage-tint)">A</span><span class="av" style="background:var(--amber-soft)">M</span><span class="av" style="background:var(--kraft-soft)">L</span><span class="av" style="background:#E3E8F5">J</span></div>
+      <div class="item"><span class="ic">🛒</span><div><b>Max</b> ticked off Milk<br><small>Shopping list · 2 min ago</small></div></div>
+      <div class="item"><span class="ic">🧊</span><div><b>Lena</b> put Butter in the fridge<br><small>Stock · today</small></div></div>
+      <div class="invite"><div><small style="color:var(--mute)">Invite code</small><div class="code">BAG-7K2Q</div></div><span class="btn btn-ghost" style="min-height:40px;padding:0 16px;font-size:14px">Share</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="collections">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Recipe collections <span class="soon">Coming soon</span></span><h2 class="serif">Share recipes like playlists.</h2><p>Keep your own recipe book, then share private collections with friends — like a playlist, not a feed. Your favourites always rank first in suggestions.</p></div>
+    <div class="shelf">
+      <div class="album"><div class="cover" style="background:#F6E9C9">🥘<span class="play">▶</span></div><h3>Oma's Sunday</h3><p>12 recipes · yours</p></div>
+      <div class="album"><div class="cover" style="background:#E3EFD8">🥗<span class="play">▶</span></div><h3>Weeknight green</h3><p>8 recipes · shared with 3</p></div>
+      <div class="album"><div class="cover" style="background:#F3DFD0">🍜<span class="play">▶</span></div><h3>Sara's comfort bowls</h3><p>15 recipes · from Sara</p></div>
+      <div class="album"><div class="cover" style="background:#E3E8F5">🥐<span class="play">▶</span></div><h3>Slow breakfasts</h3><p>6 recipes · from Jonas</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="assistant" class="warm">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Kitchen assistant <span class="soon">On the roadmap</span></span>
+      <h2 class="serif" style="font-size:clamp(34px,4vw,48px);line-height:1.1;margin-top:12px">Just ask your kitchen.</h2>
+      <p style="color:var(--ink-soft);margin-top:14px;font-size:18px">"Do we have eggs?" "What can I cook tonight?" "What do I need for lasagne?" The assistant answers from your real stock — and suggests only what's missing.</p>
+      <ul class="ticks">
+        <li>Answers from what's actually at home</li>
+        <li>Always shows why it suggests something</li>
+        <li>Nothing is added or bought without your OK</li>
+      </ul>
+    </div>
+    <div class="chat">
+      <div class="top"><svg width="24" height="26"><use href="#bag"/></svg>Sackerl assistant</div>
+      <div class="bub me">I want to make lasagne on Saturday. What do I need?</div>
+      <div class="bub ai">You already have pasta sheets, passata, onions and Bergkäse. You're missing:
+        <ul><li>Minced beef, 500 g</li><li>Milk — yours runs out Thursday</li></ul>
+        <div class="why">Based on your fridge and pantry · updated today</div>
+      </div>
+      <div class="acts"><span>＋ Add both to list</span><span>Use a veggie version</span></div>
+      <div class="inp">Ask about your kitchen…<b>↑</b></div>
+    </div>
   </div>
 </section>
 
