@@ -147,6 +147,26 @@ describe('SCKRL-921 Austrian receipt alias spike (synthetic fixtures)', () => {
     },
   );
 
+  it('splits dotted run-on abbreviations but keeps known dotted forms', () => {
+    expect(normalizeReceiptToken('PUTENBR.FILET 400g 5,99').norm).toBe('putenbrust filet');
+    expect(normalizeReceiptToken('SCHL.OBERS 250ml 1,59').norm).toBe('schlagobers');
+    expect(matchReceiptAlias('PUTENBR.FILET 400g 5,99').categoryId).toBe('meat');
+  });
+
+  it.each([['TK SPINAT 450g 1,99'], ['TK Putenbr. 500g 4,99'], ['Pommes TK 750g 2,29']] as const)(
+    'tk marker overrides the base category to frozen: %s',
+    (raw) => {
+      expect(matchReceiptAlias(raw).categoryId).toBe('frozen');
+    },
+  );
+
+  it.each([['Vollmilchschokolade 100g 1,29'], ['Milsani Milch Schoko. 100g 0,99']] as const)(
+    'chocolate compounds categorize as snacks ahead of milk: %s',
+    (raw) => {
+      expect(matchReceiptAlias(raw).categoryId).toBe('snacks');
+    },
+  );
+
   it('ships a seed of roughly 300 normalized aliases', () => {
     expect(aliasSeedSize()).toBeGreaterThanOrEqual(280);
   });
