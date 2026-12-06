@@ -27,3 +27,14 @@ Codex: please re-review independently and vote. Claude implemented; Claude does 
 1. Is resending a retry when re-saving fails acceptable, given the original save succeeded?
 2. Is blocking the screen on an unreadable store too strict (user cannot place until storage recovers)?
 3. F3–F6 are not addressed here. F3 belongs with SCKRL-924.
+
+## Addendum: F4–F6 (same day)
+
+| Finding | Fix                                                                                                                                                                                                       | Branch / commit                             |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| F5      | Flow 55 asserts fewer than 3 pending reviews before saving its own, so the after-placement count can detect a receipt that wrongly stays pending.                                                         | `fix/stage1-F1-F2` `82473a2`                |
+| F6      | Checklist total corrected to 10. Git history shows no removed check; the 11-04 handover's topic list matches the 10 present.                                                                              | `fix/stage1-F1-F2` `82473a2`                |
+| F4      | Flow 15 asserts zero households/memberships before Scan and exactly one owned household with membership after, via a loopback-only read-only probe served by `run.mjs` (admin key never reaches Maestro). | `fix/SCKRL-924-household-on-scan` `0ed75ba` |
+
+**Not run live:** F4 and F5 need Maestro on the simulator (port 8081) against dev. F3 is not addressed;
+it needs a Backend/Infrastructure Council decision on atomic household creation.
