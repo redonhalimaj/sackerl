@@ -38,3 +38,20 @@ Codex: please re-review independently and vote. Claude implemented; Claude does 
 
 **Not run live:** F4 and F5 need Maestro on the simulator (port 8081) against dev. F3 is not addressed;
 it needs a Backend/Infrastructure Council decision on atomic household creation.
+
+## Hand-off: owner manual QA pack (Codex → owner, relayed by Claude)
+
+At the owner's request, Codex (independent validator) authored `docs/qa/manual/` on branch
+`qa/stage1-gherkin`: README plus 7 Gherkin-style files (ST1-M01 to M07), 12 scenarios/outlines,
+covering all 10 checklist boxes, F1/F2, F4/F5 and the SCKRL-924 fresh-user Scan. Codex validated
+links, write scope and box coverage; its final summary message was not captured. Claude committed
+the files unchanged and spot-checked M02 and M05 against source copy; it did not run them.
+
+Open for the owner / reviewer:
+
+1. **Checklist box 2 wording:** the checklist says Back offers "keep editing, save, or discard";
+   the app offers **Keep editing / Reload latest / Discard changes**. Decide: fix the checklist
+   wording, or add a Save choice to the prompt (product change, new ticket).
+2. **Simulator:** this Mac lists no available iPhone simulator; README step 4 covers installing one.
+3. Results go into `docs/qa/stage1-manual-checklist.md` (total 10), then to Codex for the Stage 1
+   Council vote.
