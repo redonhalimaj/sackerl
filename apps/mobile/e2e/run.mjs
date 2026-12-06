@@ -19,7 +19,8 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
-import { loadConfig, provision, cleanup } from './lib/fixtures.mjs';
+import { loadConfig, provision, cleanup, householdState } from './lib/fixtures.mjs';
+import { createServer } from 'node:http';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const mobileDir = resolve(here, '..');
@@ -246,6 +247,7 @@ for (const sig of ['SIGINT', 'SIGTERM'])
 // ---- main --------------------------------------------------------------------
 let results = [];
 let exitCode = 0;
+let probe = null;
 try {
   await startMetro();
   let secrets = {};
@@ -253,6 +255,20 @@ try {
     cfg = loadConfig(envRoot);
     const login = await provision(cfg, runDir, runId);
     secrets = { MAESTRO_E2E_EMAIL: login.email, MAESTRO_E2E_PASSWORD: login.password };
+    // Loopback-only, read-only probe so flows can assert the fixture user's household rows
+    // without the admin key ever reaching Maestro (QA F4).
+    probe = createServer((req, res) => {
+      if (req.method !== 'GET' || req.url !== '/household-state') {
+        res.writeHead(404).end();
+        return;
+      }
+      householdState(cfg, runDir).then(
+        (s) => res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(s)),
+        () => res.writeHead(500).end(),
+      );
+    });
+    await new Promise((ok) => probe.listen(0, '127.0.0.1', ok));
+    secrets.MAESTRO_E2E_PROBE_URL = `http://127.0.0.1:${probe.address().port}`;
   }
   let r;
   try {
@@ -270,6 +286,7 @@ try {
   console.error('[e2e] aborted:', e.message);
   exitCode = 2;
 } finally {
+  probe?.close();
   const cleanupResult = await cleanupFixture();
   if (!cleanupResult.cleaned) exitCode = exitCode || 4;
   try {
