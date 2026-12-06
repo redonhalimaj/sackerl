@@ -45,4 +45,4 @@ Settings → Accessibility → VoiceOver on.
 - [ ] Account A saves a review and taps Done for now. Sign out, then sign in as account B. A's pending review
       does **not** appear on B's Home.
 
-Result: (n) / 11 passed. Tickets opened: (list)
+Result: (n) / 10 passed. Tickets opened: (list)

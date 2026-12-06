@@ -15,6 +15,12 @@ env:
 # Pending saved reviews before this flow's receipt exists; placement must leave the count unchanged.
 - runFlow: lib/count-pending.yaml
 - evalScript: ${output.pendingBefore = output.pending}
+# Home shows at most 3 pending reviews (pageSize 3). The final count check below can only catch a
+# placed receipt that wrongly stays pending if one extra row is still visible, so require at most
+# 2 pending before this flow saves its own review (QA F5).
+- assertTrue:
+    condition: ${output.pendingBefore < 3}
+    label: 'Fixture precondition: fewer than 3 pending reviews before this flow (QA F5)'
 - runFlow: lib/review-and-save.yaml
 - assertVisible:
     id: 'receipt-review\.continue-placement'
