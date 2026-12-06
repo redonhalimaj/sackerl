@@ -202,6 +202,8 @@ export type PlacementAction =
     }
   | { readonly type: 'submitSucceeded'; readonly result: FinalizeReceiptPlacementResult }
   | { readonly type: 'submitFailed'; readonly error: unknown }
+  /** The fresh attempt could not be saved on the device; nothing was sent. */
+  | { readonly type: 'persistFailed' }
   | { readonly type: 'checkStarted' }
   | { readonly type: 'statusChecked'; readonly status: ReceiptPlacementStatus }
   | { readonly type: 'statusFailed' }
@@ -386,9 +388,24 @@ export function placementReducer(state: PlacementState, action: PlacementAction)
       // Confirmed failure: nothing was written. Drop the attempt so the next submit mints a key.
       return { ...state, attempt: null, notice: classified, phase: 'editing' };
     }
+    case 'persistFailed':
+      // Fail closed (QA F1): without a durable record, a restart could not resume this exact
+      // command, so it is never sent. Keep the draft assignments; the next submit mints a key.
+      if (state.phase !== 'submitting') return state;
+      return {
+        ...state,
+        attempt: null,
+        checkedUnplaced: false,
+        notice: {
+          kind: 'other',
+          message: "Couldn't save on this phone, so nothing was added. Please try again.",
+        },
+        phase: 'editing',
+      };
     case 'checkStarted':
       if (state.phase !== 'unknown' || !state.attempt) return state;
-      return { ...state, phase: 'checking' };
+      // A new check supersedes the previous read (QA F2).
+      return { ...state, checkedUnplaced: false, phase: 'checking' };
     case 'statusChecked': {
       if (state.phase !== 'checking') return state;
       const { status } = action;
@@ -403,7 +420,7 @@ export function placementReducer(state: PlacementState, action: PlacementAction)
     }
     case 'statusFailed':
       if (state.phase !== 'checking') return state;
-      return { ...state, phase: 'unknown' };
+      return { ...state, checkedUnplaced: false, phase: 'unknown' };
     case 'restoreAttempt':
       if (state.phase !== 'editing') return state;
       return {

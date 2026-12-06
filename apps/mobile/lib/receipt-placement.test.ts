@@ -329,6 +329,39 @@ describe('status check after unknown outcome', () => {
   it('a failed status read stays unknown', () => {
     expect(run(unknown(), { type: 'statusFailed' }).phase).toBe('unknown');
   });
+
+  it('a new check or a failed check clears the stale unplaced read (QA F2)', () => {
+    const unplacedRead = {
+      status: { keyMatches: null, placement: null, receiptId: 'receipt-1', state: 'unplaced' },
+      type: 'statusChecked',
+    } as const;
+    const checked = run(unknown(), unplacedRead);
+    expect(checked.checkedUnplaced).toBe(true);
+    const rechecking = run(checked, { type: 'checkStarted' });
+    expect(rechecking.checkedUnplaced).toBe(false);
+    const failed = run(rechecking, { type: 'statusFailed' });
+    expect(failed.checkedUnplaced).toBe(false);
+    expect(failed.phase).toBe('unknown');
+    expect(failed.attempt?.command.idempotencyKey).toBe(KEY_1);
+  });
+});
+
+describe('persist failure (QA F1)', () => {
+  it('returns a fresh submit to editing with the draft kept and no attempt', () => {
+    const before = sorted();
+    const state = run(before, { newKey: KEY_1, review, type: 'submit' }, { type: 'persistFailed' });
+    expect(state.phase).toBe('editing');
+    expect(state.attempt).toBeNull();
+    expect(state.assignments).toEqual(before.assignments);
+    expect(state.notice?.kind).toBe('other');
+    const next = run(state, { newKey: KEY_2, review, type: 'submit' });
+    expect(next.attempt?.command.idempotencyKey).toBe(KEY_2);
+  });
+
+  it('is ignored outside submitting', () => {
+    const state = sorted();
+    expect(run(state, { type: 'persistFailed' })).toBe(state);
+  });
 });
 
 describe('persisted attempt', () => {

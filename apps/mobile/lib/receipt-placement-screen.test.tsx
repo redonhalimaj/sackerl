@@ -19,6 +19,9 @@ const mocks = vi.hoisted(() => ({
   alert: vi.fn(),
   toast: vi.fn(),
   storage: new Map<string, string>(),
+  // Storage fault toggles (QA F1).
+  getItemFails: false,
+  setItemFails: false,
   // Mirrors usePreventRemove: navigation while the guard is armed is blocked (QA #1).
   blocked: false,
   blockedNavigations: [] as unknown[],
@@ -33,9 +36,15 @@ vi.mock('./items', () => ({ getMobileItemsClient: () => mocks }));
 vi.mock('./placement-toast', () => ({ showPlacementToast: mocks.toast }));
 vi.mock('@react-native-async-storage/async-storage', () => ({
   default: {
-    getItem: (key: string) => Promise.resolve(mocks.storage.get(key) ?? null),
+    getItem: (key: string) =>
+      mocks.getItemFails
+        ? Promise.reject(new Error('storage unavailable'))
+        : Promise.resolve(mocks.storage.get(key) ?? null),
     removeItem: (key: string) => Promise.resolve(void mocks.storage.delete(key)),
-    setItem: (key: string, value: string) => Promise.resolve(void mocks.storage.set(key, value)),
+    setItem: (key: string, value: string) =>
+      mocks.setItemFails
+        ? Promise.reject(new Error('storage full'))
+        : Promise.resolve(void mocks.storage.set(key, value)),
   },
 }));
 vi.mock('expo-router', () => ({
@@ -154,6 +163,8 @@ const lastFinalize = (index: number) =>
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   mocks.storage.clear();
+  mocks.getItemFails = false;
+  mocks.setItemFails = false;
   mocks.getHousehold.mockReset().mockResolvedValue({ id: 'home' });
   mocks.getReceiptReview.mockReset().mockResolvedValue(savedReview());
   mocks.listZones.mockReset().mockResolvedValue(zones);
@@ -324,6 +335,72 @@ describe('Receipt placement route', () => {
     await tap('receipt-placement.retry');
     expect(lastFinalize(0).idempotencyKey).toBe(command.idempotencyKey);
     expect(lastFinalize(0).assignments).toEqual(command.assignments);
+  });
+
+  it('fails closed when the fresh attempt cannot be saved, keeping the draft (QA F1)', async () => {
+    mocks.finalizeReceiptPlacement.mockImplementation(
+      (_context: unknown, input: FinalizeReceiptPlacementInput) =>
+        Promise.resolve({ outcome: 'placed', placement: placement(input.idempotencyKey) }),
+    );
+    await render();
+    await tap('receipt-placement.auto-sort');
+    mocks.setItemFails = true;
+    await tap('receipt-placement.submit');
+
+    expect(mocks.finalizeReceiptPlacement).not.toHaveBeenCalled();
+    expect(mocks.storage.size).toBe(0);
+    expect(text()).toContain("Couldn't save on this phone, so nothing was added.");
+    expect(() => byId('receipt-placement.outcome-unknown')).toThrow();
+    expect(byId('receipt-placement.progress').props.children).toEqual([2, ' / ', 2, ' done']);
+
+    // Storage recovers: the retained draft is sent once, with a durable record first.
+    mocks.setItemFails = false;
+    await tap('receipt-placement.submit');
+    expect(mocks.finalizeReceiptPlacement).toHaveBeenCalledTimes(1);
+    expect(mocks.replace).toHaveBeenCalledWith('/(tabs)');
+  });
+
+  it('a same-key retry may resend when re-saving fails, since the attempt is already saved (QA F1)', async () => {
+    mocks.finalizeReceiptPlacement
+      .mockRejectedValueOnce(new ReceiptPlacementApiError('?', 0, { outcomeUnknown: true }))
+      .mockImplementation((_context: unknown, input: FinalizeReceiptPlacementInput) =>
+        Promise.resolve({ outcome: 'replayed', placement: placement(input.idempotencyKey) }),
+      );
+    await render();
+    await tap('receipt-placement.auto-sort');
+    await tap('receipt-placement.submit');
+    expect(mocks.storage.size).toBe(1);
+    mocks.setItemFails = true;
+    await tap('receipt-placement.retry');
+    expect(mocks.finalizeReceiptPlacement).toHaveBeenCalledTimes(2);
+    expect(JSON.stringify(lastFinalize(1))).toBe(JSON.stringify(lastFinalize(0)));
+  });
+
+  it('an unreadable pending-attempt store blocks placement instead of starting fresh (QA F1)', async () => {
+    mocks.getItemFails = true;
+    await render();
+    expect(text()).toContain("Couldn't read saved progress on this phone.");
+    expect(() => byId('receipt-placement.submit')).toThrow();
+    expect(mocks.finalizeReceiptPlacement).not.toHaveBeenCalled();
+  });
+
+  it('a failed re-check after an unplaced read drops the affirmative copy (QA F2)', async () => {
+    mocks.finalizeReceiptPlacement.mockRejectedValue(
+      new ReceiptPlacementApiError('?', 503, { outcomeUnknown: true }),
+    );
+    await render();
+    await tap('receipt-placement.auto-sort');
+    await tap('receipt-placement.submit');
+    await tap('receipt-placement.check-status');
+    expect(text()).toContain('At the last check, these items were not in your stock yet.');
+    expect(text()).toContain('Your earlier request may still finish.');
+
+    mocks.getReceiptPlacement.mockRejectedValueOnce(new Error('offline'));
+    await tap('receipt-placement.check-status');
+    expect(text()).not.toContain('not in your stock yet');
+    expect(text()).toContain("We couldn't confirm whether these items were added.");
+    await tap('receipt-placement.retry');
+    expect(JSON.stringify(lastFinalize(1))).toBe(JSON.stringify(lastFinalize(0)));
   });
 
   it('an incomplete review is not placeable', async () => {

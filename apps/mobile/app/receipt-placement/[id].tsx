@@ -167,7 +167,11 @@ export default function ReceiptPlacementRoute(): JSX.Element {
         try {
           persisted = parsePersistedAttempt(await AsyncStorage.getItem(storageKey));
         } catch {
-          persisted = null;
+          // A failed read may hide an unresolved attempt; never start fresh over it (QA F1).
+          loadedKeyRef.current = null;
+          setLoadState('error');
+          setLoadMessage("Couldn't read saved progress on this phone. Please try again.");
+          return;
         }
         if (persisted && attemptMatchesReview(persisted, reviewRef)) {
           dispatch({ attempt: persisted, type: 'restoreAttempt' });
@@ -223,6 +227,7 @@ export default function ReceiptPlacementRoute(): JSX.Element {
     const loaded = loadedRef.current;
     const context = contextRef.current;
     if (!loaded || !context || busyRef.current) return;
+    const isRetry = stateRef.current.phase === 'unknown' && stateRef.current.attempt !== null;
     const next = dispatch({ newKey: newIdempotencyKey(), review: loaded.review, type: 'submit' });
     if (next.phase !== 'submitting' || !next.attempt) return;
     const attempt = next.attempt;
@@ -231,7 +236,12 @@ export default function ReceiptPlacementRoute(): JSX.Element {
       try {
         await AsyncStorage.setItem(loaded.storageKey, JSON.stringify(attempt));
       } catch {
-        // Best-effort persistence; the in-memory attempt still governs retries.
+        // A retry's frozen attempt was already saved when it was first sent (or restored from
+        // storage), so it may be resent. A fresh attempt must not be sent unsaved (QA F1).
+        if (!isRetry) {
+          dispatch({ type: 'persistFailed' });
+          return;
+        }
       }
       const receipts = getMobileReceiptsClient();
       const result = await finalizeWithFaultInjection(
@@ -594,7 +604,7 @@ export default function ReceiptPlacementRoute(): JSX.Element {
           >
             <Text style={styles.noticeText}>
               {state.checkedUnplaced
-                ? 'These items are not in your stock yet. Try again to add them.'
+                ? 'At the last check, these items were not in your stock yet. Your earlier request may still finish. Try again safely resends the same request.'
                 : "We couldn't confirm whether these items were added. Nothing is lost. Check the status or try again."}
             </Text>
             <View style={styles.selectionActions}>
