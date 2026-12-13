@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What we've learned</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F7D32;text-decoration:none}a:hover{color:#1F5A22}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFDF7; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 28px 20px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.6px; line-height: 1.1">What we've learned</h1>
+<label style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; min-width: 56px">Learning<input type="checkbox" role="switch" checked="{{ on }}" onChange="{{ toggle }}" style="width: 22px; height: 22px; accent-color: #2F7D32; margin: 0"></label>
+</div>
+<div style="font-size: 15px; line-height: 1.45; color: #3F4B3E; margin-top: -4px">We're learning how your household shops and stores food. Every correction helps improve future suggestions.</div>
+
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 6px; background: #EAF4E3; color: #1F5A22; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F5A22" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V19 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 Z"></path></svg>This household only · never shared</div>
+<div style="background: #F6F2E7; color: #3F4B3E; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 700">This week: 8 sorts · 4 fixes</div>
+</div>
+
+<sc-if value="{{ off }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F6F2E7; border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: #3F4B3E"><b style="color: #1E2A1F">Learning is off.</b> Nothing new is collected and suggestions use plain choices. What's below stays until you forget it.</div>
+</sc-if>
+
+<sc-for list="{{ facts }}" as="f" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 10px 14px; opacity: {{ dim }}">
+<sc-if value="{{ f.live }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><div style="font-weight: 700; font-size: 15px; line-height: 1.3">{{ f.title }}</div><span style="display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; background: {{ f.tagBg }}; border: {{ f.tagBorder }}; color: {{ f.tagColor }}">{{ f.tag }}</span></div>
+<div style="font-size: 13px; color: #4E5B4C; margin-top: 4px; line-height: 1.4">{{ f.body }}</div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 8px">
+<div style="flex: 1; font-size: 12px; color: #5B6657; line-height: 1.3"><b style="color: #1E2A1F">Based on</b> {{ f.evidence }}</div>
+<button style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 700 13px 'DM Sans', sans-serif; color: #1E2A1F">Correct</button>
+<button onClick="{{ f.forget }}" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 700 13px 'DM Sans', sans-serif; color: #1E2A1F">Forget</button>
+</div>
+</sc-if>
+<sc-if value="{{ f.gone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 36px">
+<div style="flex: 1; font-size: 14px; color: #3F4B3E"><b>Forgotten.</b> We won't use it again, even from old history.</div>
+<button onClick="{{ f.undo }}" style="height: 36px; padding: 0 12px; border-radius: 18px; border: none; background: #F6F2E7; font: 700 13px 'DM Sans', sans-serif; color: #1E2A1F">Undo</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+
+<div style="background: #FBEFC8; border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; margin-top: auto">
+<div style="flex: 1; font-size: 13px; line-height: 1.4; color: #4A3700"><b style="color: #1E2A1F">Only from what you confirm.</b> A place alone never tells us what a product is.</div>
+<button style="height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid #D9C98F; background: #FFFDF7; font: 700 13px 'DM Sans', sans-serif; color: #1E2A1F; white-space: nowrap">Erase all</button>
+</div>
+</div>
+<nav aria-label="Main" style="background: #FFFFFF; border-top: 1px solid #ECE6D6; padding: 8px 10px 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+<a href="Home.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #2F7D32; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="#EAF4E3" stroke="#2F7D32" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V19 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 Z"></path></svg>Home</a>
+<a href="Stock.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M4 12 H20"></path></svg>Stock</a>
+<a href="Scan.dc.html" aria-label="Scan receipt" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #1E2A1F"><span style="width: 56px; height: 56px; border-radius: 28px; background: #E8B931; display: flex; align-items: center; justify-content: center; margin-top: -26px; border: 4px solid #FFFDF7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A1F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"></path></svg></span>Scan</a>
+<a href="Recipes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 H21 C21 17 17 20 12 20 C7 20 3 17 3 12 Z"></path><path d="M12 9 C12 6 14 4 17 4 C17 7 15 9 12 9 Z"></path></svg>Recipes</a>
+<a href="List.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l2.5 11h11L21 8H6.5"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>List</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const on = st.on !== undefined ? st.on : true;
+const gone = st.gone || {};
+const T = {
+conf: { bg: '#EAF4E3', border: 'none', color: '#1F5A22' },
+lrn: { bg: '#F6F2E7', border: '1.5px solid #7DB85A', color: '#1F5A22' },
+est: { bg: '#FFFFFF', border: '1.5px dashed #C9961A', color: '#6B4E00' }
+};
+const raw = [
+{ id: 'alias', kind: 'conf', tag: '✓ Confirmed', title: '“VK BROT 500” is rye bread', body: "Anna named it in review. We'll suggest it next time; you still check.", evidence: '1 review' },
+{ id: 'place', kind: 'lrn', tag: '✦ Learned', title: 'Halloumi usually goes in the fridge', body: "We'll suggest the fridge. You can always pick another place.", evidence: '4 of last 5 placements' },
+{ id: 'milk', kind: 'est', tag: '≈ Estimate', title: 'Oat milk lasts about 6 days', body: "Used for list suggestions. An estimate, so it can be off.", evidence: '7 buys in 6 weeks' }
+];
+const facts = raw.map(f => {
+const g = !!gone[f.id];
+return Object.assign({}, f, {
+live: !g, gone: g,
+tagBg: T[f.kind].bg, tagBorder: T[f.kind].border, tagColor: T[f.kind].color,
+forget: () => this.setState({ gone: Object.assign({}, gone, { [f.id]: true }) }),
+undo: () => this.setState({ gone: Object.assign({}, gone, { [f.id]: false }) })
+});
+});
+return { on, off: !on, dim: on ? '1' : '0.55', facts, toggle: () => this.setState({ on: !on }) };
+}
+}
+</script>
+</body>
+</html>

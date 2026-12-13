@@ -1,0 +1,365 @@
+{
+  "attachments": {},
+  "boards": {
+    "Additions.dc.html": {
+      "h": 1240,
+      "page": "outlook",
+      "title": "What's new in this outlook",
+      "w": 750,
+      "x": 1520,
+      "y": 0
+    },
+    "Artboard-b7dc.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "page": "page-doah17",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "Assistant.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S5 · Storage assistant",
+      "w": 390,
+      "x": 940,
+      "y": 2684
+    },
+    "Buying.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S3 · Budget-aware buying",
+      "w": 390,
+      "x": 0,
+      "y": 2684
+    },
+    "Capture.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S1 · Capture a real receipt",
+      "w": 390,
+      "x": 0,
+      "y": 1540
+    },
+    "Consume.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S2 · Use some, track waste",
+      "w": 390,
+      "x": 1410,
+      "y": 1540
+    },
+    "Expiry.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S1 · Confirm expiry dates",
+      "w": 390,
+      "x": 470,
+      "y": 1540
+    },
+    "Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Home · Today",
+      "w": 390,
+      "x": 0,
+      "y": 1300
+    },
+    "Household.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S7 · Household pilot (gated)",
+      "w": 390,
+      "x": 1880,
+      "y": 2684
+    },
+    "HouseholdShare.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S2 · Shared household, live",
+      "w": 390,
+      "x": 1410,
+      "y": 3828
+    },
+    "Insights.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S2 · Your kitchen patterns",
+      "w": 390,
+      "x": 1880,
+      "y": 1540
+    },
+    "Learning.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S2→S5 · What we've learned",
+      "w": 390,
+      "x": 1410,
+      "y": 4972
+    },
+    "List.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Shopping list",
+      "w": 390,
+      "x": 1880,
+      "y": 1300
+    },
+    "LivePush.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S2 · Live push notifications",
+      "w": 390,
+      "x": 1880,
+      "y": 3828
+    },
+    "Main.dc.html": {
+      "h": 940,
+      "title": "Brand board",
+      "w": 1360,
+      "x": 0,
+      "y": 0
+    },
+    "ManualAdd.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S1 · Add by hand, no OCR (helper toggle → S2)",
+      "w": 390,
+      "x": 470,
+      "y": 4972
+    },
+    "Nutrition.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S6 · Nutrition opt-in (gated)",
+      "w": 390,
+      "x": 1410,
+      "y": 2684
+    },
+    "Outlook.dc.html": {
+      "h": 1240,
+      "page": "outlook",
+      "title": "Roadmap · 8 stages",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Planner.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S4 · Cook before next shop",
+      "w": 390,
+      "x": 470,
+      "y": 2684
+    },
+    "RecipeAlbum.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S4 · Recipe album",
+      "w": 390,
+      "x": 470,
+      "y": 3828
+    },
+    "RecipeDetail.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S4 · Recipe window",
+      "w": 390,
+      "x": 0,
+      "y": 3828
+    },
+    "Recipes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Recipes · Cook from stock",
+      "w": 390,
+      "x": 1410,
+      "y": 1300
+    },
+    "Reminders.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S1 · Reminders you control",
+      "w": 390,
+      "x": 940,
+      "y": 1540
+    },
+    "Scan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Scan · Review receipt",
+      "w": 390,
+      "x": 940,
+      "y": 1300
+    },
+    "ShareCard.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S4 · Share a recipe album",
+      "w": 390,
+      "x": 940,
+      "y": 3828
+    },
+    "SortGame.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S1 · Sort it yourself (OCR fallback)",
+      "w": 390,
+      "x": 0,
+      "y": 4972
+    },
+    "Stock.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Stock · Where things live",
+      "w": 390,
+      "x": 470,
+      "y": 1300
+    },
+    "StockBoard.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "outlook",
+      "title": "S1 · Drag-and-drop stock (helper view → S2)",
+      "w": 390,
+      "x": 940,
+      "y": 4972
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-06T12:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "o1": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "outlook",
+      "text": "Save & Savour — product outlook",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "o2": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "outlook",
+      "text": "Stages 1–2 · The reliable loop and its data",
+      "w": 240,
+      "x": 0,
+      "y": 1290
+    },
+    "o3": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "outlook",
+      "text": "Stages 3–7 · Intelligence, built on trust",
+      "w": 240,
+      "x": 0,
+      "y": 2434
+    },
+    "o4": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "outlook",
+      "text": "Recipes, sharing & the live household",
+      "w": 240,
+      "x": 0,
+      "y": 3578
+    },
+    "o5": {
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "outlook",
+      "text": "Hands-on: sort, add by hand, drag, learn",
+      "w": 240,
+      "x": 0,
+      "y": 4722
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1360,
+      "text": "Save & Savour — identity",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "The app — five core screens",
+      "w": 240,
+      "x": 0,
+      "y": 1040
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Home.dc.html",
+    "Stock.dc.html",
+    "Scan.dc.html",
+    "Recipes.dc.html",
+    "List.dc.html",
+    "Outlook.dc.html",
+    "Capture.dc.html",
+    "Expiry.dc.html",
+    "Reminders.dc.html",
+    "Consume.dc.html",
+    "Insights.dc.html",
+    "Buying.dc.html",
+    "Planner.dc.html",
+    "Assistant.dc.html",
+    "Nutrition.dc.html",
+    "Household.dc.html",
+    "Additions.dc.html",
+    "RecipeDetail.dc.html",
+    "RecipeAlbum.dc.html",
+    "ShareCard.dc.html",
+    "HouseholdShare.dc.html",
+    "LivePush.dc.html",
+    "SortGame.dc.html",
+    "ManualAdd.dc.html",
+    "StockBoard.dc.html",
+    "Learning.dc.html",
+    "Artboard-b7dc.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "concept",
+      "name": "Brand & core screens"
+    },
+    {
+      "id": "outlook",
+      "name": "Product outlook"
+    },
+    {
+      "id": "page-doah17",
+      "name": "Page 3"
+    }
+  ],
+  "title": "Save & Savour — Brand & App Concept",
+  "v": 3
+}

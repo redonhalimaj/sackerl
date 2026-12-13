@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Use some, move or toss</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F7D32;text-decoration:none}a:hover{color:#1F5A22}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #8C9488; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; flex-direction: column; justify-content: flex-end">
+<div style="padding: 28px 20px; color: #FFFDF7; opacity: 0.85; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px">Stock</div>
+<div style="flex: 1"></div>
+<div style="background: #FFFDF7; border-radius: 28px 28px 0 0; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="width: 44px; height: 5px; border-radius: 3px; background: #D8D1BD; align-self: center"></div>
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 52px; height: 52px; border-radius: 16px; background: #EAF4E3; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12l-1.5 14h-9z" fill="#FFFDF7" stroke="#2F7D32" stroke-width="2" stroke-linejoin="round"></path><path d="M5 6h14" stroke="#2F7D32" stroke-width="2.5" stroke-linecap="round"></path></svg></div>
+<div style="flex: 1"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">Greek yoghurt</h1><div style="font-size: 14px; color: #5B6657">500 g · Fridge · 6 days left</div></div>
+</div>
+
+<div role="tablist" aria-label="What happened" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #F6F2E7; border-radius: 16px; padding: 4px">
+<button role="tab" aria-selected="{{ usedSel }}" onClick="{{ pickUsed }}" style="height: 44px; border-radius: 12px; border: none; background: {{ usedBg }}; color: #1E2A1F; font: 700 15px 'DM Sans', sans-serif">Used</button>
+<button role="tab" aria-selected="{{ tossSel }}" onClick="{{ pickToss }}" style="height: 44px; border-radius: 12px; border: none; background: {{ tossBg }}; color: #1E2A1F; font: 700 15px 'DM Sans', sans-serif">Threw out</button>
+<button role="tab" aria-selected="{{ moveSel }}" onClick="{{ pickMove }}" style="height: 44px; border-radius: 12px; border: none; background: {{ moveBg }}; color: #1E2A1F; font: 700 15px 'DM Sans', sans-serif">Moved</button>
+</div>
+
+<sc-if value="{{ isUsed }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; font-size: 16px">How much did you use?</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<button style="height: 48px; border-radius: 14px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 500 15px 'DM Sans', sans-serif; color: #1E2A1F">¼</button>
+<button style="height: 48px; border-radius: 14px; border: 2px solid #2F7D32; background: #EAF4E3; font: 700 15px 'DM Sans', sans-serif; color: #1F5A22">½</button>
+<button style="height: 48px; border-radius: 14px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 500 15px 'DM Sans', sans-serif; color: #1E2A1F">¾</button>
+<button style="height: 48px; border-radius: 14px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 500 15px 'DM Sans', sans-serif; color: #1E2A1F">All</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 16px; padding: 10px 12px">
+<button aria-label="Less" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F6F2E7; font: 700 20px 'DM Sans', sans-serif; color: #1E2A1F">−</button>
+<div style="flex: 1; text-align: center"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">250 g</div><div style="font-size: 13px; color: #5B6657">250 g stays in the fridge</div></div>
+<button aria-label="More" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F6F2E7; font: 700 20px 'DM Sans', sans-serif; color: #1E2A1F">+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isToss }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; font-size: 16px">What happened? <span style="font-weight: 500; color: #5B6657">(optional)</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button style="height: 44px; padding: 0 14px; border-radius: 22px; border: 2px solid #2F7D32; background: #EAF4E3; font: 700 14px 'DM Sans', sans-serif; color: #1F5A22">Went off</button>
+<button style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 500 14px 'DM Sans', sans-serif; color: #1E2A1F">Forgot about it</button>
+<button style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 500 14px 'DM Sans', sans-serif; color: #1E2A1F">Bought too much</button>
+<button style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #E5DEC9; background: #FFFFFF; font: 500 14px 'DM Sans', sans-serif; color: #1E2A1F">Didn't like it</button>
+</div>
+<div style="background: #FBEFC8; border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.4; color: #4A3700">No judgement. This helps us suggest smaller packs next time.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMove }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; font-size: 16px">Move to</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ dests }}" as="d" hint-placeholder-count="3">
+<button aria-pressed="{{ d.pressed }}" onClick="{{ d.pick }}" style="height: 52px; border-radius: 14px; border: {{ d.border }}; background: {{ d.bg }}; font: {{ d.font }}; color: #1E2A1F">{{ d.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ toFreezer }}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 15px">Are you freezing it?</div>
+<div role="radiogroup" aria-label="Frozen" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px">
+<button role="radio" aria-checked="{{ frozenSel }}" onClick="{{ setFrozen }}" style="height: 44px; border-radius: 12px; border: {{ frozenBorder }}; background: {{ frozenBg }}; font: 700 14px 'DM Sans', sans-serif; color: #1E2A1F">Yes, freezing it</button>
+<button role="radio" aria-checked="{{ notFrozenSel }}" onClick="{{ setNotFrozen }}" style="height: 44px; border-radius: 12px; border: {{ notFrozenBorder }}; background: {{ notFrozenBg }}; font: 700 14px 'DM Sans', sans-serif; color: #1E2A1F">Just storing it</button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #F2EDE0; padding-top: 10px">
+<div><div style="font-size: 13px; color: #5B6657">Printed date</div><div style="font-weight: 700; font-size: 15px">19 Dec · stays as printed</div></div>
+<span style="display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #EAF4E3; color: #1F5A22; white-space: nowrap">✓ Confirmed</span>
+</div>
+<sc-if value="{{ frozen }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div><div style="font-weight: 700; font-size: 15px">Freezer reminder</div><div style="font-size: 12px; color: #5B6657">Optional · your own date</div></div>
+<input type="date" aria-label="Freezer reminder date" style="height: 44px; border-radius: 12px; border: 1px solid #E5DEC9; background: #FFFDF7; padding: 0 10px; font: 500 14px 'DM Sans', sans-serif; color: #1E2A1F">
+</label>
+<div style="font-size: 13px; color: #3F4B3E; line-height: 1.4">We never extend the printed date. When it comes out, we'll ask if it's thawed and when to remind you.</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<button style="height: 56px; border-radius: 28px; border: none; background: #2F7D32; color: #FFFDF7; font: 700 17px 'DM Sans', sans-serif">{{ cta }}</button>
+<div style="font-size: 13px; color: #5B6657; text-align: center">Made a mistake? Undo from the item's history.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const m = st.mode || 'used';
+const dest = st.dest || 'freezer';
+const frozen = st.frozen !== undefined ? st.frozen : true;
+const on = '#FFFFFF', off = 'transparent';
+const sel = '2px solid #2F7D32', unsel = '1px solid #E5DEC9';
+const dests = [['pantry', 'Pantry'], ['freezer', 'Freezer'], ['basement', 'Basement']].map(([id, label]) => ({
+label, pressed: dest === id ? 'true' : 'false',
+border: dest === id ? sel : unsel, bg: dest === id ? '#EAF4E3' : '#FFFFFF',
+font: dest === id ? "700 15px 'DM Sans', sans-serif" : "500 15px 'DM Sans', sans-serif",
+pick: () => this.setState({ dest: id })
+}));
+const destName = { pantry: 'pantry', freezer: 'freezer', basement: 'basement' }[dest];
+return {
+isUsed: m === 'used', isToss: m === 'toss', isMove: m === 'move',
+usedSel: m === 'used' ? 'true' : 'false', tossSel: m === 'toss' ? 'true' : 'false', moveSel: m === 'move' ? 'true' : 'false',
+usedBg: m === 'used' ? on : off, tossBg: m === 'toss' ? on : off, moveBg: m === 'move' ? on : off,
+pickUsed: () => this.setState({ mode: 'used' }),
+pickToss: () => this.setState({ mode: 'toss' }),
+pickMove: () => this.setState({ mode: 'move' }),
+dests, toFreezer: dest === 'freezer', frozen,
+frozenSel: frozen ? 'true' : 'false', notFrozenSel: frozen ? 'false' : 'true',
+frozenBorder: frozen ? sel : unsel, notFrozenBorder: frozen ? unsel : sel,
+frozenBg: frozen ? '#EAF4E3' : '#FFFFFF', notFrozenBg: frozen ? '#FFFFFF' : '#EAF4E3',
+setFrozen: () => this.setState({ frozen: true }), setNotFrozen: () => this.setState({ frozen: false }),
+cta: m === 'used' ? 'Save · 250 g left' : m === 'toss' ? 'Log as thrown out' : (dest === 'freezer' && frozen ? 'Move to freezer · frozen' : 'Move to ' + destName)
+};
+}
+}
+</script>
+</body>
+</html>

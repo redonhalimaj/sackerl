@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Budget-aware shopping suggestions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F7D32;text-decoration:none}a:hover{color:#1F5A22}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFDF7; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 28px 20px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.6px; line-height: 1.1">Your December shop</h1>
+
+<div style="background: #2F7D32; color: #FFFDF7; border-radius: 22px; padding: 14px 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-size: 14px; color: #DCEBD3">Monthly grocery budget · 18 days left</div><a href="#" style="color: #F5D76E; font-weight: 700; font-size: 14px">Edit</a></div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; margin-top: 2px">€142 left <span style="font-size: 16px; font-weight: 700; color: #DCEBD3">of €320</span></div>
+<div style="height: 10px; border-radius: 5px; background: rgba(255,253,247,0.25); margin-top: 8px"><div style="width: 56%; height: 10px; border-radius: 5px; background: #E8B931"></div></div>
+<div style="font-size: 13px; color: #DCEBD3; margin-top: 8px">Confirmed spend €178 · this list about €21 · 2 prices unknown</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 10px"><div style="background: #2F7D32; color: #FFFDF7; font-weight: 800; font-size: 12px; letter-spacing: 0.8px; padding: 5px 9px; border-radius: 8px">BUY</div><div style="flex: 1; font-weight: 700; font-size: 16px">Oat milk · 2 L</div><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; height: fit-content; flex-shrink: 0; background: #FFFFFF; border: 1.5px dashed #C9961A; color: #6B4E00">≈ 7 buys</span></div>
+<div style="font-size: 13px; color: #3F4B3E; margin-top: 6px; line-height: 1.4">You'll probably run out Thursday. You use about 1 L every 6 days.</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 10px"><div style="background: #FBEFC8; color: #6B4E00; font-weight: 800; font-size: 12px; letter-spacing: 0.8px; padding: 5px 9px; border-radius: 8px">WAIT</div><div style="flex: 1; font-weight: 700; font-size: 16px">Pasta</div><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; height: fit-content; flex-shrink: 0; background: #EAF4E3; color: #1F5A22">✓ In stock</span></div>
+<div style="font-size: 13px; color: #3F4B3E; margin-top: 6px; line-height: 1.4">2 packs in the pantry. Lasts about 3 more weeks.</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 10px"><div style="border: 2px solid #C9961A; color: #6B4E00; font-weight: 800; font-size: 12px; letter-spacing: 0.8px; padding: 3px 7px; border-radius: 8px">LESS</div><div style="flex: 1; font-weight: 700; font-size: 16px">Bread · half loaf</div><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; height: fit-content; flex-shrink: 0; background: #F6F2E7; border: 1.5px solid #7DB85A; color: #1F5A22">✦ 4 loaves</span></div>
+<div style="font-size: 13px; color: #3F4B3E; margin-top: 6px; line-height: 1.4">A quarter of your last 4 loaves was thrown away.</div>
+</div>
+
+<div style="background: #FFFFFF; border: 2px solid #1E2A1F; border-radius: 18px; padding: 12px 14px">
+<div style="display: flex; align-items: center; gap: 10px"><div style="background: #F6F2E7; color: #3F4B3E; font-weight: 800; font-size: 12px; letter-spacing: 0.8px; padding: 5px 9px; border-radius: 8px">SKIP</div><div style="flex: 1; font-weight: 700; font-size: 16px">Feta</div><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; height: fit-content; flex-shrink: 0; background: #EAF4E3; color: #1F5A22">✓ 5 Jan</span></div>
+<div style="font-size: 13px; color: #3F4B3E; margin-top: 6px; line-height: 1.4">You already have one, good until 5 Jan.</div>
+<div style="display: flex; gap: 6px; margin-top: 10px">
+<button style="flex: 1; height: 44px; border-radius: 12px; border: none; background: #1E2A1F; color: #FFFDF7; font: 700 14px 'DM Sans', sans-serif">OK, skip</button>
+<button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E5DEC9; background: #FFFFFF; color: #1E2A1F; font: 500 14px 'DM Sans', sans-serif">Buy anyway</button>
+<button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #E5DEC9; background: #FFFFFF; color: #1E2A1F; font: 500 14px 'DM Sans', sans-serif">Not relevant</button>
+</div>
+</div>
+<div style="font-size: 12px; color: #5B6657; text-align: center; line-height: 1.4">Suggestions only. Nothing is ordered or paid without you.</div>
+</div>
+<nav aria-label="Main" style="background: #FFFFFF; border-top: 1px solid #ECE6D6; padding: 8px 10px 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+<a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V19 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 Z"></path></svg>Home</a>
+<a href="Stock.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M4 12 H20"></path></svg>Stock</a>
+<a href="Scan.dc.html" aria-label="Scan receipt" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #1E2A1F"><span style="width: 56px; height: 56px; border-radius: 28px; background: #E8B931; display: flex; align-items: center; justify-content: center; margin-top: -26px; border: 4px solid #FFFDF7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A1F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"></path></svg></span>Scan</a>
+<a href="Recipes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 H21 C21 17 17 20 12 20 C7 20 3 17 3 12 Z"></path><path d="M12 9 C12 6 14 4 17 4 C17 7 15 9 12 9 Z"></path></svg>Recipes</a>
+<a href="List.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #2F7D32; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l2.5 11h11L21 8H6.5"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>List</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

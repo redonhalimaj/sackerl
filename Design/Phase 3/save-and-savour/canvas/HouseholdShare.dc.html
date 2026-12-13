@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared household, live</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F7D32;text-decoration:none}a:hover{color:#1F5A22}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(47,125,50,0.5)}70%{box-shadow:0 0 0 10px rgba(47,125,50,0)}100%{box-shadow:0 0 0 0 rgba(47,125,50,0)}}
+@keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFDF7; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 28px 20px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.6px">The Berger home</h1>
+<button style="height: 44px; padding: 0 14px; border-radius: 22px; border: none; background: #2F7D32; color: #FFFDF7; font: 700 14px 'DM Sans', sans-serif">Invite</button>
+</div>
+
+<div style="display: flex; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 6px">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: #E8B931; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">A</div>
+<div style="font-weight: 700; font-size: 14px">Anna</div><div style="font-size: 12px; color: #5B6657">Owner</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 6px">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: #7DB85A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; position: relative">B<span aria-label="Online now" style="position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; border-radius: 7px; background: #2F7D32; border: 2px solid #FFFFFF"></span></div>
+<div style="font-weight: 700; font-size: 14px">Ben</div><div style="font-size: 12px; color: #1F5A22; font-weight: 700">Shopping now</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 6px">
+<div style="width: 48px; height: 48px; border-radius: 24px; background: #FBEFC8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">M</div>
+<div style="font-weight: 700; font-size: 14px">Mia</div><div style="font-size: 12px; color: #5B6657">Helper · 9</div>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 10px; height: 10px; border-radius: 5px; background: #2F7D32; animation: livepulse 1.6s infinite"></span>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2F7D32">Live activity</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #EAF4E3; border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px; animation: slidein 0.5s ease both">
+<div style="width: 32px; height: 32px; border-radius: 16px; background: #7DB85A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0">B</div>
+<div style="flex: 1"><div style="font-size: 14px; line-height: 1.4"><b>Ben</b> scanned a Billa receipt. <b>8 items</b> added to stock.</div><div style="font-size: 12px; color: #1F5A22; margin-top: 2px">just now · milk is covered, skip it on your list</div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px">
+<div style="width: 32px; height: 32px; border-radius: 16px; background: #FBEFC8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0">M</div>
+<div style="flex: 1"><div style="font-size: 14px; line-height: 1.4"><b>Mia</b> sorted 5 things into the pantry</div><div style="font-size: 12px; color: #5B6657; margin-top: 2px">12 min ago · waiting for your OK</div></div>
+<button style="height: 36px; padding: 0 12px; border-radius: 18px; border: none; background: #1E2A1F; color: #FFFDF7; font: 700 13px 'DM Sans', sans-serif; align-self: center">OK</button>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px">
+<div style="width: 32px; height: 32px; border-radius: 16px; background: #E8B931; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0">A</div>
+<div style="flex: 1"><div style="font-size: 14px; line-height: 1.4"><b>You</b> used half the Greek yoghurt</div><div style="font-size: 12px; color: #5B6657; margin-top: 2px">1 h ago</div></div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #ECE6D6; border-radius: 18px; padding: 4px 14px">
+<div style="font-weight: 700; font-size: 15px; padding: 10px 0 4px">Notify me when someone…</div>
+<label style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 15px; border-bottom: 1px solid #F2EDE0">shops and adds stock<input type="checkbox" role="switch" checked="" style="width: 22px; height: 22px; accent-color: #2F7D32"></label>
+<label style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 15px; border-bottom: 1px solid #F2EDE0">changes the shopping list<input type="checkbox" role="switch" checked="" style="width: 22px; height: 22px; accent-color: #2F7D32"></label>
+<label style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 15px">uses or throws food away<input type="checkbox" role="switch" style="width: 22px; height: 22px; accent-color: #2F7D32"></label>
+</div>
+</div>
+<nav aria-label="Main" style="background: #FFFFFF; border-top: 1px solid #ECE6D6; padding: 8px 10px 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+<a href="Home.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #2F7D32; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="#EAF4E3" stroke="#2F7D32" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V19 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 Z"></path></svg>Home</a>
+<a href="Stock.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M4 12 H20"></path></svg>Stock</a>
+<a href="Scan.dc.html" aria-label="Scan receipt" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #1E2A1F"><span style="width: 56px; height: 56px; border-radius: 28px; background: #E8B931; display: flex; align-items: center; justify-content: center; margin-top: -26px; border: 4px solid #FFFDF7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A1F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"></path></svg></span>Scan</a>
+<a href="Recipes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 H21 C21 17 17 20 12 20 C7 20 3 17 3 12 Z"></path><path d="M12 9 C12 6 14 4 17 4 C17 7 15 9 12 9 Z"></path></svg>Recipes</a>
+<a href="List.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l2.5 11h11L21 8H6.5"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>List</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

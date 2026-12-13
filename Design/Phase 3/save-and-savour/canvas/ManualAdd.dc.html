@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add by hand</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F7D32;text-decoration:none}a:hover{color:#1F5A22}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes bumpB{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.matile{transition:transform .12s ease}.matile:active{transform:scale(.95)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFDF7; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 28px 20px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.6px">Add by hand</h1>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; min-height: 44px">Helper mode<input type="checkbox" role="switch" checked="{{ helper }}" onChange="{{ toggleHelper }}" style="width: 22px; height: 22px; accent-color: #2F7D32; margin: 0"></label>
+</div>
+
+<sc-if value="{{ helper }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FBEFC8; border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: center">
+<div style="width: 34px; height: 34px; border-radius: 17px; background: #FFFDF7; display: flex; align-items: center; justify-content: center; font-weight: 800">M</div>
+<div style="flex: 1; font-size: 13px; line-height: 1.4; color: #4A3700"><b>Mia is helping.</b> Big pictures only, nothing can be deleted, and a parent checks before it's saved.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ adult }}" hint-placeholder-val="{{ true }}">
+<label for="find" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search products</label>
+<input id="find" placeholder="Search or type a product…" style="height: 48px; box-sizing: border-box; border-radius: 24px; border: 1px solid #E5DEC9; padding: 0 18px; font: 500 16px 'DM Sans', sans-serif; background: #FFFFFF; color: #1E2A1F">
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="9">
+<button class="matile" onClick="{{ t.add }}" aria-label="{{ t.aria }}" style="height: {{ tileH }}; border-radius: 20px; border: {{ t.border }}; background: {{ t.bg }}; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: 'DM Sans', sans-serif; color: #1E2A1F">
+<svg width="{{ iconS }}" height="{{ iconS }}" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ t.path }}" fill="{{ t.ink }}"></path></svg>
+<span style="font-weight: 700; font-size: 14px">{{ t.name }}</span>
+<sc-if value="{{ t.has }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; right: 8px; min-width: 26px; height: 26px; border-radius: 13px; background: #2F7D32; color: #FFFDF7; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; animation: {{ t.anim }}">{{ t.count }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+
+<div style="font-size: 13px; color: #5B6657; text-align: center">Tap a picture to add one. Tap again for more.</div>
+
+<a href="StockBoard.dc.html" style="margin-top: auto; height: 56px; border-radius: 28px; background: {{ ctaBg }}; color: #1E2A1F; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">{{ cta }}</a>
+</div>
+<nav aria-label="Main" style="background: #FFFFFF; border-top: 1px solid #ECE6D6; padding: 8px 10px 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end">
+<a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V19 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 Z"></path></svg>Home</a>
+<a href="Stock.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M4 12 H20"></path></svg>Stock</a>
+<a href="Scan.dc.html" aria-label="Scan receipt" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; color: #1E2A1F"><span style="width: 56px; height: 56px; border-radius: 28px; background: #E8B931; display: flex; align-items: center; justify-content: center; margin-top: -26px; border: 4px solid #FFFDF7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E2A1F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"></path></svg></span>Scan</a>
+<a href="Recipes.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 H21 C21 17 17 20 12 20 C7 20 3 17 3 12 Z"></path><path d="M12 9 C12 6 14 4 17 4 C17 7 15 9 12 9 Z"></path></svg>Recipes</a>
+<a href="List.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 500; color: #4E5B4C; min-height: 48px; justify-content: flex-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E5B4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h3l2.5 11h11L21 8H6.5"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>List</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const counts = st.counts || { milk: 1, apples: 3 };
+const helper = st.helper !== undefined ? st.helper : false;
+const defs = [
+['milk', 'Milk', '#2F6E9E', '#E3EEF7', 'M8 2 h8 v4 l2 3 v12 a1 1 0 0 1 -1 1 h-10 a1 1 0 0 1 -1 -1 v-12 l2 -3 Z'],
+['eggs', 'Eggs', '#C9961A', '#FBEFC8', 'M12 3 C8 3 5 9 5 13 a7 7 0 0 0 14 0 C19 9 16 3 12 3 Z'],
+['bread', 'Bread', '#9A6B00', '#FBEFC8', 'M3 12 C3 6 8 4 12 4 C16 4 21 6 21 12 V18 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2 -2 Z'],
+['apples', 'Apples', '#2F7D32', '#EAF4E3', 'M12 7 C9 5 4 6 4 12 C4 17 8 22 12 20 C16 22 20 17 20 12 C20 6 15 5 12 7 Z M12 7 V3 h1.5 V7 Z'],
+['carrots', 'Carrots', '#C9961A', '#FBEFC8', 'M7 7 H17 L13 22 h-2 Z M11 2 h2 v5 h-2 Z'],
+['cheese', 'Cheese', '#C9961A', '#FBEFC8', 'M3 10 L18 5 L21 10 V19 H3 Z'],
+['pasta', 'Pasta', '#9A6B00', '#F6F2E7', 'M6 2 h2 v20 h-2 Z M11 2 h2 v20 h-2 Z M16 2 h2 v20 h-2 Z'],
+['rice', 'Rice', '#4E5B4C', '#F6F2E7', 'M6 6 h12 l-1 15 h-10 Z M8 3 h8 v3 h-8 Z'],
+['yoghurt', 'Yoghurt', '#2F7D32', '#EAF4E3', 'M5 7 h14 l-2 14 h-10 Z M4 4 h16 v3 h-16 Z']
+];
+const total = Object.values(counts).reduce((a, b) => a + b, 0);
+const bumps = st.bumps || {};
+const tiles = defs.map(([id, name, ink, bg, path]) => {
+const n = counts[id] || 0;
+const b = bumps[id] || 0;
+return {
+name, ink, path, bg: n ? bg : '#FFFFFF', border: n ? '2px solid #2F7D32' : '1px solid #ECE6D6',
+has: n > 0, count: n, aria: 'Add ' + name + (n ? ', ' + n + ' added' : ''),
+anim: b ? ((b % 2 ? 'bump' : 'bumpB') + ' .35s ease') : 'none',
+add: () => {
+const c = { ...((this.state || {}).counts || counts) }; c[id] = (c[id] || 0) + 1;
+const bb = { ...((this.state || {}).bumps || {}) }; bb[id] = (bb[id] || 0) + 1;
+this.setState({ counts: c, bumps: bb });
+}
+};
+});
+return {
+tiles, helper, adult: !helper,
+tileH: helper ? '124px' : '104px', iconS: helper ? '48' : '38',
+toggleHelper: () => this.setState({ helper: !helper }),
+cta: helper ? 'Ask a parent to check ' + total + ' items' : 'Put ' + total + ' items away',
+ctaBg: total ? '#E8B931' : '#EFE9DA'
+};
+}
+}
+</script>
+</body>
+</html>

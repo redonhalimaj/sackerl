@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sort it yourself</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes popA{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes cardin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes leafup{0%{opacity:0;transform:translateY(20px) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-90px) rotate(40deg)}}
+.sgcard{cursor:grab;transition:transform .15s ease, box-shadow .15s ease}
+.sgcard:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(30,42,31,.14)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFDF7; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; flex-direction: column; padding: 24px 20px 26px; gap: 14px">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Scan.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #ECE6D6; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A1F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="flex: 1">
+<div style="font-size: 13px; color: #5B6657">The scan couldn't read these</div>
+<div style="height: 8px; border-radius: 4px; background: #EFE9DA; margin-top: 6px"><div style="height: 8px; border-radius: 4px; background: #E8B931; width: {{ pct }}; transition: width .4s ease"></div></div>
+</div>
+<div style="font-weight: 800; font-size: 15px">{{ doneCount }}/5</div>
+</div>
+
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.5px; line-height: 1.15">{{ headline }}</h1>
+
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; min-height: 236px; align-content: flex-start">
+<sc-for list="{{ tray }}" as="it" hint-placeholder-count="5">
+<button class="sgcard" draggable="true" onDragStart="{{ it.dragStart }}" onClick="{{ it.pick }}" aria-pressed="{{ it.pressed }}" style="width: calc(50% - 4px); box-sizing: border-box; text-align: left; border-radius: 18px; padding: 10px 12px; background: #FFFFFF; border: {{ it.border }}; font-family: 'DM Sans', sans-serif; color: #1E2A1F; display: flex; gap: 10px; align-items: center; animation: {{ it.anim }}">
+<span style="width: 36px; height: 36px; border-radius: 12px; background: {{ it.tint }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ it.path }}" fill="{{ it.ink }}"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 700; font-size: 14px">{{ it.name }}</span><span style="font-size: 11px; color: #5B6657; font-family: monospace">{{ it.raw }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="font-size: 13px; color: #4E5B4C; text-align: center">Drag a card into a place, or tap the card and then the place.</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 260px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #EAF4E3; border-radius: 24px">
+<svg style="position: absolute; left: 70px; bottom: 40px; animation: leafup 1.6s ease-out infinite" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" fill="#2F7D32"></path></svg>
+<svg style="position: absolute; right: 80px; bottom: 30px; animation: leafup 1.9s .4s ease-out infinite" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" fill="#7DB85A"></path></svg>
+<svg style="position: absolute; left: 160px; bottom: 20px; animation: leafup 1.7s .8s ease-out infinite" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" fill="#E8B931"></path></svg>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">All sorted!</div>
+<div style="font-size: 14px; color: #1F3B20; text-align: center; max-width: 260px; line-height: 1.4">All sorted! Names you confirm can be suggested next time. You'll still check them.</div>
+<button onClick="{{ reset }}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #B9D6AA; background: #FFFFFF; font: 700 14px 'DM Sans', sans-serif; color: #1E2A1F">Play again</button>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto">
+<sc-for list="{{ bins }}" as="b" hint-placeholder-count="3">
+<button onDragOver="{{ b.over }}" onDragLeave="{{ b.leave }}" onDrop="{{ b.drop }}" onClick="{{ b.tap }}" aria-label="{{ b.aria }}" style="height: 210px; overflow: hidden; border-radius: 22px; border: {{ b.border }}; background: {{ b.bg }}; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'DM Sans', sans-serif; color: #1E2A1F; animation: {{ b.anim }}; transition: background .2s ease">
+<sc-if value="{{ b.isFridge }}" hint-placeholder-val="{{ true }}"><svg width="44" height="60" viewBox="0 0 64 96" aria-hidden="true"><rect x="6" y="6" width="52" height="84" rx="10" fill="#FFFDF7" stroke="#2F7D32" stroke-width="5"></rect><path d="M6 36 H58" stroke="#2F7D32" stroke-width="5"></path><rect x="14" y="16" width="4" height="12" rx="2" fill="#2F7D32"></rect><rect x="14" y="44" width="4" height="18" rx="2" fill="#2F7D32"></rect></svg></sc-if>
+<sc-if value="{{ b.isPantry }}" hint-placeholder-val="{{ false }}"><svg width="48" height="60" viewBox="0 0 64 80" aria-hidden="true"><rect x="16" y="4" width="32" height="10" rx="3" fill="#2F7D32"></rect><rect x="8" y="14" width="48" height="62" rx="12" fill="#FFFDF7" stroke="#2F7D32" stroke-width="5"></rect><rect x="13" y="42" width="38" height="29" rx="8" fill="#E8B931"></rect></svg></sc-if>
+<sc-if value="{{ b.isFreezer }}" hint-placeholder-val="{{ false }}"><svg width="54" height="60" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 V44 M7 14 L41 34 M7 34 L41 14" stroke="#2F7D32" stroke-width="4" stroke-linecap="round"></path><circle cx="24" cy="24" r="6" fill="#E8B931"></circle></svg></sc-if>
+<span style="font-weight: 800; font-size: 15px">{{ b.label }}</span>
+<span style="font-size: 12px; color: #3F4B3E">{{ b.countText }}</span>
+<span style="display: flex; flex-direction: column; gap: 3px; width: 100%">
+<sc-for list="{{ b.chips }}" as="c" hint-placeholder-count="0"><span style="font-size: 11px; font-weight: 700; background: #FFFFFF; border-radius: 8px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.name }}</span></sc-for>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #5B6657; text-align: center">Each sort is saved, so the scan keeps getting smarter.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+start() {
+return [
+{ id: 'a', raw: 'AVOC HASS 2ST', name: 'Avocados', kind: 'veg' },
+{ id: 'h', raw: 'HALLOUMI 250', name: 'Halloumi', kind: 'dairy' },
+{ id: 'p', raw: 'TK ERBS 450', name: 'Frozen peas', kind: 'frozen' },
+{ id: 'b', raw: 'VK BROT 500', name: 'Rye bread', kind: 'bread' },
+{ id: 'y', raw: 'JOG NAT 3,6', name: 'Plain yoghurt', kind: 'dairy' }
+].map((x) => ({ ...x, zone: null }));
+}
+place(id, zone) {
+if (!id) return;
+const st0 = this.state || {};
+const items = (st0.items || this.start()).map((x) => x.id === id ? { ...x, zone } : x);
+const pops = { ...(st0.pops || {}) };
+pops[zone] = (pops[zone] || 0) + 1;
+this.setState({ items, sel: null, drag: null, over: null, pops });
+}
+renderVals() {
+const st = this.state || {};
+const items = st.items || this.start();
+const sel = st.sel || null, over = st.over || null, pops = st.pops || {};
+const look = {
+veg: { tint: '#EAF4E3', ink: '#2F7D32', path: 'M12 20 C5 18 4 10 8 5 C12 7 16 6 19 4 C21 12 18 19 12 20 Z' },
+dairy: { tint: '#FBEFC8', ink: '#C9961A', path: 'M4 9 h16 v9 a2 2 0 0 1 -2 2 h-12 a2 2 0 0 1 -2 -2 Z M7 5 h10 l3 4 h-16 Z' },
+frozen: { tint: '#E3EEF7', ink: '#2F6E9E', path: 'M11 2 h2 v20 h-2 Z M2 11 h20 v2 h-20 Z M5 5.5 l1.5 -1.5 l13 14 l-1.5 1.5 Z M18 4 l1.5 1.5 l-13 14 l-1.5 -1.5 Z' },
+bread: { tint: '#FBEFC8', ink: '#9A6B00', path: 'M3 12 C3 6 8 4 12 4 C16 4 21 6 21 12 V18 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2 -2 Z' }
+};
+const tray = items.filter((x) => !x.zone).map((x, i) => ({
+...x, ...look[x.kind],
+pressed: sel === x.id ? 'true' : 'false',
+border: sel === x.id ? '2px solid #2F7D32' : '1px solid #ECE6D6',
+anim: sel === x.id ? 'wiggle .5s ease-in-out infinite' : 'cardin .35s ease both',
+pick: () => this.setState({ sel: sel === x.id ? null : x.id }),
+dragStart: (e) => { try { e.dataTransfer.setData('text/plain', x.id); } catch (err) {} this.setState({ drag: x.id, sel: x.id }); }
+}));
+const zones = [['fridge', 'Fridge'], ['pantry', 'Pantry'], ['freezer', 'Freezer']];
+const bins = zones.map(([z, label]) => {
+const inZone = items.filter((x) => x.zone === z);
+const n = pops[z] || 0;
+const hot = over === z || (sel && !st.drag);
+return {
+label, isFridge: z === 'fridge', isPantry: z === 'pantry', isFreezer: z === 'freezer',
+aria: sel ? 'Put the selected item in the ' + label : label,
+countText: inZone.length === 1 ? '1 item' : inZone.length + ' items',
+chips: inZone.map((x) => ({ name: x.name })),
+bg: over === z ? '#DDEFD2' : (z === 'pantry' ? '#FBEFC8' : '#EAF4E3'),
+border: over === z ? '3px dashed #2F7D32' : (hot ? '2px dashed #2F7D32' : '2px solid transparent'),
+anim: n ? ((n % 2 ? 'popA' : 'popB') + ' .45s ease') : 'none',
+over: (e) => { e.preventDefault(); if ((this.state || {}).over !== z) this.setState({ over: z }); },
+leave: () => this.setState({ over: null }),
+drop: (e) => { e.preventDefault(); let id = null; try { id = e.dataTransfer.getData('text/plain'); } catch (err) {} this.place(id || (this.state || {}).drag, z); },
+tap: () => { const s2 = this.state || {}; if (s2.sel) this.place(s2.sel, z); }
+};
+});
+const done = items.filter((x) => x.zone).length;
+return {
+tray, bins, doneCount: done, pct: (done * 20) + '%',
+notDone: done < items.length, isDone: done === items.length,
+headline: done < items.length ? 'Where does each one go?' : 'Nice work, everything has a home',
+reset: () => this.setState({ items: this.start(), sel: null, over: null, drag: null, pops: {} })
+};
+}
+}
+</script>
+</body>
+</html>
