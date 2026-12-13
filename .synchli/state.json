@@ -1,0 +1,25 @@
+{
+ "last": "codex",
+ "claude": {
+  "session": "9be14bcb-3f1e-4b67-8a67-fcfc1481cae5",
+  "seen": 11,
+  "cool_until": 0,
+  "turns": 3,
+  "in": 88257,
+  "out": 3059,
+  "cached": 138135,
+  "model": null
+ },
+ "codex": {
+  "session": "01a1e064-98a1-7e90-88e4-08670857bc27",
+  "seen": 12,
+  "cool_until": 0,
+  "turns": 4,
+  "in": 247292,
+  "out": 15780,
+  "cached": 1378176,
+  "model": null
+ },
+ "first": "codex",
+ "tools": true
+}

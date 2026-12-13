@@ -1,0 +1,15 @@
+{
+ "mcpServers": {
+  "synchli-memory": {
+   "command": "python3",
+   "args": [
+    "/Users/redonhalimaj/Development/Booger Aids/Personal/sackerl/synchli_memory.py",
+    "serve",
+    "--db",
+    "/Users/redonhalimaj/Development/Booger Aids/Personal/sackerl/.synchli/memory.db",
+    "--author",
+    "claude"
+   ]
+  }
+ }
+}

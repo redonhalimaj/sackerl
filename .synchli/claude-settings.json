@@ -1,0 +1,29 @@
+{
+ "hooks": {
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 '/Users/redonhalimaj/Development/Booger Aids/Personal/sackerl/synchli.py' _claude-stop"
+     }
+    ]
+   }
+  ],
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 '/Users/redonhalimaj/Development/Booger Aids/Personal/sackerl/synchli.py' _claude-prompt"
+     }
+    ]
+   }
+  ]
+ },
+ "permissions": {
+  "allow": [
+   "mcp__synchli-memory"
+  ]
+ }
+}
