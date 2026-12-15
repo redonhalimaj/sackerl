@@ -9,7 +9,7 @@
 
 ## Preconditions
 
-- Start the `94df2bb` Expo Go build with Metro on 8081 per [owner setup](README.md#one-time-owner-setup). Stay online with VoiceOver off.
+- Use the Expo SDK 58 build from `qa/stage1-gherkin` per [owner setup](README.md#one-time-owner-setup). Stay online with VoiceOver off.
 - Use accounts A and B on the **same device and Expo Go installation**. Use only your own isolated dev accounts, in separate households, with no membership in the other account's household. Do not use production data, real receipts, or real card details.
 - Establish B's baseline on **Home** first. Ideally B has no saved reviews and you see no **Continue a saved review** card after loading. If B has test reviews, note which they are and their count before starting. Sign out of B and sign in as A. Have a synthetic sample open with a distinct name such as **Milk QA06 account A**.
 
@@ -44,3 +44,5 @@ A's saved review appears before and after the account switch and never appears f
 Capture Home before switching and any unexpected row after switching, including a brief flash if possible. Record time, app commit, the test account aliases, receipt ID if available, and whether the row appeared during loading or afterward. Report ST1-M06 and checklist box 6 to independent QA. [Reporting](README.md#record-results-and-report-failures)
 
 **Result** — Date ____ / Tester ____ / Device ____ / Build commit ____ / Pass|Fail ____ / Notes ____
+
+**Status** Pass, owner-reported.

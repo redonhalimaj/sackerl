@@ -9,7 +9,7 @@
 
 ## Preconditions
 
-- Follow [owner setup](README.md#one-time-owner-setup) for the `94df2bb` build and Expo Go on port 8081. Use prepared dev account A, signed out at the welcome screen, with **Fridge** and **Pantry**.
+- Use the Expo SDK 58 build from `qa/stage1-gherkin` per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A, signed out at the welcome screen, with **Fridge** and **Pantry**.
 - Stay online with VoiceOver off. Use the synthetic sample. Do not use production data, real receipts, or real card details.
 - Use an account with **zero, one, or two** pending reviews. Take a picture of the starting count. If **Show more saved reviews** is visible or you count three rows before starting, use another prepared test account. The first page shows up to three rows, which can hide an extra pending receipt.
 - For each item use a unique name, such as **Milk QA01 1206**, **Bananas QA01 1206**, **Bread QA01 1206**, with your own run suffix. Verify these names are absent from **Stock** before you start.
@@ -60,3 +60,11 @@ All three corrections survive reopening and each line creates one stock row. The
 Capture the review status, placement progress, Home before and after, or relevant Stock list. Record time, app commit, the three names, receipt ID if available, and exact steps. Report as ST1-M01 to the Stage 1 QA reviewer and link the SCKRL follow-up. [Reporting](README.md#record-results-and-report-failures)
 
 **Result** — Date ____ / Tester ____ / Device ____ / Build commit ____ / Pass|Fail ____ / Notes ____
+
+### Owner screenshot review
+
+**Status** Pass, owner-reported. The screenshot records the review step of the physical iPhone run on the local Expo SDK 58 QA build. [Review screenshot](../evidence/st1-m01-review-in-progress.png)
+
+- The built-in receipt opened with three items. Milk was renamed to `Milk qa Test` and shows `2 l`. Bananas was renamed to `Bananas qa Test`. Both are marked reviewed.
+- Bread is still pending. The screen shows `1 needs review` and `Continue to placement` is disabled.
+- The owner reported the scenario passed. Reopen, F5 pending counts, placement, the Home toast, and final stock rows were outside the screenshot.

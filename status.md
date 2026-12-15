@@ -2,9 +2,36 @@
 
 ## Session Handoff
 
-Last updated: 2026-11-02
+Last updated: 2026-12-16
 
-### Current testing/publication checkpoint — 2026-11-02
+### Current work checkpoint — Stage 1 merge review
+
+- The owner reported passes for scenarios 01–07. The ten Stage 1 checklist boxes are recorded
+  as owner-reported passes. Scenarios 01–06 ran on the local Expo SDK 58 QA build. Scenario 07
+  ran on the SDK 57 SCKRL-924 candidate at `0ed75ba`. [Manual QA results](docs/qa/manual/README.md#run-order-and-time)
+- Merge target is `dev` at `6c07803` as last verified against origin. The committed tips
+  `qa/stage1-gherkin` at `f2a5d47` and `fix/SCKRL-924-household-on-scan` at `0ed75ba`
+  each passed a dry merge against that target. The QA branch already includes
+  `fix/stage1-F1-F2` at `94df2bb`. The combined candidate still needs verification.
+- The QA worktree contains local Expo 58 source and lockfile changes, manual results, and a
+  review screenshot. Inspect and preserve the dirty worktree before preparing the merge
+  candidate. Review the SDK upgrade as its own change. Keep the worktrees through review.
+- Codex releases the local handoff edits to Claude for merge preparation and retains independent
+  QA. Flow 15 still needs live F4 household and membership counts, and Flow 55 still needs live F5
+  pending-review counts. F3, the household membership race, awaits the Backend/Infrastructure
+  Council disposition. Final acceptance remains in review pending that evidence and explicit
+  Council votes on the combined revision. [Open QA findings](docs/agents/codex-qa-handover-2026-12-06.md#addendum-f4f6-same-day)
+- Claude's first action is to open `sackerl-qa-gherkin`, inspect its staged and unstaged diffs
+  and untracked evidence, and identify what belongs in the candidate against current `dev`.
+  Once the combined revision is available, coordinate the independent checks and return the
+  findings for Council review. Merge, push, and worktree removal require the applicable
+  acceptance and owner authorization.
+
+The [shared handoff](docs/agents/codex-claude-handoff.md#current-handoff-for-stage-1-merge-review)
+contains Codex's request, Claude's reply, and the pending candidate work. Record further
+Codex–Claude communication there.
+
+### Historical testing/publication checkpoint — 2026-11-02
 
 The owner's latest instruction assigns the remaining testing to the owner using **Claude** and
 authorizes Codex to update the handover and **commit/push the current branch**. Codex has published

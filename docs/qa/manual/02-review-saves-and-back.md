@@ -9,7 +9,7 @@
 
 ## Preconditions
 
-- Start the `94df2bb` build in Expo Go on 8081 per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A, with VoiceOver off. Use only synthetic samples. Do not use production data, real receipts, or real card details.
+- Use the Expo SDK 58 build from `qa/stage1-gherkin` per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A, with VoiceOver off. Use only synthetic samples. Do not use production data, real receipts, or real card details.
 - Make one saved sample with a distinct Milk name such as **Milk QA02 baseline**. Reopen that same review from **Home** for each scenario. For 1a use two sessions on different devices, such as your iPhone and a simulator. Sign into A on both, open the saved review on both before either edits, and confirm the names match.
 - Start online. For 1b take just the testing device offline after the review is open, using [the offline steps](README.md#take-the-app-offline). Restore connectivity before 2. Use the latest confirmed saved name as the baseline for 1b and 2.
 - For each name edit, tap the line, change **Name**, then tap **Mark reviewed** inside the editor. The Back control is the top-left chevron, labeled **Back from receipt review** for accessibility.
@@ -50,7 +50,8 @@ Feature: Protect receipt corrections
     Then the review shows the original saved name
 
   Scenario: ST1-M02c confirm before leaving a dirty review (checklist 2)
-    Given the saved review is open and I have recorded its saved name
+    Given I have saved a baseline review and left it unplaced
+    And I reopened it from "Continue a saved review" on Home and recorded its saved Milk name
     When I rename the Milk line to "Milk QA02 discard me" and tap Back without tapping "Save review"
     Then "Leave this review?" shows "Your latest receipt review changes are not confirmed saved."
     And I can choose "Keep editing", "Reload latest", or "Discard changes"
@@ -61,6 +62,8 @@ Feature: Protect receipt corrections
     When I reopen the same receipt from "Continue a saved review" on Home
     Then the saved name is unchanged
 ```
+
+For 02c, prepare the baseline by marking all included items reviewed, tapping **Save review**, and waiting for **Review saved. Items are not in stock yet.** Tap **Done for now** and reopen the same receipt from Home. Leave the new **Milk QA02 discard me** edit unsaved.
 
 ## Expected result / pass criteria
 
@@ -73,3 +76,9 @@ Record 1a, 1b, and 2 separately. A stale save shows a conflict and preserves ses
 Capture both sessions for a conflict, the failure text and retained line for offline save, or the prompt and reopened name for Back. Record time, build, device(s), receipt ID if available, the names used, and the order of the taps. Report under ST1-M02a, b, or c and link the SCKRL follow-up. [Reporting](README.md#record-results-and-report-failures)
 
 **Result** — Date ____ / Tester ____ / Device ____ / Build commit ____ / Pass|Fail ____ / Notes ____
+
+### Owner run follow-up
+
+**Status** Pass, owner-reported for Scenario 02. This covers 02a (stale save), 02b (offline save), and 02c (Back and discard). The detailed retest below is for 02c.
+
+**ST1-M02c (checklist 2) — Pass, owner-reported retest.** The owner saved the Bread and Bananas changes, then discarded an unsaved Milk edit. The saved Bread and Bananas changes persisted and Milk retained its previously saved value. This resolves the earlier Verify result for 02c.

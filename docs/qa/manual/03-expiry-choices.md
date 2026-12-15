@@ -9,7 +9,7 @@
 
 ## Preconditions
 
-- Start the `94df2bb` Expo Go build on port 8081 per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A, online, with VoiceOver off. Use the synthetic sample. Do not use production data, real receipts, or real card details.
+- Use the Expo SDK 58 build from `qa/stage1-gherkin` per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A, online, with VoiceOver off. Use the synthetic sample. Do not use production data, real receipts, or real card details.
 - Save a sample with a distinct Milk name such as **Milk QA03**. Keep the receipt unplaced. Reopen it from **Home** and use the same line for all three examples.
 - To make **Unknown** a real change, first open that line, select **Has a date**, type `2027-01-15` in **YYYY-MM-DD**, and tap **Mark reviewed** and **Save review**. Wait for save confirmation, tap **Done for now**, and reopen the review. Run the examples in table order.
 
@@ -49,3 +49,5 @@ All three choices persist after separate server saves and reopening from Home. C
 Capture the selected choice before saving, the save result, and the reopened row or editor. Record the time, receipt ID if available, the date entered, the device language and region, and which example failed. Report ST1-M03 and checklist box 4. [Reporting](README.md#record-results-and-report-failures)
 
 **Result** — Date ____ / Tester ____ / Device ____ / Build commit ____ / Pass|Fail ____ / Notes ____
+
+**Status** Pass, owner-reported.

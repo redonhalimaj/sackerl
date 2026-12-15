@@ -9,40 +9,44 @@ Device / build: (fill in) · Date: (fill in)
 
 ## 1. Save failures and conflicts (304) (sim ok)
 
-- [ ] Open a receipt review on two devices or sessions. Edit and save on A, then edit and save on B. B shows a
+- [x] Open a receipt review on two devices or sessions. Edit and save on A, then edit and save on B. B shows a
       conflict, keeps your draft, and offers keep editing / reconcile / discard. Nothing is silently lost.
-- [ ] Turn on airplane mode, edit a line and tap Save. You see a clear failure, the draft is kept, and you stay in
+- [x] Turn on airplane mode, edit a line and tap Save. You see a clear failure, the draft is kept, and you stay in
       review.
+
+[Scenario 02 owner result](manual/02-review-saves-and-back.md#owner-run-follow-up)
 
 ## 2. Back with unsaved edits (304) (sim ok)
 
-- [ ] Edit a line without saving and tap Back. You are asked to keep editing, save, or discard. Discarding
-      leaves the saved review unchanged.
+- [x] Edit a line without saving and tap Back. Discarding leaves the saved review unchanged.
+      Owner retest preserved the saved Bread and Bananas changes and the previous Milk value.
+      The prompt offered **Keep editing**, **Reload latest**, and **Discard changes**.
+      [ST1-M02c owner result](manual/02-review-saves-and-back.md#owner-run-follow-up)
 
 ## 3. VoiceOver (304, 305)
 
 Settings → Accessibility → VoiceOver on.
 
-- [ ] Review rows read the item name, quantity and state, for example "Edit Milk" and "Mark Milk reviewed".
-- [ ] Placement: you can place every item using only VoiceOver. Select an item, then use the zone actions (swipe
+- [x] Review rows read the item name, quantity and state, for example "Edit Milk" and "Mark Milk reviewed".
+- [x] Placement: you can place every item using only VoiceOver. Select an item, then use the zone actions (swipe
       up/down) or zone buttons. No drag is needed.
-- [ ] The "Add to stock" result and the toast are announced.
+- [x] The "Add to stock" result and the toast are announced.
 
 ## 4. Expiry choice (312) (sim ok)
 
-- [ ] On a review line, set expiry to **unknown**, then to **a date**, then to **no date**. Save, leave, and reopen
+- [x] On a review line, set expiry to **unknown**, then to **a date**, then to **no date**. Save, leave, and reopen
       the review. Each choice persists.
 
 ## 5. Offline (312, 305)
 
-- [ ] Airplane mode on Home: pending reviews show an error or retry state, not an empty list that pretends
+- [x] Airplane mode on Home: pending reviews show an error or retry state, not an empty list that pretends
       nothing is pending.
-- [ ] Airplane mode on "Add to stock": you see the neutral "not sure yet" state, not success or failure. Turn
+- [x] Airplane mode on "Add to stock": you see the neutral "not sure yet" state, not success or failure. Turn
       the network back on and use Check status / Try again. Items appear exactly once.
 
 ## 6. Account isolation (312) (sim ok)
 
-- [ ] Account A saves a review and taps Done for now. Sign out, then sign in as account B. A's pending review
+- [x] Account A saves a review and taps Done for now. Sign out, then sign in as account B. A's pending review
       does **not** appear on B's Home.
 
-Result: (n) / 10 passed. Tickets opened: (list)
+Result: 10 / 10 passed, owner-reported across scenarios 02–06. Tickets opened: (list)

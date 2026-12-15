@@ -9,7 +9,7 @@
 
 ## Preconditions
 
-- Start `94df2bb` in Expo Go on port 8081 per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A with **Fridge** and **Pantry**. Keep VoiceOver off and leave the dropped-response fault flag unset. Do not use production data, real receipts, or real card details.
+- Use the Expo SDK 58 build from `qa/stage1-gherkin` per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A with **Fridge** and **Pantry**. Keep VoiceOver off and leave the dropped-response fault flag unset. Do not use production data, real receipts, or real card details.
 - Follow the [offline steps](README.md#take-the-app-offline). Begin online. Turn off Wi-Fi as well as enabling Airplane Mode. Keep the app open during each outage. Switch the network on and off only where the scenario calls for it.
 - Save one complete unplaced sample with unique names such as **Milk QA05**, **Bananas QA05**, and **Bread QA05**. Verify those names are absent from **Stock**. Use the same receipt throughout. On **Home**, open the saved review and check the names before placement. Note which storage place you assign to each item so you can check what survives the restart.
 
@@ -73,3 +73,5 @@ pnpm --filter @sackerl/mobile test lib/receipt-placement-screen.test.tsx -t 'QA 
 Capture Home before and after the retry, each placement message, the recovery screen after reopening, or any duplicate rows. Write the time and network state for every **Add to stock**, **Check status**, and **Try again** tap. Include receipt ID if available, the tagged item names, and whether you closed Expo Go. Report ST1-M05a or b and the affected box or finding. Restore your original network settings. [Reporting](README.md#record-results-and-report-failures)
 
 **Result** — Date ____ / Tester ____ / Device ____ / Build commit ____ / Pass|Fail ____ / Notes ____
+
+**Status** Pass, owner-reported.

@@ -9,7 +9,7 @@
 
 ## Preconditions
 
-- Launch the `94df2bb` build with `pnpm dev:mobile` and Expo Go on port 8081 per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A with **Fridge** and **Pantry**, and keep it online. Use the synthetic sample. Do not use production data, real receipts, or real card details.
+- Use the Expo SDK 58 build from `qa/stage1-gherkin` per [owner setup](README.md#one-time-owner-setup). Use prepared dev account A with **Fridge** and **Pantry**, and keep it online. Use the synthetic sample. Do not use production data, real receipts, or real card details.
 - Open a new sample. Give its three names a unique suffix if you have run other placement tests. If the editor marks a line reviewed while tagging it, use **Reviewed** on the row to return it to a needs-review state. Start with the review open and all three items included.
 - In iOS **Settings > Accessibility > VoiceOver**, turn VoiceOver on and turn up spoken volume. Return to Expo Go. Swipe right or left to move focus, double-tap to activate, and use three fingers to scroll. **Verify** speech on a known button before beginning.
 
@@ -57,3 +57,5 @@ Mark 3a, 3b, and 3c separately. Listen for quantity and state as you move throug
 Write what VoiceOver said, the focused control, the gesture, and what was visible. Capture a screen recording if available, and add notes if the recording misses speech. Record time, VoiceOver and iOS settings, receipt ID if available, and which of ST1-M04a, b, or c failed. Restore your original VoiceOver setting after the run. [Reporting](README.md#record-results-and-report-failures)
 
 **Result** — Date ____ / Tester ____ / Device ____ / Build commit ____ / Pass|Fail ____ / Notes ____
+
+**Status** Pass, owner-reported.
