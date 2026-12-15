@@ -56,3 +56,40 @@ describe('PATCH /household rejects unreadable bodies with 400 (SCKRL-913)', () =
     expect(mocks.profile.updateHousehold).not.toHaveBeenCalled();
   });
 });
+
+describe('PATCH /household applies the name after an F3 orphan repair', () => {
+  const repaired = { id: 'h1', name: 'Old name', role: 'owner' };
+
+  it('renames a repaired owned household to the requested name', async () => {
+    mocks.profile.getHousehold.mockResolvedValue(null);
+    mocks.profile.ensureHousehold.mockResolvedValue(repaired);
+    mocks.profile.updateHousehold.mockResolvedValue({ ...repaired, name: 'Kitchen' });
+
+    const response = await PATCH(request(JSON.stringify({ name: 'Kitchen' })));
+
+    expect(response.status).toBe(200);
+    expect(mocks.profile.updateHousehold).toHaveBeenCalledWith(expect.anything(), {
+      name: 'Kitchen',
+    });
+    await expect(response.json()).resolves.toMatchObject({ household: { name: 'Kitchen' } });
+  });
+
+  it('does not rename when the user only joined another household', async () => {
+    mocks.profile.getHousehold.mockResolvedValue(null);
+    mocks.profile.ensureHousehold.mockResolvedValue({ ...repaired, role: 'member' });
+
+    const response = await PATCH(request(JSON.stringify({ name: 'Kitchen' })));
+
+    expect(response.status).toBe(200);
+    expect(mocks.profile.updateHousehold).not.toHaveBeenCalled();
+  });
+
+  it('skips the extra update when the name already matches', async () => {
+    mocks.profile.getHousehold.mockResolvedValue(null);
+    mocks.profile.ensureHousehold.mockResolvedValue({ ...repaired, name: 'Kitchen' });
+
+    await PATCH(request(JSON.stringify({ name: ' Kitchen ' })));
+
+    expect(mocks.profile.updateHousehold).not.toHaveBeenCalled();
+  });
+});
