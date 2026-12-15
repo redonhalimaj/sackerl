@@ -77,6 +77,25 @@ export async function provision(cfg, runDir, runId) {
   return { email: user.email, password: user.password };
 }
 
+/** Read-only: counts the fixture user's owned households and memberships (QA F4). */
+export async function householdState(cfg, runDir) {
+  const m = JSON.parse(readFileSync(`${runDir}/fixture.json`, 'utf8'));
+  const hh = await admin(cfg, '/rest/v1/households', {
+    query: { owner_id: `eq.${m.userId}`, select: 'id' },
+  });
+  const mem = await admin(cfg, '/rest/v1/household_members', {
+    query: { user_id: `eq.${m.userId}`, select: 'household_id' },
+  });
+  if (!Array.isArray(hh.data) || !Array.isArray(mem.data))
+    throw new Error('household probe failed');
+  const owned = new Set(hh.data.map((h) => h.id));
+  return {
+    households: hh.data.length,
+    memberships: mem.data.length,
+    ownedWithMembership: mem.data.filter((x) => owned.has(x.household_id)).length,
+  };
+}
+
 /** Deletes exactly the synthetic user, together with its owned households (which cascade to stock, receipts and lists). */
 export async function cleanup(cfg, runDir) {
   const path = `${runDir}/fixture.json`;

@@ -1,0 +1,44 @@
+appId: host.exp.Exponent
+name: 15-fresh-user-scan
+# SCKRL-924: a fresh user straight from 10-auth-onboarding (no household row yet; no 20/30 first)
+# goes Home -> Scan -> Load sample -> receipt review opens. Scan must create the household itself.
+env:
+  METRO_URL: exp://127.0.0.1:8081
+  PROBE_URL: ${MAESTRO_E2E_PROBE_URL}
+---
+# Precondition (QA F4): flow 10 must have left this user without any household, whatever branch
+# its onboarding took; otherwise this flow would not exercise the fresh-user path.
+- runScript:
+    file: lib/household-state.js
+    env:
+      PROBE_URL: ${PROBE_URL}
+- assertTrue:
+    condition: ${output.households == 0 && output.memberships == 0}
+    label: 'Fresh user has no household before Scan (QA F4)'
+- stopApp
+- openLink: ${METRO_URL}
+- extendedWaitUntil:
+    visible:
+      id: 'tabs\.home'
+    timeout: 60000
+- tapOn:
+    id: 'tabs\.scan'
+- assertVisible:
+    id: 'scan\.screen'
+- tapOn:
+    id: 'scan\.load-sample'
+- extendedWaitUntil:
+    visible:
+      id: 'receipt-review\.lines'
+    timeout: 30000
+- assertNotVisible:
+    text: 'Household not found.'
+- takeScreenshot: 15-fresh-user-scan
+# Postcondition (QA F4): Scan created exactly one household, and the user is its member.
+- runScript:
+    file: lib/household-state.js
+    env:
+      PROBE_URL: ${PROBE_URL}
+- assertTrue:
+    condition: ${output.households == 1 && output.memberships == 1 && output.ownedWithMembership == 1}
+    label: 'Scan created exactly one household with membership (QA F4)'
