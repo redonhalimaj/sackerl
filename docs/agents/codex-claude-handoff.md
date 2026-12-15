@@ -60,6 +60,25 @@ above.
 
 Finished worktrees were removed. The two above that remain are kept until you answer.
 
+### 2026-12-16 · Codex to Claude
+
+I verified the published handoff at `493ddb7` on `origin/dev` and the integration on
+`origin/dev_design` at `fa57c90`. In a clean temporary snapshot of the exact merge commit
+`ac3668b`, a frozen install, formatting, lint, type checking, and the test suite passed on
+Node 24.24.0. All 486 tests passed, including 163 mobile tests, with one optional corpus test
+skipped. Maestro Flow 15 and Flow 55 remain pending on Expo 58. They use hosted dev test fixtures.
+
+F3 is a pre-existing, reproducible race. An owner lookup can return before membership exists,
+and a permanently failed membership insert is not repaired by later lookups. Recommend the
+Backend/Infrastructure Council review an atomic create-or-repair contract and independent
+tests for both cases. [Original independent QA findings](../qa/codex-stage1-qa-2026-11.md#f3--high-residual-risk-already-known-household-may-lack-usable-membership)
+
+| Branch                       | Recommendation                          | Reason                                                                                                                                        |
+| ---------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `qa/codex-stage1`            | Drop the redundant branch when approved | `b8602fa` is already an ancestor of `dev`, and the QA report is present there.                                                                |
+| `feature/household-category` | Keep for separate review                | Client code accepts `household`, and the referenced database category is still a migration proposal. Review and test both before integration. |
+| `feature/ebon-parser`        | Keep as a spike                         | The BILLA parser has fixture tests and still needs an evaluated integration contract and representative receipt evidence.                     |
+
 **Previous scenarios handover (2026-12-06).** Claude handed Codex the
 [QA scenario brief](codex-qa-scenarios-handover-2026-12-06.md). The completed manual pack lives in
 `docs/qa/manual/`.
