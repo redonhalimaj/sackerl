@@ -2,6 +2,40 @@
 
 ## Session Handoff
 
+> ### ⚠️ HIGH IMPORTANCE — open items (2026-12-16)
+>
+> Stage 1, SCKRL-924, Expo SDK 58 and the SCKRL-921 spike are merged into `dev` (`ac3668b`), with
+> Codex and Claude reviewer verification. These items stay open while backlog work continues.
+> Answer them as they come up.
+>
+> 1. **F3: household without usable membership (High).** The fix is built and **not merged**, on
+>    `fix/F3-ensure-household` (`4244ea7`). It adds the atomic `ensure_household()` RPC, an orphan
+>    backfill and a membership-first `getHousehold`. Format, lint, typecheck and test all pass, and
+>    the disposable PG suite passes 126/126. The independent reviewer voted SUPPORT, and their one
+>    minor finding is fixed. Brief: [F3 Council brief](docs/council/F3-household-membership.md).
+>    - **Merge blocker:** the client calls the new RPC, so the migration
+>      `20261216100000_f3_ensure_household.sql` must be applied to hosted dev, with owner approval,
+>      **before** merging. Then verify the PostgREST `rpc` call and the PT401/PT404/PT409 status
+>      mapping live.
+>    - **Council questions still open.** §6 of the brief records provisional answers for each:
+>      option choice; backfill; member-of-another-household behaviour; lock strategy;
+>      membership-first `getHousehold`; profile creation in the RPC; Done criteria and QA owner;
+>      ticket number and owner.
+>    - **Known follow-up (nit):** `updateHousehold*` still filter on `owner_id` while reads use
+>      membership. A non-owner member gets 404 on rename.
+> 2. **F4/F5 live evidence.** Maestro Flow 15 (fresh-user household) and Flow 55 (pending-review
+>    count) have never run on Expo 58. They need the simulator and hosted dev fixtures.
+> 3. **Unmerged branches (Codex recommendation: keep).** `feature/household-category` needs its
+>    database category migration reviewed. `feature/ebon-parser` is a spike that needs an integration
+>    contract and representative receipts.
+> 4. **SCKRL-921 matcher:** the real-receipt measurement was **NO-GO**. Excluding exact matches,
+>    precision is 74% and coverage 52%. It needs more receipts (including LIDL), or the owner
+>    accepts suggest-only or drops it.
+> 5. **Branch policy:** `dev_design` is design-only during the redesign. Make no `dev` ↔
+>    `dev_design` merges until the owner says so.
+> 6. **Dependencies:** GitHub reports 151 Dependabot alerts on the default branch, 7 of them
+>    critical. Triage is pending.
+
 - **SCKRL-921 (2026-11-05):** the spike is merged into stage1 with a conditional GO. It is blocked on the owner's real receipts. To resume, see [the SCKRL-921 resume note](docs/agents/sckrl-921-resume-2026-11-05.md).
 
 Last updated: 2026-12-16
@@ -1355,7 +1389,7 @@ The canonical backlog is now defined in [features.md](features.md), with high-le
 | 2026-11-04 | [SCKRL-908](docs/council/SCKRL-908.md) mobile E2E: driver switched from simdrive to Maestro 2.12.1, with owner approval (host Accessibility trust unavailable). Live run 8/8 on the iPhone 17 simulator against dev (`20261104105619-sjay`), with synthetic-user cleanup. Independent QA AGREE (own run 8/8), then Chair AGREE; merged into stage1 as 5d12366. The 304/312 native navigation and accessibility evidence now comes from these flows. Follow-ups: SCKRL-922 (auth email field overflow) and SCKRL-923 (shopping-list Add needs two taps).                                                                                                                                         | Chair              |
 | 2026-11-04 | [SCKRL-305](docs/council/SCKRL-305.md) placement screen merged into stage1 (68699b2) after independent QA AGREE and Chair AGREE. Maestro default suite 10/10 (`20261104132316-moao`) and fault suite 3/3. It switches Home to `listUnplacedReceiptReviews` (placed receipts no longer appear as pending) and adds flow 51 (same receipt resumes after restart). **Owner decision A:** remaining SCKRL-304/312 items accepted on unit and connected evidence plus the one-time [manual checklist](docs/qa/stage1-manual-checklist.md). **SCKRL-304, 312, 305 Done.** Follow-up SCKRL-924 (Stage 1 blocker): Scan shows 'Household not found' for a fresh user.                                   | Chair              |
 | 2026-11-04 | Owner direction: Codex/GPT takes the independent QA seat for Stage 1, using [codex-qa-handover-2026-11-04](docs/agents/codex-qa-handover-2026-11-04.md). Codex is QA only and writes no product code; its results go in `docs/qa/codex-stage1-qa-2026-11.md`. Claude sessions resume implementation afterwards. SCKRL-924 is in progress in Claude w2 (`fix/SCKRL-924-household-on-scan`, not merged).                                                                                                                                                                                                                                                                                          | Chair              |
-| 2026-11-05 | Independent Codex Stage 1 QA: **OBJECT** to dev merge; [report](docs/qa/codex-stage1-qa-2026-11.md). Fresh checks: 471 unit tests + 1 skipped, 82 dev API, Maestro default 10/10, fault 3/3 and forced direct replay 3/3; synthetic cleanup confirmed. Reproduced failed attempt persistence and stale placement-status copy. Known household-membership race documented; candidate 924 focused tests pass 38/38, native startup remains pending. Ten actual manual boxes remain unverified; historical Done/owner decision A preserved. QA-only council revisions and votes are recorded in the report; no product edits, migration, deployment or merge. | Codex QA / Council |
+| 2026-11-05 | Independent Codex Stage 1 QA: **OBJECT** to dev merge; [report](docs/qa/codex-stage1-qa-2026-11.md). Fresh checks: 471 unit tests + 1 skipped, 82 dev API, Maestro default 10/10, fault 3/3 and forced direct replay 3/3; synthetic cleanup confirmed. Reproduced failed attempt persistence and stale placement-status copy. Known household-membership race documented; candidate 924 focused tests pass 38/38, native startup remains pending. Ten actual manual boxes remain unverified; historical Done/owner decision A preserved. QA-only council revisions and votes are recorded in the report; no product edits, migration, deployment or merge.                                      | Codex QA / Council |
 
 ## Open Decisions
 
