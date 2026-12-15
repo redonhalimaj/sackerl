@@ -153,18 +153,19 @@ export function PaperBag({
 
     breathe.setValue(0);
 
+    const easing = Easing.inOut((value) => Easing.ease(value));
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(breathe, {
           toValue: 1,
           duration: 2600,
-          easing: Easing.inOut(Easing.ease),
+          easing,
           useNativeDriver: true,
         }),
         Animated.timing(breathe, {
           toValue: 0,
           duration: 2600,
-          easing: Easing.inOut(Easing.ease),
+          easing,
           useNativeDriver: true,
         }),
       ]),

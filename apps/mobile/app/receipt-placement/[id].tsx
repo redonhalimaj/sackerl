@@ -6,8 +6,7 @@ import {
 } from '@sackerl/api-client';
 import { colors, nativeFont } from '@sackerl/tokens';
 import { categoryMeta } from '@sackerl/ui';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { usePreventRemove } from 'expo-router/react-navigation';
+import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import {
   ActivityIndicator,
@@ -20,6 +19,7 @@ import {
   StyleSheet,
   Text,
   View,
+  type ViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -312,7 +312,7 @@ export default function ReceiptPlacementRoute(): JSX.Element {
   }, [router, state.phase, state.placement]);
 
   // ---- drag support (enhancement; the tap path below is complete on its own) ----
-  const zoneRefs = useRef(new Map<string, View | null>());
+  const zoneRefs = useRef(new Map<string, ViewInstance | null>());
   const zoneRects = useRef(new Map<string, ZoneRect>());
   const [hoverZoneId, setHoverZoneId] = useState<string | null>(null);
   const hoverRef = useRef<string | null>(null);

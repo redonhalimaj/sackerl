@@ -16,6 +16,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   View,
@@ -315,7 +316,7 @@ export default function HomeRoute(): JSX.Element {
   const authScope = `${session?.user?.id ?? ''}:${session?.access_token ?? ''}`;
   const authScopeRef = useRef(authScope);
   authScopeRef.current = authScope;
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
   const [expiringItems, setExpiringItems] = useState<readonly ExpiringSummaryItem[]>([]);
   const [expiringTotal, setExpiringTotal] = useState(0);

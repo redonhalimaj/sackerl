@@ -7,8 +7,7 @@ import {
   type ReceiptReview,
 } from '@sackerl/api-client';
 import { categoryMeta } from '@sackerl/ui';
-import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
-import { usePreventRemove } from 'expo-router/react-navigation';
+import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import {
   ActivityIndicator,
@@ -212,7 +211,7 @@ export default function ReceiptReviewRoute(): JSX.Element {
   usePreventRemove(
     loadedScope === scope &&
       (hasUnsavedChanges || uncertainSave || conflict || saveState === 'saving'),
-    ({ data }) => {
+    ({ repeat }) => {
       if (savingRef.current) {
         Alert.alert('Saving review', 'Please wait for the save result before leaving.');
         return;
@@ -221,7 +220,9 @@ export default function ReceiptReviewRoute(): JSX.Element {
         if (scopeRef.current === scope) void loadReview();
       };
       const discardForExit = () => {
-        if (scopeRef.current === scope && !savingRef.current) navigation.dispatch(data.action);
+        if (scopeRef.current !== scope || savingRef.current) return;
+        setLoadedScope(null);
+        repeat();
       };
       Alert.alert(
         'Leave this review?',
@@ -235,7 +236,6 @@ export default function ReceiptReviewRoute(): JSX.Element {
           {
             text: 'Discard changes',
             style: 'destructive',
-            // Re-dispatch the original action; usePreventRemove permits this action to continue.
             onPress: discardForExit,
           },
         ],

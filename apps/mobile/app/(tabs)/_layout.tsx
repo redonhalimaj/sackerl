@@ -76,7 +76,11 @@ function TabIcon({ color, name, size = 22, sw = 1.6 }: TabIconProps): JSX.Elemen
   );
 }
 
-function SackerlTabBar({ descriptors, navigation, state }: BottomTabBarProps): JSX.Element | null {
+function SackerlTabBar({
+  descriptors,
+  navigateToTab,
+  state,
+}: BottomTabBarProps): JSX.Element | null {
   const insets = useSafeAreaInsets();
   const activeRoute = state.routes[state.index];
 
@@ -101,7 +105,7 @@ function SackerlTabBar({ descriptors, navigation, state }: BottomTabBarProps): J
             key={tab.name}
             onPress={() => {
               if (route && !isActive) {
-                navigation.navigate(route.name, route.params);
+                navigateToTab(route.key);
               }
             }}
             style={[styles.tab, tab.primary ? styles.primaryTab : null]}

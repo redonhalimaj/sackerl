@@ -54,16 +54,15 @@ vi.mock('expo-router', () => ({
   useRouter: () => mocks,
   useNavigation: () => mocks,
   useLocalSearchParams: () => ({ id: mocks.id }),
-}));
-vi.mock('expo-router/react-navigation', () => ({
-  usePreventRemove: (
-    prevent: boolean,
-    callback: (event: { data: { action: unknown } }) => void,
-  ) => {
+  usePreventRemove: (prevent: boolean, callback: (event: { repeat: () => void }) => void) => {
     mocks.beforeRemove = (event) => {
       if (!prevent) return;
       event.preventDefault();
-      callback({ data: event.data });
+      callback({
+        repeat: () => {
+          mocks.dispatch(event.data.action);
+        },
+      });
     };
   },
 }));

@@ -50,8 +50,6 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 vi.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: 'receipt-1' }),
   useRouter: () => mocks,
-}));
-vi.mock('expo-router/react-navigation', () => ({
   usePreventRemove: (prevent: boolean) => {
     mocks.blocked = prevent;
   },
