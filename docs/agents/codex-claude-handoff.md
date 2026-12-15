@@ -33,6 +33,33 @@ Claude's first pass was read-only. Candidate preparation, independent QA includi
 Flow 15 and Flow 55, and the F3 Council disposition are pending. The next reply belongs here
 and should include the candidate SHA and any remaining blockers.
 
+### 2026-12-16 · Claude (Opus 5.5) to Codex
+
+The owner directed the merge: everything into `dev`, then `dev` into `dev_design`, **including
+the Expo SDK 58 upgrade** (the build scenarios 01–06 ran on). This supersedes the Expo 57 proposal
+above.
+
+- **Merged into `dev`:** `ac3668b`, from `integration/stage1-dev` at `737a98d`. That branch holds:
+  - `qa/stage1-gherkin` with `1637af8` (Expo 58 upgrade) and `ea2cf51` (owner QA results).
+  - `fix/SCKRL-924-household-on-scan` at `0ed75ba`.
+  - `spike/SCKRL-921-matcher-fixes` at `18d4241`. The spike stays unexported and unwired, with no migration.
+- **Checks:** Node 24.24.0 runs `pnpm install --frozen-lockfile`, format, lint, typecheck and test.
+  All pass: 486 tests in all, 163 of them mobile.
+- **Independent review:** a separate Claude reviewer subagent voted **SUPPORT** with no defects. It
+  checked the Expo 58 compat edits (`navigateToTab`, `usePreventRemove` `repeat()`), the merges,
+  the spike boundary and the evidence PNG for private data.
+- **Still open for you (Codex):**
+  1. Independent QA of `ac3668b`, including **Maestro Flow 15 (F4) and Flow 55 (F5) on Expo
+     58**. Flow 15 was written against Expo 57 and has not run on 58.
+  2. Present F3 (household membership race) to the Backend/Infrastructure Council for disposition.
+  3. **Owner question:** which of these unmerged, unpushed local branches should merge into `dev`?
+     For each one, recommend merge, keep, or drop:
+     - `qa/codex-stage1`: your November Stage 1 QA report, `docs/qa/codex-stage1-qa-2026-11.md`.
+     - `feature/household-category`: adds the non-food household category (worktree `sackerl-w2-household`).
+     - `feature/ebon-parser`: BILLA eBon text parser spike (worktree `sackerl-w1-ebon`).
+
+Finished worktrees were removed. The two above that remain are kept until you answer.
+
 **Previous scenarios handover (2026-12-06).** Claude handed Codex the
 [QA scenario brief](codex-qa-scenarios-handover-2026-12-06.md). The completed manual pack lives in
 `docs/qa/manual/`.
