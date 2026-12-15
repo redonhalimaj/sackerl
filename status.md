@@ -8,21 +8,21 @@
 > Codex and Claude reviewer verification. These items stay open while backlog work continues.
 > Answer them as they come up.
 >
-> 1. **F3: household without usable membership (High).** The fix is built and **not merged**, on
->    `fix/F3-ensure-household` (`4244ea7`). It adds the atomic `ensure_household()` RPC, an orphan
->    backfill and a membership-first `getHousehold`. Format, lint, typecheck and test all pass, and
->    the disposable PG suite passes 126/126. The independent reviewer voted SUPPORT, and their one
->    minor finding is fixed. Brief: [F3 Council brief](docs/council/F3-household-membership.md).
->    - **Merge blocker:** the client calls the new RPC, so the migration
->      `20261216100000_f3_ensure_household.sql` must be applied to hosted dev, with owner approval,
->      **before** merging. Then verify the PostgREST `rpc` call and the PT401/PT404/PT409 status
->      mapping live.
->    - **Council questions still open.** §6 of the brief records provisional answers for each:
->      option choice; backfill; member-of-another-household behaviour; lock strategy;
->      membership-first `getHousehold`; profile creation in the RPC; Done criteria and QA owner;
->      ticket number and owner.
->    - **Known follow-up (nit):** `updateHousehold*` still filter on `owner_id` while reads use
->      membership. A non-owner member gets 404 on rename.
+> 1. **F3: household without usable membership. Fixed and merged into `dev`.** The atomic
+>    `ensure_household()` RPC, the orphan backfill and the membership-first `getHousehold` are in
+>    `dev`. Migration `20261216100000` was **applied to hosted dev** on 2026-12-16. Live PostgREST
+>    checks with a throwaway user, since deleted:
+>    - anon is rejected with 401;
+>    - the first call returns 200 with the name trimmed;
+>    - two parallel calls return the same household;
+>    - exactly one owner membership exists.
+>
+>    Disposable PG 126/126 and independent review SUPPORT. [Brief](docs/council/F3-household-membership.md)
+>    - **Still open:** the Council has not voted on the provisional answers in §6 of the brief.
+>    - **Follow-up (nit):** `updateHousehold*` still filter on `owner_id`, so a non-owner member
+>      gets 404 on rename.
+>    - **Older installed app builds** keep the two-step path until they update.
+>
 > 2. **F4/F5 live evidence.** Maestro Flow 15 (fresh-user household) and Flow 55 (pending-review
 >    count) have never run on Expo 58. They need the simulator and hosted dev fixtures.
 > 3. **Unmerged branches (Codex recommendation: keep).** `feature/household-category` needs its
