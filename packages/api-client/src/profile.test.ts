@@ -121,19 +121,35 @@ describe('profile API client', () => {
     expect(fetchMock.mock.calls.at(-1)?.[1]?.method).toBe('POST');
   });
 
-  it('fetches an owned household before membership fallback', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
-      jsonResponse([
-        {
-          calendar_time_zone: 'Europe/Vienna',
-          created_at: '2026-05-24T20:01:00Z',
-          id: 'household-123',
-          name: 'Kitchen',
-          owner_id: 'user-123',
-          zones: ['fridge', 'pantry'],
-        },
-      ]),
+  it('does not report an owned household without membership as usable (F3)', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(jsonResponse([]));
+    const client = createSackerlProfileClient(config, { fetch: fetchMock });
+
+    await expect(client.getHousehold(context)).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      'https://sackerl.supabase.co/rest/v1/household_members?limit=1&order=household_id.asc&select=household_id%2Cuser_id%2Crole&user_id=eq.user-123',
     );
+  });
+
+  it('returns an owned household through the owner membership', async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        jsonResponse([{ household_id: 'household-123', role: 'owner', user_id: 'user-123' }]),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse([
+          {
+            calendar_time_zone: 'Europe/Vienna',
+            created_at: '2026-05-24T20:01:00Z',
+            id: 'household-123',
+            name: 'Kitchen',
+            owner_id: 'user-123',
+            zones: ['fridge', 'pantry'],
+          },
+        ]),
+      );
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
     await expect(client.getHousehold(context)).resolves.toMatchObject({
@@ -141,17 +157,12 @@ describe('profile API client', () => {
       ownerId: 'user-123',
       role: 'owner',
     });
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      'https://sackerl.supabase.co/rest/v1/households?limit=1&owner_id=eq.user-123&select=id%2Cowner_id%2Cname%2Czones%2Ccalendar_time_zone%2Ccreated_at',
-    );
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('fetches a member household with a deterministic fallback and derives role from the owner', async () => {
     const fetchMock = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse([]))
       .mockResolvedValueOnce(
         jsonResponse([
           {
@@ -185,64 +196,35 @@ describe('profile API client', () => {
       zones: ['fridge'],
     });
 
-    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
       'https://sackerl.supabase.co/rest/v1/household_members?limit=1&order=household_id.asc&select=household_id%2Cuser_id%2Crole&user_id=eq.user-123',
     );
-    expect(fetchMock.mock.calls[2]?.[0]).toBe(
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(
       'https://sackerl.supabase.co/rest/v1/households?id=eq.household-member&limit=1&select=id%2Cowner_id%2Cname%2Czones%2Ccalendar_time_zone%2Ccreated_at',
     );
   });
 
   it('returns null when the caller owns no household and has no membership', async () => {
-    const fetchMock = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(jsonResponse([]));
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(jsonResponse([]));
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
     await expect(client.getHousehold(context)).resolves.toBeNull();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('creates a v1 owned household and owner membership', async () => {
-    const fetchMock = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(
-        jsonResponse([
-          {
-            created_at: '2026-05-24T20:00:00Z',
-            email: 'test@sackerl.com',
-            id: 'user-123',
-            locale: 'de',
-          },
-        ]),
-      )
-      .mockResolvedValueOnce(
-        jsonResponse([
-          {
-            created_at: '2026-05-24T20:01:00Z',
-            id: 'household-123',
-            name: 'Kitchen',
-            owner_id: 'user-123',
-            zones: ['fridge', 'pantry', 'basement', 'freezer'],
-          },
-        ]),
-      )
-      .mockResolvedValueOnce(
-        jsonResponse([
-          {
-            household_id: 'household-123',
-            role: 'owner',
-            user_id: 'user-123',
-          },
-        ]),
-      );
+  it('ensures the household through one atomic RPC call (F3)', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      jsonResponse({
+        created_at: '2026-05-24T20:01:00Z',
+        id: 'household-123',
+        name: 'Kitchen',
+        owner_id: 'user-123',
+        zones: ['fridge', 'pantry', 'basement', 'freezer'],
+      }),
+    );
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
-    await expect(client.ensureHousehold(context, { name: 'Kitchen' })).resolves.toEqual({
+    await expect(client.ensureHousehold(context, { name: ' Kitchen ' })).resolves.toEqual({
       calendarTimeZone: 'Europe/Vienna',
       createdAt: '2026-05-24T20:01:00Z',
       id: 'household-123',
@@ -252,91 +234,45 @@ describe('profile API client', () => {
       zones: ['fridge', 'pantry', 'basement', 'freezer'],
     });
 
-    expect(fetchMock).toHaveBeenNthCalledWith(
-      5,
-      'https://sackerl.supabase.co/rest/v1/households?select=id%2Cowner_id%2Cname%2Czones%2Ccalendar_time_zone%2Ccreated_at',
-      expect.objectContaining({
-        body: JSON.stringify({ name: 'Kitchen', owner_id: 'user-123' }),
-        method: 'POST',
-      }),
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const url = new URL(requireString(fetchMock.mock.calls[0]?.[0]));
+    expect(url.pathname).toBe('/rest/v1/rpc/ensure_household');
+    expect(url.searchParams.get('select')).toBe(
+      'id,owner_id,name,zones,calendar_time_zone,created_at',
     );
-    expect(fetchMock).toHaveBeenNthCalledWith(
-      6,
-      'https://sackerl.supabase.co/rest/v1/household_members?select=household_id%2Cuser_id%2Crole',
-      expect.objectContaining({
-        body: JSON.stringify({
-          household_id: 'household-123',
-          role: 'owner',
-          user_id: 'user-123',
-        }),
-        method: 'POST',
-      }),
-    );
+    expect(fetchMock.mock.calls[0]?.[1]?.method).toBe('POST');
+    expect(requestBody(fetchMock.mock.calls[0])).toEqual({ p_name: 'Kitchen' });
   });
 
-  it('returns the concurrent winner when the household insert conflicts (SCKRL-924)', async () => {
-    const winner = {
-      calendar_time_zone: 'Europe/Vienna',
-      created_at: '2026-05-24T20:01:00Z',
-      id: 'household-winner',
-      name: 'My household',
-      owner_id: 'user-123',
-      zones: ['fridge'],
-    };
-    const fetchMock = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(
-        jsonResponse([
-          {
-            created_at: '2026-05-24T20:00:00Z',
-            email: 'test@sackerl.com',
-            id: 'user-123',
-            locale: 'de',
-          },
-        ]),
-      )
-      .mockResolvedValueOnce(
-        jsonResponse({ code: '23505', message: 'duplicate key' }, { status: 409 }),
-      )
-      .mockResolvedValueOnce(jsonResponse([winner]));
+  it('sends a null name so the RPC applies its default', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      jsonResponse([
+        {
+          created_at: '2026-05-24T20:01:00Z',
+          id: 'household-123',
+          name: 'My household',
+          owner_id: 'user-123',
+        },
+      ]),
+    );
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
-    await expect(client.ensureHousehold(context)).resolves.toMatchObject({
-      id: 'household-winner',
-      role: 'owner',
+    await expect(client.ensureHousehold(context, { name: '   ' })).resolves.toMatchObject({
+      name: 'My household',
     });
-    expect(fetchMock).toHaveBeenCalledTimes(6);
-    expect(fetchMock.mock.calls.filter((call) => call[1]?.method === 'POST')).toHaveLength(2);
+    expect(requestBody(fetchMock.mock.calls[0])).toEqual({ p_name: null });
   });
 
-  it('reuses a member household instead of creating another household', async () => {
-    const fetchMock = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse([]))
-      .mockResolvedValueOnce(
-        jsonResponse([
-          {
-            household_id: 'household-member',
-            role: 'member',
-            user_id: 'user-123',
-          },
-        ]),
-      )
-      .mockResolvedValueOnce(
-        jsonResponse([
-          {
-            calendar_time_zone: 'Europe/Vienna',
-            created_at: '2026-05-24T20:01:00Z',
-            id: 'household-member',
-            name: 'Shared kitchen',
-            owner_id: 'owner-456',
-            zones: ['fridge'],
-          },
-        ]),
-      );
+  it('maps a member household returned by the RPC to the member role', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      jsonResponse({
+        created_at: '2026-05-24T20:01:00Z',
+        id: 'household-member',
+        name: 'Shared kitchen',
+        owner_id: 'owner-456',
+        zones: ['fridge'],
+      }),
+    );
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
     await expect(client.ensureHousehold(context, { name: 'Kitchen' })).resolves.toMatchObject({
@@ -344,9 +280,21 @@ describe('profile API client', () => {
       ownerId: 'owner-456',
       role: 'member',
     });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(fetchMock.mock.calls.some((call) => call[1]?.method === 'POST')).toBe(false);
+  it('propagates coded RPC errors with their status', async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        jsonResponse({ code: 'PT401', message: 'Authentication required.' }, { status: 401 }),
+      );
+    const client = createSackerlProfileClient(config, { fetch: fetchMock });
+
+    await expect(client.ensureHousehold(context)).rejects.toMatchObject({
+      message: 'Authentication required.',
+      status: 401,
+    } satisfies Partial<ApiRequestError>);
   });
 
   it('updates household zones with normalized non-empty values', async () => {
@@ -406,18 +354,23 @@ describe('profile API client', () => {
 
 describe('household calendar zone', () => {
   it('reads the household calendar zone from the row', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
-      jsonResponse([
-        {
-          calendar_time_zone: 'America/Argentina/Buenos_Aires',
-          created_at: '2026-05-24T20:01:00Z',
-          id: 'household-123',
-          name: 'Kitchen',
-          owner_id: 'user-123',
-          zones: ['fridge'],
-        },
-      ]),
-    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        jsonResponse([{ household_id: 'household-123', role: 'owner', user_id: 'user-123' }]),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse([
+          {
+            calendar_time_zone: 'America/Argentina/Buenos_Aires',
+            created_at: '2026-05-24T20:01:00Z',
+            id: 'household-123',
+            name: 'Kitchen',
+            owner_id: 'user-123',
+            zones: ['fridge'],
+          },
+        ]),
+      );
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
     await expect(client.getHousehold(context)).resolves.toMatchObject({
@@ -426,17 +379,22 @@ describe('household calendar zone', () => {
   });
 
   it('falls back to the pilot zone for a row that predates the column', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
-      jsonResponse([
-        {
-          created_at: '2026-05-24T20:01:00Z',
-          id: 'household-123',
-          name: 'Kitchen',
-          owner_id: 'user-123',
-          zones: ['fridge'],
-        },
-      ]),
-    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        jsonResponse([{ household_id: 'household-123', role: 'owner', user_id: 'user-123' }]),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse([
+          {
+            created_at: '2026-05-24T20:01:00Z',
+            id: 'household-123',
+            name: 'Kitchen',
+            owner_id: 'user-123',
+            zones: ['fridge'],
+          },
+        ]),
+      );
     const client = createSackerlProfileClient(config, { fetch: fetchMock });
 
     await expect(client.getHousehold(context)).resolves.toMatchObject({

@@ -297,19 +297,12 @@ export class SackerlProfileClient {
     return mapUserProfile(row);
   }
 
+  /**
+   * Returns the household the caller is a member of. F3: ownership alone is not usable (all data
+   * access is membership-gated), so an owned household without membership is reported as null and
+   * repaired by `ensureHousehold`.
+   */
   async getHousehold(context: AuthenticatedUserContext): Promise<Household | null> {
-    const ownedRows = await this.requestRows<DatabaseHousehold>('households', context, {
-      limit: 1,
-      owner_id: `eq.${context.user.id}`,
-      select: householdSelect,
-    });
-
-    const ownedRow = firstRow(ownedRows);
-
-    if (ownedRow) {
-      return mapHouseholdForUser(ownedRow, context.user.id);
-    }
-
     const membershipRows = await this.requestRows<DatabaseHouseholdMember>(
       'household_members',
       context,
@@ -336,66 +329,31 @@ export class SackerlProfileClient {
     return householdRow ? mapHouseholdForUser(householdRow, context.user.id) : null;
   }
 
+  /**
+   * F3: one atomic `ensure_household` RPC creates or repairs the caller's household and owner
+   * membership (or returns an existing membership household), replacing the racy two-insert path.
+   */
   async ensureHousehold(
     context: AuthenticatedUserContext,
     input: EnsureHouseholdInput = {},
   ): Promise<Household> {
-    const existingHousehold = await this.getHousehold(context);
-
-    if (existingHousehold) {
-      return existingHousehold;
-    }
-
-    await this.ensureMe(context);
-
-    let householdRows: readonly DatabaseHousehold[];
-
-    try {
-      householdRows = await this.requestRows<DatabaseHousehold>(
-        'households',
-        context,
-        { select: householdSelect },
-        {
-          body: {
-            name: input.name?.trim() || 'My household',
-            owner_id: context.user.id,
-          },
-          method: 'POST',
-          prefer: 'return=representation',
-        },
-      );
-    } catch (error) {
-      // SCKRL-924: households.owner_id is unique, so a concurrent ensureHousehold that won the
-      // insert surfaces here as 409. Re-read and return the winner instead of failing.
-      if (error instanceof ApiRequestError && error.status === 409) {
-        const concurrentHousehold = await this.getHousehold(context);
-        if (concurrentHousehold) return concurrentHousehold;
-      }
-      throw error;
-    }
-
-    const householdRow = firstRow(householdRows);
-
-    if (!householdRow) {
-      throw new ApiRequestError('Unable to create household.', 500);
-    }
-
-    await this.requestRows<DatabaseHouseholdMember>(
-      'household_members',
+    // PostgREST returns a composite function result as one object, not an array.
+    const result: unknown = await this.requestRows<unknown>(
+      'rpc/ensure_household',
       context,
-      { select: householdMemberSelect },
+      { select: householdSelect },
       {
-        body: {
-          household_id: householdRow.id,
-          role: 'owner',
-          user_id: context.user.id,
-        },
+        body: { p_name: input.name?.trim() || null },
         method: 'POST',
-        prefer: 'return=representation',
       },
     );
+    const row = (Array.isArray(result) ? result[0] : result) as DatabaseHousehold | undefined;
 
-    return mapHousehold(householdRow);
+    if (!row?.id) {
+      throw new ApiRequestError('Unable to ensure household.', 500);
+    }
+
+    return mapHouseholdForUser(row, context.user.id);
   }
 
   async updateHousehold(
