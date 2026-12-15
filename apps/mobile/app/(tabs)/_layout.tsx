@@ -11,14 +11,15 @@ type TabConfig = {
   readonly label: string;
   readonly name: string;
   readonly primary?: boolean | undefined;
+  readonly testID: string;
 };
 
 const tabs: readonly TabConfig[] = [
-  { icon: 'home', label: 'Home', name: 'index' },
-  { icon: 'grid', label: 'Stock', name: 'stock' },
-  { icon: 'scan', label: 'Scan', name: 'scan', primary: true },
-  { icon: 'clock', label: 'Expiring', name: 'expiring' },
-  { icon: 'settings', label: 'Settings', name: 'settings' },
+  { icon: 'home', label: 'Home', name: 'index', testID: 'tabs.home' },
+  { icon: 'grid', label: 'Stock', name: 'stock', testID: 'tabs.stock' },
+  { icon: 'scan', label: 'Scan', name: 'scan', primary: true, testID: 'tabs.scan' },
+  { icon: 'clock', label: 'Expiring', name: 'expiring', testID: 'tabs.expiring' },
+  { icon: 'settings', label: 'Settings', name: 'settings', testID: 'tabs.settings' },
 ];
 
 const typography =
@@ -75,7 +76,11 @@ function TabIcon({ color, name, size = 22, sw = 1.6 }: TabIconProps): JSX.Elemen
   );
 }
 
-function SackerlTabBar({ descriptors, navigation, state }: BottomTabBarProps): JSX.Element | null {
+function SackerlTabBar({
+  descriptors,
+  navigateToTab,
+  state,
+}: BottomTabBarProps): JSX.Element | null {
   const insets = useSafeAreaInsets();
   const activeRoute = state.routes[state.index];
 
@@ -100,10 +105,11 @@ function SackerlTabBar({ descriptors, navigation, state }: BottomTabBarProps): J
             key={tab.name}
             onPress={() => {
               if (route && !isActive) {
-                navigation.navigate(route.name, route.params);
+                navigateToTab(route.key);
               }
             }}
             style={[styles.tab, tab.primary ? styles.primaryTab : null]}
+            testID={tab.testID}
           >
             {tab.primary ? (
               <View style={styles.fab}>

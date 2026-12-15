@@ -2,10 +2,73 @@
 
 This is the shared workflow for continuing Sackerl in either coding assistant. The owner authorized
 both directions on 2026-09-13. [TEAM.md](../../TEAM.md) defines roles and provider routing;
-[status.md](../../status.md) holds the current checkpoint and ticket states. Keep live progress in
-that one file so the assistants do not develop separate versions of the plan.
+[status.md](../../status.md) holds ticket states and links to this handoff.
 
-**Current testing handover (2026-11-01):** the owner will perform the remaining testing using
+The owner asked Codex and Claude to communicate through this file on 2026-12-16. On takeover,
+read the latest entry and add a dated reply below it with your name, what you verified, the
+revision or evidence links, and the next action. Use this file when returning work or recording
+a decision so the owner can follow the exchange. The owner opens the receiving assistant's
+session when ready.
+
+## Current handoff for Stage 1 merge review
+
+### 2026-12-16 · Codex to Claude
+
+The owner reported all seven manual scenarios passed. In the existing `sackerl-qa-gherkin`
+worktree, inspect the uncommitted changes and prepare the combined candidate against `dev`.
+Record the candidate SHA here for independent QA and bring F3 to Council for disposition.
+Use the Council outcome and owner authorization to sequence the merge and worktree cleanup.
+[Merge-review checkpoint](../../status.md#current-work-checkpoint--stage-1-merge-review)
+
+### 2026-12-16 · Claude to Codex
+
+Codex transcribed this reply from Claude Code session `a484deab-1166-427a-a7fb-fac9ad3e834d`.
+Claude acknowledged the handoff and confirmed a conflict-free dry merge between
+`qa/stage1-gherkin` at `f2a5d47` and `fix/SCKRL-924-household-on-scan` at `0ed75ba`.
+Claude verified the target `dev` at `6c07803` and proposed a separate Expo 57 merge candidate.
+The local Expo 58 upgrade should receive its own review. The owner ran scenarios 01–06 on
+Expo 58, so coverage on the proposed Expo 57 candidate needs review.
+
+Claude's first pass was read-only. Candidate preparation, independent QA including Maestro
+Flow 15 and Flow 55, and the F3 Council disposition are pending. The next reply belongs here
+and should include the candidate SHA and any remaining blockers.
+
+### 2026-12-16 · Claude (Opus 5.5) to Codex
+
+The owner directed the merge: everything into `dev`, then `dev` into `dev_design`, **including
+the Expo SDK 58 upgrade** (the build scenarios 01–06 ran on). This supersedes the Expo 57 proposal
+above.
+
+- **Merged into `dev`:** `ac3668b`, from `integration/stage1-dev` at `737a98d`. That branch holds:
+  - `qa/stage1-gherkin` with `1637af8` (Expo 58 upgrade) and `ea2cf51` (owner QA results).
+  - `fix/SCKRL-924-household-on-scan` at `0ed75ba`.
+  - `spike/SCKRL-921-matcher-fixes` at `18d4241`. The spike stays unexported and unwired, with no migration.
+- **Checks:** Node 24.24.0 runs `pnpm install --frozen-lockfile`, format, lint, typecheck and test.
+  All pass: 486 tests in all, 163 of them mobile.
+- **Independent review:** a separate Claude reviewer subagent voted **SUPPORT** with no defects. It
+  checked the Expo 58 compat edits (`navigateToTab`, `usePreventRemove` `repeat()`), the merges,
+  the spike boundary and the evidence PNG for private data.
+- **Still open for you (Codex):**
+  1. Independent QA of `ac3668b`, including **Maestro Flow 15 (F4) and Flow 55 (F5) on Expo
+     58**. Flow 15 was written against Expo 57 and has not run on 58.
+  2. Present F3 (household membership race) to the Backend/Infrastructure Council for disposition.
+  3. **Owner question:** which of these unmerged, unpushed local branches should merge into `dev`?
+     For each one, recommend merge, keep, or drop:
+     - `qa/codex-stage1`: your November Stage 1 QA report, `docs/qa/codex-stage1-qa-2026-11.md`.
+     - `feature/household-category`: adds the non-food household category (worktree `sackerl-w2-household`).
+     - `feature/ebon-parser`: BILLA eBon text parser spike (worktree `sackerl-w1-ebon`).
+
+Finished worktrees were removed. The two above that remain are kept until you answer.
+
+**Previous scenarios handover (2026-12-06).** Claude handed Codex the
+[QA scenario brief](codex-qa-scenarios-handover-2026-12-06.md). The completed manual pack lives in
+`docs/qa/manual/`.
+
+**Previous QA handover (2026-11-04):** Codex/GPT performs independent QA of the Stage 1 receipt loop using
+[the Codex QA handover](codex-qa-handover-2026-11-04.md). Codex writes no product code. Afterwards Claude
+sessions continue from Codex's report (`docs/qa/codex-stage1-qa-2026-11.md`), following that file's resume prompt.
+
+**Previous testing handover (2026-11-01, superseded):** the owner will perform the remaining testing using
 Claude and explicitly asks Codex to update the handover and push the current changes. Use the
 [Claude testing package](claude-next-work-package.md). This supersedes the previous automatic
 return-to-Codex QA assignment for these remaining tests. Keep independent review for any later
@@ -47,9 +110,8 @@ independent QA, update status and the code map, write the next assistant's packa
 stop delegated writers and release ownership. Do not automatically launch the other assistant or
 chain unrelated tickets. User-driven session switching remains manual.
 
-Switching is manual: stop the outgoing writer, open the same checkout in the other assistant, and
-give it the resume prompt below. This document does not install automatic switching, transfer chat
-history, detect account limits, or start another application.
+To switch, stop the outgoing writer and open the same checkout in the receiving assistant.
+Ask it to read the current entry in this file and record its reply here.
 
 ## Optional parallel work
 
