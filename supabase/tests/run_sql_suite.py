@@ -49,7 +49,18 @@ CASES: dict[str, tuple[str | None, list[str]]] = {
         ["sckrl_406_legacy_assert.sql", "sckrl_406_expiry_commands.sql", "sckrl_406_adversarial.sql"],
     ),
     "sckrl312_regression": ("312", ["sckrl_312_legacy_assert.sql", "sckrl_312_receipt_expiry.sql"]),
+    "f3_populated": ("f3", ["f3_ensure_household.sql"]),
 }
+F3_CONCURRENCY_DATABASE = "f3_populated"
+
+
+def ticket_prefix(ticket: str) -> str:
+    # Numbered tickets use sckrl_<n>; named findings (for example f3) use the name directly.
+    return f"sckrl_{ticket}" if ticket.isdigit() else ticket
+
+
+def seed_file(ticket: str) -> Path:
+    return FIXTURES / f"{ticket_prefix(ticket)}_legacy_seed.sql"
 
 
 def migration_files() -> list[Path]:
@@ -60,7 +71,7 @@ def migration_files() -> list[Path]:
 
 
 def seed_boundary(ticket: str) -> Path:
-    matches = [path for path in migration_files() if f"_sckrl_{ticket}_" in path.name]
+    matches = [path for path in migration_files() if f"_{ticket_prefix(ticket)}_" in path.name]
     if len(matches) != 1:
         raise RuntimeError(f"Seed ticket {ticket} must match exactly one migration, found {len(matches)}")
     return matches[0]
@@ -70,7 +81,7 @@ def validate_cases() -> None:
     for database, (seed_ticket, fixtures) in CASES.items():
         if seed_ticket:
             seed_boundary(seed_ticket)
-            if not (FIXTURES / f"sckrl_{seed_ticket}_legacy_seed.sql").is_file():
+            if not seed_file(seed_ticket).is_file():
                 raise RuntimeError(f"Missing legacy seed for {database}")
         for fixture in fixtures:
             if not (FIXTURES / fixture).is_file():
@@ -79,7 +90,7 @@ def validate_cases() -> None:
 
 def source_hashes() -> dict[str, str]:
     files = migration_files() + sorted(FIXTURES.glob("*.sql"))
-    files += [Path(__file__).resolve(), FIXTURES / "sckrl_311_concurrency.py"]
+    files += [Path(__file__).resolve(), FIXTURES / "sckrl_311_concurrency.py", FIXTURES / "f3_concurrency.py"]
     return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in files}
 
 
@@ -88,13 +99,13 @@ def plan(pg_bin: Path, concurrency: bool) -> dict[str, object]:
     for database, (seed_ticket, fixtures) in CASES.items():
         cases[database] = {
             "seedBefore": seed_boundary(seed_ticket).name if seed_ticket else None,
-            "seed": f"sckrl_{seed_ticket}_legacy_seed.sql" if seed_ticket else None,
+            "seed": seed_file(seed_ticket).name if seed_ticket else None,
             "fixtures": fixtures,
         }
     return {
         "cases": cases,
         "migrations": [path.name for path in migration_files()],
-        "concurrency": CONCURRENCY_DATABASE if concurrency else None,
+        "concurrency": [CONCURRENCY_DATABASE, F3_CONCURRENCY_DATABASE] if concurrency else None,
         "postgresBin": str(pg_bin),
         "inputs": source_hashes(),
     }
@@ -197,7 +208,7 @@ def execute(pg_bin: Path, port: int, concurrency: bool, ci: bool, artifacts_dir:
             boundary = seed_boundary(seed_ticket) if seed_ticket else None
             for migration in migration_files():
                 if migration == boundary:
-                    sql(database, FIXTURES / f"sckrl_{seed_ticket}_legacy_seed.sql")
+                    sql(database, seed_file(seed_ticket))
                 sql(database, migration, migration=True)
             for fixture in fixtures:
                 sql(database, FIXTURES / fixture)
@@ -206,6 +217,10 @@ def execute(pg_bin: Path, port: int, concurrency: bool, ci: bool, artifacts_dir:
                                         "--psql-bin", str(pg_bin / "psql"),
                                         "--host", str(socket), "--port", str(port), "--user", "postgres",
                                         "--database", CONCURRENCY_DATABASE], timeout=600)
+            run("f3-concurrency", [sys.executable, str(FIXTURES / "f3_concurrency.py"),
+                                  "--psql-bin", str(pg_bin / "psql"),
+                                  "--host", str(socket), "--port", str(port), "--user", "postgres",
+                                  "--database", F3_CONCURRENCY_DATABASE], timeout=600)
         if source_hashes() != result["inputs"]:
             raise RuntimeError("Source changed during replay; evidence does not bind the final source.")
         result["checksPassed"] = True
@@ -251,7 +266,7 @@ def main() -> int:
     parser.add_argument("--pg-bin", type=Path, required=True, help="PostgreSQL 14 bin directory")
     parser.add_argument("--execute", action="store_true", help="Create the disposable cluster and run the plan")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="Socket port (no TCP listener)")
-    parser.add_argument("--skip-concurrency", action="store_true", help="Skip the SCKRL-311 two-session suite")
+    parser.add_argument("--skip-concurrency", action="store_true", help="Skip the SCKRL-311 and F3 two-session suites")
     parser.add_argument("--ci", action="store_true",
                         help="Concise output, print failing log tail, remove cluster data after shutdown")
     parser.add_argument("--artifacts-dir", type=Path, help="Write logs and results.json here instead of the temp dir")

@@ -43,10 +43,23 @@ export async function PATCH(request: Request): Promise<Response> {
   }
 
   try {
-    const existingHousehold = await getWebProfileClient().getHousehold(context);
-    const household = existingHousehold
-      ? await getWebProfileClient().updateHousehold(context, { name: body.name })
-      : await getWebProfileClient().ensureHousehold(context, { name: body.name });
+    const client = getWebProfileClient();
+    const existingHousehold = await client.getHousehold(context);
+    let household = existingHousehold
+      ? await client.updateHousehold(context, { name: body.name })
+      : await client.ensureHousehold(context, { name: body.name });
+
+    // F3: ensureHousehold repairs an orphaned owned household without renaming it, so apply the
+    // requested name afterwards. Only owners rename; a household joined elsewhere is left as is.
+    const requestedName = body.name.trim();
+    if (
+      !existingHousehold &&
+      household.role === 'owner' &&
+      requestedName &&
+      household.name !== requestedName
+    ) {
+      household = await client.updateHousehold(context, { name: body.name });
+    }
 
     return jsonResponse({ household });
   } catch (error) {
