@@ -95,3 +95,32 @@ Option 1 (RPC create-or-repair), optionally with Option 2's one-off backfill sta
 6. Should the RPC also create the `public.users` row (absorb `ensureMe`)?
 7. Accept the test plan (orphan + race + negative + populated upgrade) as Done criteria, and who performs independent QA?
 8. Ticket/scope: new SCKRL ticket, Backend/Infrastructure owner, separate from the bounded SCKRL-924 scope?
+
+## 6. Provisional implementation decisions (branch `fix/F3-ensure-household`, pending Council)
+
+Implemented by the Backend worker (Claude Opus 5.5) as provisional defaults; the Council may revisit any of them.
+
+- **D1 (Q1) Option 1 adopted.** Migration `supabase/migrations/20261216100000_f3_ensure_household.sql`:
+  `public.ensure_household(p_name text default null) returns public.households`, `security definer`,
+  `set search_path = public, pg_temp` (repo convention, as SCKRL-311/912). Execute revoked from
+  `public, anon, service_role`; granted to `authenticated`. Null `auth.uid()` raises `PT401` `AUTH_REQUIRED`.
+- **D2 (Q3, Q4, Q6) Semantics.** Per-user `pg_advisory_xact_lock(hashtextextended('ensure_household:'||uid,0))`
+  plus ON CONFLICT. Existing membership anywhere wins (returned, nothing created). Otherwise: ensure the
+  `public.users` profile, `insert households ... on conflict (owner_id) do nothing` (create or reuse orphan,
+  existing name kept), insert owner membership `on conflict do nothing`, verify membership or raise `PT409`
+  `HOUSEHOLD_MEMBERSHIP_CONFLICT`. Name trimmed; blank/null → `My household`.
+  Profile: the RPC creates a missing `public.users` row from `auth.users` with exactly the
+  `on_auth_user_created` trigger's mapping (email, locale from metadata, default `de`) and never
+  overwrites an existing profile. It does not take the device locale (client `ensureMe` still owns that,
+  and normally the trigger already created the row). If no `auth.users` row exists it raises `PT404`
+  `PROFILE_NOT_FOUND`.
+- **D3 (Q2) Backfill.** Same migration inserts owner memberships for owned households whose owner has no
+  membership anywhere (owners who are members elsewhere are left untouched).
+- **D4 (Q5) Client.** `getHousehold` resolves only via the caller's membership (owned-without-membership →
+  `null`). `ensureHousehold` is a single `POST /rest/v1/rpc/ensure_household?select=…` with `{p_name}`;
+  the two-step insert and SCKRL-924 409 re-read are removed. Public TS API unchanged.
+- **Tests (Q7).** `supabase/tests/f3_legacy_seed.sql` + `f3_ensure_household.sql` (new `f3_populated`
+  case in `run_sql_suite.py`) and `f3_concurrency.py` (observed-blocking lockstep for fresh user and orphan,
+  plus 50+50 two-session bursts). Independent QA still required.
+- **Open:** ticket number (Q8); old app builds keep the racy path until updated (the backfill and RPC
+  self-heal on next new-client call); hosted deploy needs a PostgREST schema reload and separate approval.
