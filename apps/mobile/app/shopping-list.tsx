@@ -1,4 +1,4 @@
-import { colors, nativeFont, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import type {
   AuthenticatedUserContext,
   ShoppingListItem,
@@ -31,13 +31,6 @@ const typography =
     : Platform.OS === 'android'
       ? nativeTypography.android
       : nativeTypography.fallback;
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 function ChevronLeftIcon(): JSX.Element {
   return (
@@ -547,7 +540,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
@@ -556,14 +549,14 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 17,
     fontWeight: '800',
     lineHeight: 22,
   },
   errorText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
@@ -572,7 +565,7 @@ const styles = StyleSheet.create({
   },
   errorTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 18,
     fontWeight: '800',
     lineHeight: 24,
@@ -585,7 +578,7 @@ const styles = StyleSheet.create({
   },
   feedbackText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -599,7 +592,7 @@ const styles = StyleSheet.create({
   input: {
     color: colors.ink,
     flex: 1,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 17,
     fontWeight: '700',
     lineHeight: 22,
@@ -616,7 +609,7 @@ const styles = StyleSheet.create({
   },
   itemMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 16,
@@ -624,7 +617,7 @@ const styles = StyleSheet.create({
   },
   itemName: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 17,
     fontWeight: '800',
     lineHeight: 22,
@@ -663,7 +656,7 @@ const styles = StyleSheet.create({
   },
   removeButtonText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 16,
@@ -679,7 +672,7 @@ const styles = StyleSheet.create({
   },
   retryButtonText: {
     color: colors.bg,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
     lineHeight: 18,
@@ -694,7 +687,7 @@ const styles = StyleSheet.create({
   },
   stateText: {
     color: colors.mute,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans600,
     fontSize: 11,
     fontWeight: '600',
     letterSpacing: 0,
@@ -703,7 +696,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 15,
     fontWeight: '700',
     lineHeight: 22,
@@ -720,7 +713,7 @@ const styles = StyleSheet.create({
   },
   suggestionChipText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 17,
@@ -736,9 +729,9 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontFamily: fontFamily.serif,
+    fontFamily: fontFace.display800,
     fontSize: 42,
-    fontWeight: '400',
+    fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 46,
     marginTop: space[2],

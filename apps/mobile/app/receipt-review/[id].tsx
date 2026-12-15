@@ -24,7 +24,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, nativeFont, space } from '@sackerl/tokens';
+import { colors, fontFace, space } from '@sackerl/tokens';
 import { useAuthSession } from '../../lib/auth-session';
 import {
   buildSaveReceiptReviewInput,
@@ -48,13 +48,6 @@ import { getMobileProfileClient } from '../../lib/profile';
 import { getMobileReceiptsClient } from '../../lib/receipts';
 
 type LoadState = 'error' | 'loading' | 'ready' | 'unavailable';
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 function contextFromSession(
   session: ReturnType<typeof useAuthSession>['session'],
@@ -1049,7 +1042,7 @@ const styles = StyleSheet.create({
   },
   addRowText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 14,
     fontWeight: '700',
     textAlign: 'center',
@@ -1062,7 +1055,7 @@ const styles = StyleSheet.create({
   },
   amberChipText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -1077,7 +1070,7 @@ const styles = StyleSheet.create({
     height: 50,
     justifyContent: 'center',
   },
-  cancelText: { color: colors.mute, fontFamily: fontFamily.sans, fontSize: 15, fontWeight: '700' },
+  cancelText: { color: colors.mute, fontFamily: fontFace.sans700, fontSize: 15, fontWeight: '700' },
   categoryChoice: {
     alignItems: 'center',
     backgroundColor: colors.bgWarm,
@@ -1092,7 +1085,7 @@ const styles = StyleSheet.create({
   categoryChoiceSelected: { borderColor: colors.ink, borderWidth: 2 },
   categoryChoiceText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     textAlign: 'center',
@@ -1109,7 +1102,7 @@ const styles = StyleSheet.create({
   },
   doneForNowText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
   },
@@ -1133,14 +1126,14 @@ const styles = StyleSheet.create({
   expiryChoices: { flexDirection: 'row', gap: 7, marginBottom: 8 },
   expiryChoiceText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     textAlign: 'center',
   },
   expiryHelp: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 12,
     lineHeight: 17,
     marginBottom: 8,
@@ -1152,12 +1145,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 38,
   },
-  categoryTileText: { fontFamily: fontFamily.mono, fontSize: 10, fontWeight: '700' },
-  chevron: { color: colors.ink, fontFamily: fontFamily.sans, fontSize: 32, lineHeight: 34 },
+  categoryTileText: { fontFamily: fontFace.sans700, fontSize: 10, fontWeight: '700' },
+  chevron: { color: colors.ink, fontFamily: fontFace.sans400, fontSize: 32, lineHeight: 34 },
   chipRow: { flexDirection: 'row', gap: 8, marginBottom: space[4], marginTop: space[3] },
   conflictAction: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     marginTop: 6,
@@ -1172,7 +1165,7 @@ const styles = StyleSheet.create({
   },
   conflictText: {
     color: colors.kraftInk,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -1186,13 +1179,13 @@ const styles = StyleSheet.create({
   },
   disabledPlacementText: {
     color: colors.muteSoft,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
   },
   emptyBody: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
@@ -1200,7 +1193,7 @@ const styles = StyleSheet.create({
   emptyCard: { backgroundColor: colors.card, borderRadius: 16, padding: 28 },
   emptyTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 17,
     fontWeight: '800',
     marginBottom: 6,
@@ -1208,20 +1201,20 @@ const styles = StyleSheet.create({
   },
   evidenceNote: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 12,
     lineHeight: 17,
     marginTop: 10,
   },
   fieldError: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 12,
     lineHeight: 16,
   },
   fieldLabel: {
     color: colors.inkSoft,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     marginBottom: 6,
@@ -1234,15 +1227,15 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 16,
     height: 48,
     paddingHorizontal: 13,
   },
   lineActions: { alignItems: 'flex-end', gap: 8, marginLeft: 6 },
   lineCopy: { flex: 1, marginLeft: 10, minWidth: 0 },
-  lineMeta: { color: colors.mute, fontFamily: fontFamily.mono, fontSize: 11, marginTop: 3 },
-  lineName: { color: colors.ink, fontFamily: fontFamily.sans, fontSize: 15, fontWeight: '800' },
+  lineMeta: { color: colors.mute, fontFamily: fontFace.sans400, fontSize: 11, marginTop: 3 },
+  lineName: { color: colors.ink, fontFamily: fontFace.sans800, fontSize: 15, fontWeight: '800' },
   lineMain: { alignItems: 'center', flex: 1, flexDirection: 'row', minWidth: 0 },
   lineRow: {
     borderBottomColor: colors.borderSoft,
@@ -1281,14 +1274,19 @@ const styles = StyleSheet.create({
   },
   modalSaveText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
   },
-  modalTitle: { color: colors.ink, fontFamily: fontFamily.sans, fontSize: 22, fontWeight: '800' },
+  modalTitle: {
+    color: colors.ink,
+    fontFamily: fontFace.display800,
+    fontSize: 22,
+    fontWeight: '800',
+  },
   placementBody: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 5,
@@ -1301,15 +1299,15 @@ const styles = StyleSheet.create({
   },
   placementTitle: {
     color: colors.kraftInk,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 15,
     fontWeight: '800',
   },
   quantityInput: { flex: 0, width: 86 },
   quantityRow: { alignItems: 'center', flexDirection: 'row', gap: 8 },
-  rawText: { color: colors.muteSoft, fontFamily: fontFamily.mono, fontSize: 11, marginTop: 3 },
+  rawText: { color: colors.muteSoft, fontFamily: fontFace.sans400, fontSize: 11, marginTop: 3 },
   reloadButton: { alignItems: 'center', height: 42, justifyContent: 'center', width: 42 },
-  reloadText: { color: colors.ink, fontSize: 25 },
+  reloadText: { color: colors.ink, fontFamily: fontFace.sans400, fontSize: 25 },
   reviewButton: {
     minHeight: 44,
     justifyContent: 'center',
@@ -1321,14 +1319,14 @@ const styles = StyleSheet.create({
   reviewButtonAmber: { backgroundColor: colors.amberSoft },
   reviewButtonText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 10,
     fontWeight: '800',
   },
   reviewButtonTextAmber: { color: colors.amberDeep },
   reviewDot: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1340,7 +1338,7 @@ const styles = StyleSheet.create({
   },
   sageChipText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -1353,7 +1351,7 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 15,
     fontWeight: '800',
   },
@@ -1361,7 +1359,7 @@ const styles = StyleSheet.create({
   smallAction: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 3 },
   smallActionText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
   },
@@ -1376,13 +1374,13 @@ const styles = StyleSheet.create({
   },
   stateActionText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 15,
     fontWeight: '800',
   },
   stateBody: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 15,
     lineHeight: 22,
     marginTop: 8,
@@ -1404,13 +1402,13 @@ const styles = StyleSheet.create({
   stateSecondary: { marginTop: 14, padding: 8 },
   stateSecondaryText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 14,
     fontWeight: '700',
   },
   stateTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display800,
     fontSize: 23,
     fontWeight: '800',
     marginTop: 10,
@@ -1418,7 +1416,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 13,
     lineHeight: 18,
     marginBottom: 10,
@@ -1426,7 +1424,7 @@ const styles = StyleSheet.create({
   stepText: {
     color: colors.mute,
     flex: 1,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1,
@@ -1445,21 +1443,21 @@ const styles = StyleSheet.create({
   },
   stickyHint: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 11,
     marginTop: 7,
     textAlign: 'center',
   },
   subtitle: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 7,
   },
   title: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display800,
     fontSize: 31,
     fontWeight: '800',
     letterSpacing: -0.5,
@@ -1478,7 +1476,7 @@ const styles = StyleSheet.create({
   unitChipSelected: { backgroundColor: colors.ink, borderColor: colors.ink },
   unitChipText: {
     color: colors.inkSoft,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
   },

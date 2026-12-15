@@ -1,4 +1,4 @@
-import { colors, nativeFont, space } from '@sackerl/tokens';
+import { colors, fontFace, space } from '@sackerl/tokens';
 import type {
   AuthenticatedUserContext,
   RecipeSuggestion,
@@ -7,15 +7,7 @@ import type {
 import { recipeMatchesSuggestionFilter, recipeSuggestionFilterIds } from '@sackerl/api-client';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState, type JSX } from 'react';
-import {
-  ActivityIndicator,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -24,13 +16,6 @@ import { getMobileProfileClient } from '../lib/profile';
 import { getMobileRecipesClient } from '../lib/recipes';
 
 type SuggestionsState = 'error' | 'loading' | 'ready';
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 const filterLabels: Readonly<Record<RecipeSuggestionFilterId, string>> = {
   all: 'All',
@@ -379,7 +364,7 @@ const styles = StyleSheet.create({
   },
   addItemButtonText: {
     color: colors.bg,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
     lineHeight: 18,
@@ -410,7 +395,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     color: colors.kraftInk,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 21,
@@ -419,15 +404,15 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: colors.kraftInk,
-    fontFamily: fontFamily.serif,
+    fontFamily: fontFace.display800,
     fontSize: 25,
-    fontWeight: '400',
+    fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 29,
   },
   errorText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
@@ -436,7 +421,7 @@ const styles = StyleSheet.create({
   },
   errorTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 18,
     fontWeight: '800',
     lineHeight: 24,
@@ -456,7 +441,7 @@ const styles = StyleSheet.create({
   },
   filterChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 17,
@@ -497,7 +482,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.amberSoft,
   },
   ingredientChipText: {
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 15,
@@ -522,7 +507,7 @@ const styles = StyleSheet.create({
   },
   matchChipText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 11,
     fontWeight: '800',
     lineHeight: 14,
@@ -549,7 +534,7 @@ const styles = StyleSheet.create({
   },
   recipeMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0,
@@ -559,9 +544,9 @@ const styles = StyleSheet.create({
   },
   recipeTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.serif,
+    fontFamily: fontFace.display800,
     fontSize: 25,
-    fontWeight: '400',
+    fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 29,
   },
@@ -598,14 +583,14 @@ const styles = StyleSheet.create({
   },
   showRecipeText: {
     color: colors.bg,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
     lineHeight: 18,
   },
   stateText: {
     color: colors.mute,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0,
@@ -614,7 +599,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 15,
     fontWeight: '600',
     lineHeight: 22,
@@ -623,9 +608,9 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontFamily: fontFamily.serif,
+    fontFamily: fontFace.display800,
     fontSize: 34,
-    fontWeight: '400',
+    fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 38,
   },
@@ -639,7 +624,7 @@ const styles = StyleSheet.create({
   },
   topBarTitle: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans800,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0,

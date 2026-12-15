@@ -1,8 +1,8 @@
-import { colors, nativeFont, space } from '@sackerl/tokens';
+import { colors, fontFace, space } from '@sackerl/tokens';
 import type { AuthenticatedUserContext } from '@sackerl/api-client';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState, type JSX } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
@@ -21,13 +21,6 @@ type ReceiptCaptureSource = 'camera' | 'gallery' | 'pdf';
 const cameraBg = '#15171A';
 const cameraPanel = '#202328';
 const cameraText = '#F7F4EA';
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 function CloseIcon(): JSX.Element {
   return (
@@ -94,7 +87,7 @@ function ReceiptPreview(): JSX.Element {
   return (
     <View style={styles.receiptPreview}>
       <View style={styles.receiptNotch} />
-      <Text style={styles.receiptStore}>SACKERL MART</Text>
+      <Text style={styles.receiptStore}>FRESH MARKET</Text>
       <View style={styles.receiptLineLong} />
       <View style={styles.receiptLine} />
       <View style={styles.receiptLineLong} />
@@ -405,7 +398,13 @@ export default function ScanRoute(): JSX.Element {
 
 const styles = StyleSheet.create({
   samplePanel: { gap: space[2], marginTop: space[3] },
-  sampleHint: { color: cameraText, fontSize: 12, lineHeight: 17, textAlign: 'center' },
+  sampleHint: {
+    color: cameraText,
+    fontFamily: fontFace.sans400,
+    fontSize: 12,
+    lineHeight: 17,
+    textAlign: 'center',
+  },
   sampleButton: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -523,7 +522,7 @@ const styles = StyleSheet.create({
   },
   manualLinkText: {
     color: 'rgba(247, 244, 234, 0.68)',
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 18,
@@ -592,7 +591,7 @@ const styles = StyleSheet.create({
   },
   receiptStore: {
     color: 'rgba(21, 23, 26, 0.62)',
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans800,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0,
@@ -600,7 +599,7 @@ const styles = StyleSheet.create({
   },
   receiptTotal: {
     color: 'rgba(21, 23, 26, 0.7)',
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     letterSpacing: 0,
@@ -638,7 +637,7 @@ const styles = StyleSheet.create({
   },
   sideActionText: {
     color: 'rgba(247, 244, 234, 0.78)',
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 16,
@@ -655,7 +654,7 @@ const styles = StyleSheet.create({
   statusText: {
     color: 'rgba(247, 244, 234, 0.78)',
     flex: 1,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 18,
@@ -677,7 +676,7 @@ const styles = StyleSheet.create({
   },
   topTitle: {
     color: cameraText,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 17,
     fontWeight: '800',
     letterSpacing: 0,

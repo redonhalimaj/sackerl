@@ -1,4 +1,4 @@
-import { colors, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import { Logo } from '@sackerl/ui';
 import { useEffect, useState } from 'react';
 import {
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
   },
   copy: {
     color: colors.inkSoft,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.body.fontSize,
     fontWeight: typography.body.fontWeight,
     lineHeight: typography.body.lineHeight,
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.mute,
-    fontFamily: typography.eyebrow.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.eyebrow.fontSize,
     fontWeight: typography.eyebrow.fontWeight,
     lineHeight: typography.eyebrow.lineHeight,
@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   },
   inkButtonText: {
     color: colors.bg,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: typography.body.fontSize,
     fontWeight: '600',
     lineHeight: typography.body.lineHeight,
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.body.fontSize,
     fontWeight: typography.body.fontWeight,
     height: 54,
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     color: colors.mute,
-    fontFamily: typography.caption.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.caption.fontSize,
     fontWeight: typography.caption.fontWeight,
     lineHeight: typography.caption.lineHeight,
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
   },
   messageText: {
     color: colors.sageDeep,
-    fontFamily: typography.caption.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.caption.fontSize,
     fontWeight: typography.caption.fontWeight,
     lineHeight: typography.caption.lineHeight,
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: colors.amber,
-    borderColor: colors.ink,
+    borderColor: colors.amber,
     borderRadius: 999,
     borderWidth: 1.5,
     height: 52,
@@ -359,14 +359,14 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: typography.body.fontSize,
     fontWeight: '600',
     lineHeight: typography.body.lineHeight,
   },
   title: {
     color: colors.ink,
-    fontFamily: typography.headline.fontFamily,
+    fontFamily: fontFace.display600,
     fontSize: typography.headline.fontSize,
     fontWeight: typography.headline.fontWeight,
     lineHeight: typography.headline.lineHeight,

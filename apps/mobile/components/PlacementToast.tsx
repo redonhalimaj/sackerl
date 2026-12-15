@@ -1,11 +1,9 @@
-import { colors, nativeFont } from '@sackerl/tokens';
+import { colors, fontFace } from '@sackerl/tokens';
 import { useEffect, useState, type JSX } from 'react';
-import { Platform, Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { dismissPlacementToast, subscribePlacementToast } from '../lib/placement-toast';
-
-const fontFamily = Platform.OS === 'ios' ? nativeFont.ios.sans : nativeFont.android.sans;
 
 export function PlacementToastHost(): JSX.Element | null {
   const insets = useSafeAreaInsets();
@@ -34,7 +32,7 @@ export function PlacementToastHost(): JSX.Element | null {
 }
 
 const styles = StyleSheet.create({
-  text: { color: colors.card, fontFamily, fontSize: 15, fontWeight: '700' },
+  text: { color: colors.card, fontFamily: fontFace.sans700, fontSize: 15, fontWeight: '700' },
   toast: {
     alignSelf: 'center',
     backgroundColor: colors.ink,

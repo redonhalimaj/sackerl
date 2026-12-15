@@ -1,4 +1,4 @@
-import { colors, nativeFont, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import type { AuthenticatedUserContext, StockItem, StorageZone } from '@sackerl/api-client';
 import { categoryMeta, type TileCategory } from '@sackerl/ui';
 import { useFocusEffect, useRouter, useSegments } from 'expo-router';
@@ -17,6 +17,11 @@ import Svg, { Path } from 'react-native-svg';
 
 import { useAuthSession } from '../../lib/auth-session';
 import { getMobileItemsClient } from '../../lib/items';
+import {
+  estimateSymbol,
+  expiryProvenanceSpoken,
+  isEstimatedExpiry,
+} from '../../lib/expiry-provenance';
 import { getMobileProfileClient } from '../../lib/profile';
 
 type ExpiringBucketId = 'nextWeek' | 'thisWeek' | 'today' | 'tomorrow';
@@ -34,13 +39,6 @@ const typography =
     : Platform.OS === 'android'
       ? nativeTypography.android
       : nativeTypography.fallback;
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 const expiringPageSize = 100;
 
@@ -278,6 +276,7 @@ function ExpiringRow({
   const days = item.expiresOn ? daysUntilIsoDate(item.expiresOn) : 14;
   const isBusy = actionItemId === item.id;
   const isUrgent = days <= 2;
+  const isEstimate = isEstimatedExpiry(item);
 
   return (
     <View style={styles.itemRow} testID={`expiring.row.${item.id}`}>
@@ -300,8 +299,23 @@ function ExpiringRow({
             />
           </View>
         </View>
-        <View style={[styles.expiryChip, isUrgent ? styles.expiryChipUrgent : null]}>
-          <Text style={[styles.expiryChipText, isUrgent ? styles.expiryChipTextUrgent : null]}>
+        <View
+          accessibilityLabel={`${formatExpiryLabel(item)}, ${formatFullDate(item.expiresOn)}${expiryProvenanceSpoken(item)}`}
+          accessible
+          style={[
+            styles.expiryChip,
+            isUrgent ? styles.expiryChipUrgent : null,
+            isEstimate ? styles.expiryChipEstimate : null,
+          ]}
+        >
+          <Text
+            style={[
+              styles.expiryChipText,
+              isUrgent ? styles.expiryChipTextUrgent : null,
+              isEstimate ? styles.expiryChipTextEstimate : null,
+            ]}
+          >
+            {isEstimate ? `${estimateSymbol} ` : null}
             {formatExpiryLabel(item)}
           </Text>
           <Text style={styles.expiryChipDate}>{formatFullDate(item.expiresOn)}</Text>
@@ -653,7 +667,7 @@ const styles = StyleSheet.create({
   },
   actionButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 15,
@@ -680,14 +694,14 @@ const styles = StyleSheet.create({
     width: 42,
   },
   categoryTileText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0,
   },
   emptyBody: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -714,14 +728,14 @@ const styles = StyleSheet.create({
   },
   emptyGlyphText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display800,
     fontSize: 22,
     fontWeight: '800',
     lineHeight: 26,
   },
   emptyTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 20,
     fontWeight: '800',
     lineHeight: 25,
@@ -741,9 +755,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[2.5],
     paddingVertical: space[2],
   },
+  expiryChipEstimate: {
+    backgroundColor: colors.card,
+    borderColor: colors.amberLine,
+    borderStyle: 'dashed',
+    borderWidth: 1.5,
+  },
+  expiryChipTextEstimate: {
+    color: colors.amberDeep,
+  },
   expiryChipDate: {
     color: colors.muteSoft,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0,
@@ -752,7 +775,7 @@ const styles = StyleSheet.create({
   },
   expiryChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 16,
@@ -785,7 +808,7 @@ const styles = StyleSheet.create({
   },
   itemMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -794,7 +817,7 @@ const styles = StyleSheet.create({
   },
   itemName: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 15,
     fontWeight: '700',
     lineHeight: 19,
@@ -821,7 +844,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 17,
@@ -872,7 +895,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 18,
@@ -880,7 +903,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 19,
@@ -902,7 +925,7 @@ const styles = StyleSheet.create({
   },
   summaryChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 15,
@@ -920,16 +943,15 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display800,
     fontSize: 32,
     fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 37,
   },
   titleEmphasis: {
-    fontFamily: fontFamily.serif,
-    fontStyle: 'italic',
-    fontWeight: '400',
+    fontFamily: fontFace.display700,
+    fontWeight: '700',
   },
   topBar: {
     alignItems: 'center',

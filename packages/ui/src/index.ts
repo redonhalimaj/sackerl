@@ -7,8 +7,11 @@ export {
   sourceIconNames,
 } from './icons';
 export type { IconName, IconProps, IconSourceName } from './icons';
-export { Logo, Mark, markViewBox, wordmarkTracking } from './logo';
+export { Logo, Mark, brandName, markPaths, markViewBox, wordmarkTracking } from './logo';
 export type { LogoProps, MarkProps } from './logo';
+export { ProvenanceBadge } from './provenance';
+export { provenanceKinds, provenanceSpecs, resolveProvenanceLabel } from './provenance-data';
+export type { ProvenanceBadgeProps, ProvenanceKind, ProvenanceSpec } from './provenance-data';
 export { PaperBag } from './paper-bag';
 export {
   defaultPaperBagItems,

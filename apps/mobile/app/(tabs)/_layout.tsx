@@ -1,8 +1,8 @@
-import { colors, nativeTypography } from '@sackerl/tokens';
+import { colors, fontFace } from '@sackerl/tokens';
 import { iconDefinitions, resolveIconName, type IconName } from '@sackerl/ui';
 import { Tabs, type BottomTabBarProps } from 'expo-router/js-tabs';
 import type { JSX } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
@@ -21,13 +21,6 @@ const tabs: readonly TabConfig[] = [
   { icon: 'clock', label: 'Expiring', name: 'expiring', testID: 'tabs.expiring' },
   { icon: 'settings', label: 'Settings', name: 'settings', testID: 'tabs.settings' },
 ];
-
-const typography =
-  Platform.OS === 'ios'
-    ? nativeTypography.ios
-    : Platform.OS === 'android'
-      ? nativeTypography.android
-      : nativeTypography.fallback;
 
 type TabIconProps = {
   readonly color: string;
@@ -94,7 +87,8 @@ function SackerlTabBar({
         const routeIndex = state.routes.findIndex((route) => route.name === tab.name);
         const route = state.routes[routeIndex];
         const isActive = state.index === routeIndex;
-        const color = isActive ? colors.ink : colors.muteSoft;
+        // Save & Savour tab bar: grass-green active tab, readable muted ink for the rest.
+        const color = isActive ? colors.sage : colors.mute;
         const options = route ? descriptors[route.key]?.options : undefined;
 
         return (
@@ -113,12 +107,20 @@ function SackerlTabBar({
           >
             {tab.primary ? (
               <View style={styles.fab}>
-                <TabIcon color={colors.ink} name={tab.icon} size={22} sw={2} />
+                <TabIcon color={colors.ink} name={tab.icon} size={24} sw={2.2} />
               </View>
             ) : (
-              <TabIcon color={color} name={tab.icon} size={22} sw={1.6} />
+              <TabIcon color={color} name={tab.icon} size={24} sw={isActive ? 2.2 : 1.8} />
             )}
-            <Text style={[styles.tabLabel, { color }]}>{tab.label}</Text>
+            <Text
+              style={[
+                styles.tabLabel,
+                isActive || tab.primary ? styles.tabLabelActive : null,
+                { color: tab.primary ? colors.ink : color },
+              ]}
+            >
+              {tab.label}
+            </Text>
           </Pressable>
         );
       })}
@@ -140,43 +142,47 @@ const styles = StyleSheet.create({
   fab: {
     alignItems: 'center',
     backgroundColor: colors.amber,
-    borderColor: colors.ink,
-    borderRadius: 28,
-    borderWidth: 1.5,
-    height: 56,
+    borderColor: colors.bg,
+    borderRadius: 32,
+    borderWidth: 4,
+    height: 64,
     justifyContent: 'center',
-    shadowColor: colors.amber,
-    shadowOffset: { height: 10, width: 0 },
-    shadowOpacity: 0.36,
-    shadowRadius: 24,
-    width: 56,
+    shadowColor: colors.amberLine,
+    shadowOffset: { height: 6, width: 0 },
+    shadowOpacity: 0.28,
+    shadowRadius: 14,
+    width: 64,
   },
   primaryTab: {
-    marginTop: -24,
+    marginTop: -30,
   },
   tab: {
     alignItems: 'center',
     flex: 1,
-    gap: 4,
-    justifyContent: 'center',
-    minHeight: 62,
+    gap: 3,
+    justifyContent: 'flex-end',
+    minHeight: 52,
     paddingHorizontal: 4,
     paddingTop: 6,
   },
   tabBar: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(250, 250, 247, 0.92)',
-    borderColor: colors.hairline,
+    alignItems: 'flex-end',
+    backgroundColor: colors.card,
+    borderColor: colors.border,
     borderTopWidth: 1,
     flexDirection: 'row',
-    minHeight: 88,
-    paddingHorizontal: 12,
-    paddingTop: 10,
+    minHeight: 80,
+    paddingHorizontal: 10,
+    paddingTop: 8,
   },
   tabLabel: {
-    fontFamily: typography.caption.fontFamily,
-    fontSize: 10,
-    fontWeight: typography.caption.fontWeight,
-    lineHeight: 12,
+    fontFamily: fontFace.sans500,
+    fontSize: 12,
+    fontWeight: '500',
+    lineHeight: 15,
+  },
+  tabLabelActive: {
+    fontFamily: fontFace.sans700,
+    fontWeight: '700',
   },
 });

@@ -44,7 +44,7 @@ vi.mock('./recipes', () => ({ getMobileRecipesClient: () => mocks }));
 vi.mock('./receipts', () => ({ getMobileReceiptsClient: () => mocks }));
 vi.mock('@sackerl/ui', () => ({
   categoryMeta: {},
-  PaperBag: 'PaperBag',
+  Mark: 'Mark',
   zoneMeta: Object.fromEntries(
     ['fridge', 'pantry', 'basement', 'freezer', 'cabinet'].map((key) => [
       key,

@@ -1,4 +1,4 @@
-import { colors, nativeFont, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import { Logo, PaperBag } from '@sackerl/ui';
 import { useRouter } from 'expo-router';
 import type { JSX } from 'react';
@@ -12,13 +12,6 @@ const typography =
     : Platform.OS === 'android'
       ? nativeTypography.android
       : nativeTypography.fallback;
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 function ArrowRight(): JSX.Element {
   return (
@@ -136,7 +129,7 @@ const styles = StyleSheet.create({
   },
   copy: {
     color: colors.inkSoft,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.body.fontSize,
     fontWeight: typography.body.fontWeight,
     lineHeight: typography.body.lineHeight,
@@ -145,7 +138,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.mute,
-    fontFamily: typography.eyebrow.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.eyebrow.fontSize,
     fontWeight: typography.eyebrow.fontWeight,
     lineHeight: typography.eyebrow.lineHeight,
@@ -154,7 +147,7 @@ const styles = StyleSheet.create({
   },
   headline: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display700,
     fontSize: 52,
     fontWeight: '700',
     letterSpacing: 0,
@@ -162,9 +155,8 @@ const styles = StyleSheet.create({
   },
   headlineAccent: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.serif,
-    fontStyle: 'italic',
-    fontWeight: '400',
+    fontFamily: fontFace.display700,
+    fontWeight: '700',
   },
   hero: {
     paddingHorizontal: space[7],
@@ -172,7 +164,7 @@ const styles = StyleSheet.create({
   },
   locale: {
     color: colors.mute,
-    fontFamily: typography.meta.fontFamily,
+    fontFamily: fontFace.sans400,
     fontSize: 11,
     fontWeight: typography.meta.fontWeight,
     letterSpacing: 0,
@@ -181,7 +173,7 @@ const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: colors.amber,
-    borderColor: colors.ink,
+    borderColor: colors.amber,
     borderRadius: 999,
     borderWidth: 1.5,
     flexDirection: 'row',
@@ -196,7 +188,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: typography.body.fontSize,
     fontWeight: '600',
     lineHeight: typography.body.lineHeight,
@@ -216,7 +208,7 @@ const styles = StyleSheet.create({
   },
   secondaryButtonText: {
     color: colors.mute,
-    fontFamily: typography.caption.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: 14,
     fontWeight: typography.caption.fontWeight,
     lineHeight: 20,

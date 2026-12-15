@@ -1,9 +1,19 @@
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { PlacementToastHost } from '../components/PlacementToast';
 import { AuthRouteGate, AuthSessionProvider } from '../lib/auth-session';
+import { brandFontAssets } from '../lib/brand-fonts';
 
 export default function RootLayout() {
+  // The fonts ship inside the app bundle, so this resolves almost at once. If loading fails,
+  // the app still renders with system fonts rather than staying blank.
+  const [fontsLoaded, fontError] = useFonts(brandFontAssets);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
+
   return (
     <AuthSessionProvider>
       <AuthRouteGate />
