@@ -54,16 +54,15 @@ vi.mock('expo-router', () => ({
   useRouter: () => mocks,
   useNavigation: () => mocks,
   useLocalSearchParams: () => ({ id: mocks.id }),
-}));
-vi.mock('expo-router/react-navigation', () => ({
-  usePreventRemove: (
-    prevent: boolean,
-    callback: (event: { data: { action: unknown } }) => void,
-  ) => {
+  usePreventRemove: (prevent: boolean, callback: (event: { repeat: () => void }) => void) => {
     mocks.beforeRemove = (event) => {
       if (!prevent) return;
       event.preventDefault();
-      callback({ data: event.data });
+      callback({
+        repeat: () => {
+          mocks.dispatch(event.data.action);
+        },
+      });
     };
   },
 }));
@@ -218,6 +217,28 @@ describe('Receipt review route', () => {
     expect(action('Done for now')).toBeTruthy();
     await press('Done for now');
     expect(mocks.replace).toHaveBeenCalledWith('/(tabs)');
+  });
+
+  it('enables Continue to placement only for a clean saved fully reviewed review (SCKRL-305)', async () => {
+    const reviewed = receiptReview([reviewItem({ reviewState: 'reviewed' })]);
+    mocks.saveReceiptReview.mockResolvedValue(reviewed);
+    await render();
+    expect(action('Continue to placement').props.disabled).toBe(true);
+    await press('Edit Milk');
+    await press('Mark reviewed');
+    // Reviewed but unsaved: still disabled.
+    expect(action('Continue to placement').props.disabled).toBe(true);
+    await press('Save review');
+    const cta = action('Continue to placement');
+    expect(cta.props.disabled).toBe(false);
+    expect(cta.props.testID).toBe('receipt-review.continue-placement');
+    await press('Continue to placement');
+    expect(mocks.push).toHaveBeenCalledWith({
+      params: { id: 'receipt-1' },
+      pathname: '/receipt-placement/[id]',
+    });
+    // Done for now still works alongside the CTA.
+    expect(action('Done for now')).toBeTruthy();
   });
 
   it('keeps expiry draft and blocks Done for now after an uncertain save', async () => {

@@ -20,7 +20,7 @@
 
 ### Requirements
 
-- Node.js 20.19+ - `.nvmrc` provided
+- Node.js 24.3+ - `.nvmrc` provided
 - pnpm 9 via Corepack
 
 ### Bootstrap
@@ -78,7 +78,7 @@ pnpm --filter @sackerl/mobile build
 
 - **Monorepo**: pnpm workspaces + Turborepo
 - **Web**: Next.js App Router + React + TypeScript
-- **Mobile**: Expo SDK 57 + Expo Router + React Native + TypeScript
+- **Mobile**: Expo SDK 58 + Expo Router + React Native + TypeScript
 - **Shared packages**: tokens, UI, and Supabase-backed API client boundaries
 - **Default Slice 1 providers**: Supabase Auth + Supabase Postgres, unless explicitly changed
 - **Quality gates**: ESLint, Prettier, TypeScript strict mode, Vitest

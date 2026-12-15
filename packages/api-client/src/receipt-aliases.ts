@@ -167,6 +167,11 @@ export function normalizeReceiptToken(raw: string): NormalizedReceiptToken {
 
   const tokens = value
     .split(' ')
+    // Split dotted run-ons ("putenbr.filet" -> "putenbr." "filet") unless the whole
+    // dotted form is itself a known abbreviation ("schl.obers").
+    .flatMap((token) =>
+      abbreviations[token.replace(/\.+$/, '')] ? [token] : token.split(/(?<=\.)(?=[a-z])/),
+    )
     .map((token) => {
       const bare = token.replace(/\.+$/, '');
       if (bare !== token && dottedOnlyAbbreviations[bare]) {
@@ -313,8 +318,33 @@ export function trigramSimilarity(a: string, b: string): number {
 
 export const fuzzyThreshold = 0.55;
 
+// Generic category overrides applied after a base match:
+// - a "tk"/"tiefkuehl" marker makes the item frozen ("TK Spinat", "Putenbr. TK");
+// - chocolate compounds are snacks even when they contain milk tokens ("Vollmilchschokolade").
+function applyCategoryOverrides(match: AliasMatch, tokens: readonly string[]): AliasMatch {
+  const chocolate = tokens.find((token) => token.includes('schokolade'));
+  if (!match.categoryId) {
+    // Compound like "vollmilchschokolade" has no seed hit of its own.
+    return chocolate
+      ? { alias: 'schokolade', categoryId: 'snacks', method: 'token', score: 0.75 }
+      : match;
+  }
+  if (tokens.includes('tiefkuehl')) {
+    return { ...match, categoryId: 'frozen' };
+  }
+  if (chocolate) {
+    return { ...match, categoryId: 'snacks' };
+  }
+  return match;
+}
+
 // Scores map onto the existing confidence tiers: >=0.85 high, >=0.65 mid, else needs_review.
 export function matchReceiptAlias(raw: string): AliasMatch {
+  const { tokens } = normalizeReceiptToken(raw);
+  return applyCategoryOverrides(matchBaseAlias(raw), tokens);
+}
+
+function matchBaseAlias(raw: string): AliasMatch {
   const { norm, tokens } = normalizeReceiptToken(raw);
   const none: AliasMatch = { alias: null, categoryId: null, method: 'none', score: 0 };
 
