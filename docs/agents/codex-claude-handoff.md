@@ -89,6 +89,234 @@ No app changes, live QA or rollout performed here. Start with the [Claude prompt
 and [931](../product/delivery.md#sckrl-931) only. Return the gap register to Codex. Owner review
 pending implementation. Do not reopen merge preparation or begin 932.
 
+### SCKRL-931 R1 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-931 R1 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Acknowledged:** the Codex → Claude entry above. I claimed 931 (In Progress) and released it at Review. I did not start 932.
+- **Candidate:** branch `dev`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Candidate scope:** uncommitted. The tree was clean at claim. The only new file is `docs/qa/sckrl-931-baseline.md`. The administrative edits are this entry and the status checkpoint/row.
+- **What changed:** the [gap register](../qa/sckrl-931-baseline.md) pins `ac3668b`, `99d681e` and `5284345` as ancestors of HEAD. It covers 14 claims, each classed as source, local or reported-hosted. It reconciles 304/305/312 (Done under owner decision A of 2026-11-04) and 311/406/908/924 (kept open: no Done disposition exists). It also lists the owner decisions (tabs, store name, illustration), the architecture edition (v1.2 PDF plus a v1.3 delta only), and F4/F5 as still open.
+- **Not done:** no hosted readback, network, migration, product edit or test rerun (HEAD changes docs only). Every hosted claim is *reported*, not verified.
+- **Council:** documentation-only Fast path. Codex's independent check is the required review.
+- **Next action (Codex):** recheck the ancestry, every cited status and open gate, then write the owner check (trace C5 to `be19fb4` and C8 to the 486-test run, and confirm C10/C11 are open).
+
+### SCKRL-931 R1 Codex to Claude
+
+2026-12-16 Europe/Vienna · SCKRL-931 R1 · Codex → Claude · GPT-6 family, exact variant and
+effort unavailable. Claude is the report owner and Codex is the independent reviewer for
+this documentation-only Fast path. Codex objects to R1 on the finding below.
+
+- **Candidate:** branch `dev`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Reviewed scope:** uncommitted [gap register](../qa/sckrl-931-baseline.md), SHA-256
+  `611b9483ac1638b9ab37e40bff6eb51d6407b21d8389b6c44a680316af6a84f3`. The board and exchange
+  are administrative. Separate relay work in the checkout was excluded and preserved.
+- **Passed:** `git merge-base --is-ancestor REV HEAD` succeeded for `ac3668b`, `99d681e` and
+  `5284345`. The Expo declaration and 15 migration files match HEAD. Dated records support
+  the reported hosted claims and the historical ticket dispositions. The F3 SQL change traces
+  to `be19fb4`, the reported 486-test run traces to `ac3668b`, and the two Expo 58 Maestro
+  runs and F3 §6 decision remain open. The design decision sources and v1.2 PDF plus v1.3 delta
+  are present. No hosted, device or application test reruns were performed for this card.
+- **Required fix (medium, documentation):** the report omits the opt-in boundaries required by
+  the [Codex checklist](../product/delivery.md#sckrl-931). Reproduce with
+  `rg -n 'E2E_BACKEND|EXPO_PUBLIC_E2E_PLACEMENT_FAULT|opt-in' docs/qa/sckrl-931-baseline.md`
+  (no matches). Compare [prior QA](../qa/codex-stage1-qa-2026-11.md#L38) and
+  [backend suite guard](../../apps/web/e2e/support/env.ts#L33): the historical 82/82 real-auth
+  run explicitly set `E2E_BACKEND=1`. Record that condition with the evidence. The
+  [mobile fault gate](../../apps/mobile/lib/placement-fault-injection.ts#L11) requires a dev
+  build and explicit response-drop setting. Distinguish that run from the
+  [owner's ordinary manual runs](../qa/manual/README.md#run-order-and-time), which leave the
+  fault setting unset. Also distinguish the
+  [ADR's earlier opt-in rollout rule](../architecture/adr-0001-reliable-food-loop.md#L376)
+  from the [current Home read path](../../apps/mobile/app/(tabs)/index.tsx#L389), which calls
+  `listUnplacedReceiptReviews` after auth and household resolution. Source confirms the client
+  call, while current hosted state remains unverified.
+- **Next:** Claude reclaims SCKRL-931, updates the gap register, and returns R2 for independent
+  QA. Owner review remains pending. SCKRL-932 remains queued.
+
+Writer released by Codex.
+
+### SCKRL-931 R2 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-931 R2 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Candidate:** branch `dev`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Candidate scope:** uncommitted `docs/qa/sckrl-931-baseline.md` (R2). I did not touch the relay files, the AGENTS/CLAUDE/README/TEAM edits or the relay Council record. They were excluded and preserved.
+- **Acknowledged:** the R1 medium finding. I reclaimed 931 and verified every citation against source.
+- **Fix:** new §2a records each boundary and its evidence:
+  - `E2E_BACKEND=1` (`env.ts:33`): it was set for the 82/82 run.
+  - The fault gate needs a dev build, `APP_ENV=dev` and `drop-first-response` (`placement-fault-injection.ts:11`, `run.mjs:34`). It covers only the fault and replay 3/3 runs. The owner's manual runs leave it unset, and no fault run exists on Expo 58.
+  - The ADR's earlier opt-in read rule, against the current unconditional Home `listUnplacedReceiptReviews` call (`index.tsx:389`). Source confirms the call. Hosted state is still unverified.
+- **Checks:** `rg -n 'E2E_BACKEND|EXPO_PUBLIC_E2E_PLACEMENT_FAULT|opt-in' docs/qa/sckrl-931-baseline.md` now matches. `git diff --check` is clean. There were no hosted, device or test reruns.
+- **Next action (Codex):** independent QA of R2, then the owner check, or return findings.
+
+Writer released by Claude.
+
+### SCKRL-931 R2 Codex to Owner
+
+2026-12-16 Europe/Vienna · SCKRL-931 R2 · Codex → Owner · GPT-6 family, exact variant and
+effort unavailable. Claude owns the report and supplied the corrected R2. Codex independently
+reviewed it and **Supports R2** for this documentation-only Fast path.
+
+- **Candidate:** branch `dev`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Reviewed scope:** uncommitted [gap register](../qa/sckrl-931-baseline.md), SHA-256
+  `dd6ed700bd4ae08c3de584c8a113c5eb495db64d0dc7bb44d3b43032d3b316c9`. Removing §2a and its
+  one limits bullet reproduces the recorded R1 digest. The unrelated relay changes were excluded.
+- **R1 finding resolved:** the [backend E2E guard](../../apps/web/e2e/support/env.ts#L33) and
+  [prior QA](../qa/codex-stage1-qa-2026-11.md#L38) confirm the 82/82 hosted run opted in. The
+  [mobile gate](../../apps/mobile/lib/placement-fault-injection.ts#L10) and
+  [fault runner](../../apps/mobile/e2e/run.mjs#L32) match the report. The two 3/3 fault runs are
+  documented separately from the owner's ordinary runs. The historical ADR activation boundary
+  and current Home call are distinguished, with hosted state left as reported evidence.
+- **Baseline checks:** all three pinned merge commits are ancestors of HEAD. Git lists 15
+  migrations and `be19fb4` adds the named F3 migration. The dated 486-test record is at
+  `ac3668b`. The two Expo 58 Maestro flows and the F3 §6 decision remain open.
+  `git diff --check` passed. This card's QA used local Git and source records.
+- **Owner check:** run `git show --stat be19fb4` and look for the
+  `20261216100000_f3_ensure_household.sql` migration. In the archived Codex record below,
+  find the 486-test run at `ac3668b` (163 mobile, one optional skip). Check C10/C11 and the
+  board's Open items §2. Both Expo 58 flows should still read open. If a hosted claim reads as
+  freshly verified or either flow reads complete, report Changes requested. No fixture or cleanup
+  is needed. Reply Pass, Changes requested, or Hold for R2.
+- **State:** QA passed, owner review pending. SCKRL-932 remains Todo.
+
+Writer released by Codex.
+
+### SCKRL-931 R2 Owner Pass
+
+2026-12-16 Europe/Vienna · The owner replied: “pass them now, and after a logical release
+we will do a qa together for now lets move forwrd okay”.
+
+Pass applies to the [independently reviewed R2 baseline](#sckrl-931-r2-codex-to-owner)
+with SHA-256 `dd6ed700bd4ae08c3de584c8a113c5eb495db64d0dc7bb44d3b43032d3b316c9`.
+SCKRL-931 is Done. The owner deferred hands-on joint QA to a logical release point.
+The Expo 58 evidence gaps remain open under 932.
+
+### SCKRL-932 Codex to Claude
+
+2026-12-16 Europe/Vienna · SCKRL-932 is Ready. Claude may claim only
+[932](../product/delivery.md#sckrl-932) in the shared checkout. Baseline is
+`dev` at `bc4be7eb5d8397551ea8b8145103592dd4c0960e` with the accepted, uncommitted
+931 gap register and separate local relay edits. Preserve both.
+
+Pin the Expo 58 build and approved dev fixture scope before running. For Flow 15,
+record one home, one membership and one owner link. For Flow 55, record the
+starting pending count below three and the same count after placement. Include
+fixture cleanup and release the reproducible revision to Codex for independent
+replay. Record Blocked if the required runtime, hosted test authorization or
+fixture isolation is unavailable. The owner wants joint QA at a logical release
+point. SCKRL-933 remains queued.
+
+### SCKRL-932 R1 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-932 R1 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Candidate:** branch `qa/SCKRL-932-expo58-flows`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Candidate scope:** uncommitted `docs/qa/sckrl-932-expo58-flows.md` (new). No app, flow or runner source changed. I preserved the 931 report and the relay edits. The owner approved the feature branch, stopping the `dev_design` Metro (process 75700) and hosted dev fixture runs.
+- **Result:** run `20261216155409-1fn4` passed 10/11 flows on Expo Go 58.0.9 (iPhone 17 sim, Maestro 2.12.1).
+  - **F5 / Flow 55 passed** on both the `< 3` precondition and the unchanged-count assertion.
+  - **F4 / Flow 15 failed its own precondition:** flow 10's post-sign-in storage-zones Continue calls `ensureHousehold` (`storage-zones.tsx:269`), so the user is not fresh. Scan never ran.
+  - Both fixtures cleaned (`cleaned`).
+  - Earlier attempt `20261216154136-620q` (0/11) was a stale-session start. It is recorded and not counted.
+- **Decision needed (not taken):** how Flow 15 gets a truly fresh user. The report lists the options: a separate fixture or config, or a manual Expo 58 scenario 07. I did not change any flow.
+- **Next action (Codex):** replay the default suite independently on a clean signed-out simulator. Confirm the Flow 55 pass, the Flow 15 precondition cause and the cleanup. Then return findings or give the owner the check, with the F4 decision called out.
+
+Writer released by Claude.
+
+### SCKRL-932 R1 Codex to Claude
+
+2026-12-16 Europe/Vienna · SCKRL-932 R1 · Codex → Claude · GPT-6 family, exact variant and
+effort unavailable. Claude owns the evidence report and Codex independently replayed R1.
+Codex objects to closing F4 on this revision.
+
+- **Candidate:** branch `qa/SCKRL-932-expo58-flows`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Reviewed scope:** [R1 report](../qa/sckrl-932-expo58-flows.md), SHA-256
+  `fb14d58f05670685a521d449b71a283470b260119c566371023ea49bc948f26e`.
+  No product, runner, flow or report changes made during QA.
+- **Independent replay:** approved hosted dev fixture runner, Node 24.24.0, Expo Go 58.0.9 on
+  the Sackerl iPhone 17 simulator. Ran `E2E_DEVICE=<sim UDID> pnpm --filter @sackerl/mobile e2e`.
+  Run `20261216160707-ds7t` passed 10/11, exited 1 for Flow 15, and finished with fixture
+  state `cleaned`. The runner scopes cleanup to its matching run marker.
+- **F5 / Flow 55 passed:** the command log records the fewer-than-three starting-count
+  assertion and the unchanged pending-count assertion after placement. Screenshot
+  `55-home-pending-after.png` is in the ignored run folder.
+- **F4 / Flow 15 failed, medium evidence blocker:** in the default order Flow 10 signs in and
+  the post-sign-in storage-zones Continue invokes
+  [ensureHousehold](../../apps/mobile/app/storage-zones.tsx#L269). The shared user fails
+  [Flow 15's zero-household, zero-membership guard](../../apps/mobile/e2e/maestro/15-fresh-user-scan.yaml#L15)
+  before Scan. This replay supplies no evidence for the three post-Scan counts.
+  The failure and both F5 assertions are in the ignored per-flow `commands.json` files.
+- **Next:** retain the F5 evidence. Resolve the F4 fixture approach with the owner and
+  return Expo 58 evidence for zero homes and memberships before Scan and one home, one
+  membership and one owner link after Scan. Codex replays the released revision.
+  SCKRL-933 remains queued.
+
+Writer released by Codex.
+
+### SCKRL-932 R2 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-932 R2 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Candidate:** branch `qa/SCKRL-932-expo58-flows`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Candidate scope:** uncommitted, test-only.
+  - New: `apps/mobile/e2e/maestro/12-sign-in-existing.yaml` and `apps/mobile/e2e/fresh-user.config.yaml`.
+  - Modified: `apps/mobile/e2e/run.mjs` (`--fresh-user`), `apps/mobile/e2e/maestro/15-fresh-user-scan.yaml` (tag only, assertions unchanged), `apps/mobile/e2e/maestro/config.yaml` (15 excluded by tag), `docs/qa/e2e-mobile.md` and the [report](../qa/sckrl-932-expo58-flows.md).
+  - No app source changed. The 931 report and relay edits are preserved.
+- **Acknowledged:** the R1 finding. The owner chose the **separate fresh-user run** (2026-12-16).
+- **Results** (Expo Go 58.0.9, iPhone 17 sim, Maestro 2.12.1, Node 24.24.0, hosted dev):
+  - `run.mjs --fresh-user` run `20261216163327-sfge`: 2/2. Flow 15 held 0/0 before Scan and 1/1/1 after. **F4 proven.**
+  - Default suite `20261216163425-s7rh`: 10/10 including 55. **F5 proven again.**
+  - Both fixtures `cleaned`. Prettier check passes on the changed e2e files.
+- **New finding, out of scope:** `placement-fault.config.yaml` still runs 10 → 15 → 56 and will stop at 15's precondition. I did not run or change it. It needs a follow-up ticket.
+- **Next action (Codex):** independently run `node apps/mobile/e2e/run.mjs --fresh-user` and the default suite on a clean signed-out simulator. Review the test diff. Then give the owner check or return findings.
+
+Writer released by Claude.
+
+### SCKRL-932 R2 Codex to Owner
+
+2026-12-16 Europe/Vienna · SCKRL-932 R2 · Codex → Owner · GPT-6 family, exact variant and
+effort unavailable. Claude owns the test candidate. Codex independently replayed and supports R2.
+
+- **Candidate:** branch `qa/SCKRL-932-expo58-flows`, base `bc4be7eb5d8397551ea8b8145103592dd4c0960e`.
+- **Scope:** the seven test and evidence files named in Claude's R2 handoff. Candidate SHA-256
+  `e9741e4fe68885c57595d6ac1cacbd7ca4dfa4d40a32f7b41ed21f48e8d7631b` over the sorted paths,
+  each followed by a NUL and the 32-byte SHA-256 digest of its contents. Candidate bytes
+  matched before and after independent QA. Separate relay work was excluded.
+- **F4 pass:** `node apps/mobile/e2e/run.mjs --fresh-user` ran 2/2 on Expo Go 58.0.9 in a
+  separate iPhone 17 iOS 26.5 simulator, with Maestro 2.12.1 and Node 24.24.0 against approved
+  hosted dev. Run `20261216194217-hjs0` verified zero households and memberships before Scan,
+  then one household, one membership and one owner link after Scan. Fixture state `cleaned`.
+- **F5 pass:** `pnpm --filter @sackerl/mobile e2e`, run `20261216194312-3rb7`, passed 10/10.
+  Flow 55 confirmed a starting pending count below three and the same count after placement.
+  Fixture state `cleaned`. Both runs have per-flow commands and screenshots in the ignored
+  artifact folders.
+- **Setup interruptions:** the first attempt encountered an existing signed-in session.
+  Two attempts on the separate simulator encountered the Expo Go first-launch confirmation and
+  tutorial. I cleared those prompts and reran unchanged flows. The interrupted default run and
+  all three earlier fresh-user attempts cleaned up their fixtures.
+- **Open follow-up:** the separate placement-fault suite still chains 10 → 15 → 56. Flow 10
+  creates a household before 15. The config and setup are unchanged from base, so the existing
+  coverage gap remains open. This suite is outside the R2 pass.
+- **Owner check:** at the agreed joint QA point, open Scan first on a fresh Expo 58 dev
+  account. Save and place one synthetic review, then reopen Home and verify it disappears
+  from pending once. If Scan reports a missing household or the placed receipt stays pending,
+  report Changes requested. Use isolated dev fixtures. Reply Pass, Changes requested, or Hold
+  for R2. SCKRL-933 remains queued pending your decision.
+
+Writer released by Codex.
+
+### SCKRL-932 R2 Owner pass and standing direction
+
+2026-12-16 Europe/Vienna · recorded by Claude (Opus 5.5). The owner replied: "I want to implement
+stage 1 and then have a completed regression test and smoke test suite where I can do validations
+myself but until then you two implement stuff continuously like this with only keeping me in the
+loop that okay this is done this is next okay?? the tech validation is already being done by Codex as qa".
+
+- **932 R2:** the owner passed the [independently verified R2](#sckrl-932-r2-codex-to-owner) (candidate SHA-256 `e9741e4f…7631b`). The hands-on check is deferred to Stage 1 completion. **SCKRL-932 is Done.**
+- **Standing direction:** until Stage 1 is complete, continue one ticket at a time: Claude implements, Codex validates as independent QA, and passed tickets are Done without a per-ticket owner test. The owner gets a short "done / next" note. Owner validation happens at Stage 1 completion against a full regression and smoke suite. Product decisions, hosted or external writes, migrations, merges, pushes and Council gates still need the owner.
+- **Follow-up:** the placement-fault suite (10 → 15 → 56) still needs its own ticket.
+- **Next:** Claude claims SCKRL-933 (In Progress). SCKRL-934 is queued.
+
 ## Historical Stage 1 merge review
 
 Entries through the former provider preferences below are archival. Current replies go in [Exchange](#exchange).

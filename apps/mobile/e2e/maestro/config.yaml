@@ -3,13 +3,15 @@ flows:
   - '*.yaml'
 # 56 needs a Metro started with the placement fault env; run it with `run.mjs --placement-fault`
 # (e2e/placement-fault.config.yaml). It is excluded here.
+# 12 and 15 need a user that never passed storage-zones Continue; run them with `run.mjs --fresh-user`
+# (e2e/fresh-user.config.yaml).
 excludeTags:
   - placement-fault
+  - fresh-user
 executionOrder:
   continueOnFailure: true
   flowsOrder:
     - 10-auth-onboarding
-    - 15-fresh-user-scan
     - 20-storage-zones
     - 30-stock-add
     - 35-recipe-suggestions

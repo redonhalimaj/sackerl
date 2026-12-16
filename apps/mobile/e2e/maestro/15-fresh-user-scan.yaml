@@ -1,6 +1,10 @@
 appId: host.exp.Exponent
 name: 15-fresh-user-scan
-# SCKRL-924: a fresh user straight from 10-auth-onboarding (no household row yet; no 20/30 first)
+tags:
+  - fresh-user
+# SCKRL-924: a fresh user with no household row goes Home -> Scan -> Load sample -> receipt review
+# opens. SCKRL-932: runs in fresh-user mode after 12-sign-in-existing (flow 10's storage-zones Continue
+# creates the household, so it is excluded from the default suite). Originally written to follow 10:
 # goes Home -> Scan -> Load sample -> receipt review opens. Scan must create the household itself.
 env:
   METRO_URL: exp://127.0.0.1:8081

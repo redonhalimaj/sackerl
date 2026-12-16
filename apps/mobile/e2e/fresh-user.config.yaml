@@ -1,0 +1,11 @@
+# Fresh-user workspace config (`node apps/mobile/e2e/run.mjs --fresh-user`), SCKRL-932 F4.
+# A new fixture user signs in without the storage-zones Continue (12), so it has no household
+# when 15-fresh-user-scan opens Scan. Flow 15 asserts 0/0 before and 1/1/1 after.
+flows:
+  - '12-sign-in-existing.yaml'
+  - '15-fresh-user-scan.yaml'
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 12-sign-in-existing
+    - 15-fresh-user-scan
