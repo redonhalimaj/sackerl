@@ -2,16 +2,16 @@
 
 ## Current work checkpoint
 
-**Active** · [SCKRL-933 — Check CI and database deployment boundaries](docs/product/delivery.md#sckrl-933)
-· In Progress · Stage 1A · Writer: Claude (Opus 5.5) · Branch `qa/SCKRL-932-expo58-flows` (uncommitted, carries 931/932)
+**Next up for Claude** · [SCKRL-934 — Triage dependency alerts against this branch](docs/product/delivery.md#sckrl-934)
+· Ready · Stage 1A · No active writer · Start in a fresh Claude session from local `dev`
 
 | What you need to know | Latest |
 | --- | --- |
-| What landed | SCKRL-931 and SCKRL-932 Done (owner pass 2026-12-16, Codex QA). Flows 15 and 55 proven on Expo 58 (fresh-user mode for 15). |
-| What happens next | Claude works 933, Codex validates. **Standing owner direction (2026-12-16):** continue ticket by ticket, Claude → Codex QA, owner kept informed only; owner validates at Stage 1 completion with a full regression and smoke suite. |
+| What landed | SCKRL-931, 932 and 933 accepted (Codex QA) and integrated into **local** `dev`. Not pushed: a `dev` push deploys migrations (see [933 B1](docs/qa/sckrl-933-ci-boundaries.md)). |
+| What happens next | A new Claude session claims SCKRL-934, and Codex validates it. **Standing owner direction (2026-12-16):** Claude implements and records edge cases, Codex validates, a validated ticket is integrated into local `dev`, then Claude stops. The owner gets short progress notes and validates at Stage 1 completion. |
 | Your next check | Deferred to Stage 1 completion: regression and smoke suite you run yourself. |
 | Still open | Placement-fault suite setup, F3 decision, alert triage, real media and OCR, physical reminder tests and the pilot. |
-| Last handoff | [Owner direction + 932 pass](docs/agents/codex-claude-handoff.md#sckrl-932-r2-owner-pass-and-standing-direction) · 2026-12-16 |
+| Last handoff | [Claude → next session (933 closeout)](docs/agents/codex-claude-handoff.md#sckrl-933-closeout-claude-to-next-claude-session) · 2026-12-16 |
 
 [Roadmap](epic.md) · [Queue](#delivery-queue) · [Your review steps](docs/agents/codex-claude-handoff.md#owner-review) · [Start prompts](docs/agents/codex-claude-handoff.md#start-prompts) · [Open items](#open-items)
 
@@ -32,8 +32,8 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 | --- | --- | --- | --- |
 | [SCKRL-931](docs/product/delivery.md#sckrl-931) | Pin the Save & Savour baseline | Done | [Owner Pass · R2](docs/agents/codex-claude-handoff.md#sckrl-931-r2-owner-pass) |
 | [SCKRL-932](docs/product/delivery.md#sckrl-932) | Prove fresh Scan and placement on Expo 58 | Done | [Owner pass](docs/agents/codex-claude-handoff.md#sckrl-932-r2-owner-pass-and-standing-direction) |
-| [SCKRL-933](docs/product/delivery.md#sckrl-933) | Check CI and database deployment boundaries | In Progress | — |
-| [SCKRL-934](docs/product/delivery.md#sckrl-934) | Triage dependency alerts against this branch | Todo | — |
+| [SCKRL-933](docs/product/delivery.md#sckrl-933) | Check CI and database deployment boundaries | Done | [Codex Pass · R3](docs/agents/codex-claude-handoff.md#sckrl-933-r3-codex-to-claude) |
+| [SCKRL-934](docs/product/delivery.md#sckrl-934) | Triage dependency alerts against this branch | Ready | — |
 | [SCKRL-935](docs/product/delivery.md#sckrl-935) | Settle household creation and isolation | Todo | — |
 | [SCKRL-936](docs/product/delivery.md#sckrl-936) | Verify the restyled shell | Todo | — |
 | [SCKRL-922](docs/product/delivery.md#sckrl-922) | Keep long sign-in emails readable | Todo | — |
