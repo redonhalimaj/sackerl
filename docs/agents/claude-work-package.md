@@ -1,5 +1,9 @@
 # Shared work package: Claude implements, Codex validates
 
+> **Historical package.** For current work follow the [live checkpoint](../../status.md#current-work-checkpoint)
+> and [Claude → Codex → owner loop](codex-claude-handoff.md#default-delivery-loop).
+> Do not run these old prompts or treat earlier permissions as current.
+
 Prepared: 2026-09-16. Ticket: **SCKRL-406 — expiry provenance and confirmation**.
 Stage: 1. Primary implementation role: Backend, with Infrastructure review of the persistence design.
 State: **Codex resumed final validation on 2026-09-27.** SCKRL-406 is Review, not Done.

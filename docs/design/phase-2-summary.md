@@ -1,6 +1,9 @@
 # Phase 2 Product Handoff Summary
 
-The current Phase 2 handoff lives at `../../Design/Phase 2/sackerl phase 2`.
+> **Historical reference.** The delivery order, colours and product scope below describe Phase 2.
+> Follow the [current design guide](README.md) and [board](../../status.md) for new work.
+
+The original Phase 2 handoff lives at `../../Design/Phase 2/sackerl phase 2`.
 
 ## What It Contains
 
@@ -13,7 +16,7 @@ The current Phase 2 handoff lives at `../../Design/Phase 2/sackerl phase 2`.
 
 ## Delivery Interpretation
 
-Phase 2 extends the Phase 1 design-system foundation. It does not replace the completed foundation work, but it is now the active source for product-screen implementation.
+Phase 2 extended the Phase 1 design-system foundation and supplied the original product screens.
 
 The Slice 1 walking skeleton has completed the foundation/auth/profile/household, onboarding start, storage-zone setup, item data model, and item API work now represented by SCKRL-006 through SCKRL-009, SCKRL-100 through SCKRL-102, and SCKRL-201/SCKRL-202.
 

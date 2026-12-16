@@ -1,6 +1,6 @@
 # Sackerl Agent Team
 
-Last reviewed: 2026-10-19
+Last reviewed: 2026-12-16
 
 Status: Canonical team, model-routing, delegation, and handoff policy.
 
@@ -24,11 +24,18 @@ all required participants endorse the same final revision. See
 
 ## Provider Profiles
 
+For backlog work, start at the [current checkpoint](status.md#current-work-checkpoint) and
+[shared exchange](docs/agents/codex-claude-handoff.md#exchange). **Claude implements one task,
+Codex independently validates it, then the owner reviews and tests that revision.** Follow the
+[default loop](docs/agents/codex-claude-handoff.md#default-delivery-loop). Stop for explicit owner
+acceptance before Done or the next task. Return fixes to Claude and repeat independent QA.
+Older work packages and handoff preferences are historical. Keep Council and authorization gates.
+
 The owner explicitly authorized Codex ↔ Claude continuation on 2026-09-13. Follow
 [the shared handoff workflow](docs/agents/codex-claude-handoff.md) and keep the live checkpoint in
 `status.md`. One assistant owns writing to a given set of files at a time.
 
-Clarification on 2026-09-16: keep Codex active for ongoing work. Claude handover is conditional on
+Historical clarification on 2026-09-16: keep Codex active for ongoing work. Claude handover is conditional on
 unfinished work that cannot be completed in the current session or an owner-requested switch.
 Owner-requested parallel Claude work uses separate ticket/file ownership and one integration
 owner; ordinary checkpoints do not imply a transfer.
@@ -43,7 +50,7 @@ Claude is not the next recipient. Use [the Codex handover](docs/agents/codex-nex
 This supersedes mandatory alternation. Preserve the Council, independent QA and shared checkpoint;
 only involve Claude again on an explicit owner request. No roster/model changes are implied.
 
-Current owner preference (2026-10-19): finish the active SCKRL-311 work in Codex first, then prepare
+Historical owner preference (2026-10-19): finish the active SCKRL-311 work in Codex first, then prepare
 a Claude handoff for the next bounded program topics. Claude will implement subsequent assigned
 work and Codex will provide independent QA. Preparing a package does not start Claude, release an
 unfinished ticket gate or permit overlapping writes. The current Council topology and provider

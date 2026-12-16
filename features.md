@@ -10,7 +10,20 @@ Per-ticket spec for the SCKRL backlog. Each ticket is sized to fit one small-to-
 - **Depends on**: upstream tickets that must merge first.
 - **Notes**: implementation hints, gotchas, links to design references.
 
-The active Phase 2 handoff in `Design/Phase 2/sackerl phase 2` is the current product-screen source of truth. Use `index.html` for visual reference, `handoff/screens.md` for screen anatomy, and `handoff/design-system.md` for component, motion, voice, and accessibility details.
+## Save & Savour work breakdown
+
+The [delivery briefs](docs/product/delivery.md) are part of this backlog. They map every Phase 3
+v1.3 row to a SCKRL task, including follow-ups where an older ticket accepted only a prototype
+or discovery. Use the [ordered board](status.md#delivery-queue) for state and [roadmap](epic.md)
+for release gates. Only the assigned Ready brief may start. Retain the original criteria below for
+their accepted scope. Where an older clause conflicts with an ADR or a proposed extension,
+record the decision before implementation. In particular 321 resolves 309 signaling, 416 resolves
+411/412 transport and audience, and 508 must conclude before building friend sharing.
+
+[Save & Savour Phase 3](Design/Phase%203/save-and-savour/README.md) is the forward design
+target for approved mobile tickets. Use the canvas and v1.3 amendments with the
+[delivery briefs](docs/product/delivery.md). Phase 2 remains a reference for uncovered legacy flows.
+Preserve existing behavior, code identifiers and accepted contracts until explicitly changed.
 
 Keep the local SCKRL-003 decision that app text letter spacing is `0` across web/native implementation, even when the design handoff uses negative editorial tracking.
 
@@ -1280,4 +1293,4 @@ These are explicitly not in the first release. Capture in a backlog for v2.
 - AI nutrition coaching.
 - Voice add, for example "Hey sackerl, add milk".
 - Apple Watch / wearable companion.
-- Community recipe sharing.
+- Public community recipe sharing. Private friend albums have a separate Stage 4 gate after discovery.

@@ -8,10 +8,9 @@ The current Council topology is a root **Chair**, an **Astra Deputy/model router
 three **Luna worker seats**. The six functional specialties below are dynamically assigned among
 those three seats per issue; they do not create additional agents.
 
-Current SCKRL-311 work remains with Codex through its review checkpoint. The owner's 2026-10-19
-direction assigns subsequent implementation to Claude and independent QA to Codex: use
-[the Claude implementation package](claude-next-work-package.md) and
-[the Codex QA checkpoint](codex-next-work-package.md). No next ticket starts before its gates.
+Begin with the [board](../../status.md) and [latest exchange](codex-claude-handoff.md#exchange).
+Claude implements one task, Codex independently validates it and the owner tests and accepts it
+before the next one starts. Earlier next-work packages are historical.
 
 Use [Codex ↔ Claude handoff](codex-claude-handoff.md) when changing assistants. A Claude
 continuation follows its recorded provider profile while preserving the current seat topology and

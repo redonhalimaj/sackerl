@@ -10,7 +10,88 @@ revision or evidence links, and the next action. Use this file when returning wo
 a decision so the owner can follow the exchange. The owner opens the receiving assistant's
 session when ready.
 
-## Current handoff for Stage 1 merge review
+## Default delivery loop
+
+Owner direction of 2026-12-16 supersedes older routing and next-work packages. Use the
+[top checkpoint](../../status.md#current-work-checkpoint) and [queue](../../status.md#delivery-queue).
+One ticket and one writer at a time. Keep both files in the same checkout. The owner opens the
+receiving assistant. This exchange neither runs a background agent nor transmits uncommitted changes.
+
+1. **Claude** acknowledges the last entry, verifies the revision and gates, claims only the named
+   Ready ticket and sets In Progress. Record files, exclusions, dependencies, specialist roles, voters
+   and lane before findings. Run [start checks](#start-or-resume), follow TEAM.md and the card.
+   Implement and self-test, or prepare the evidence for a verification card. Set Review, supply a
+   reproducible candidate, update both records, release files and stop. Never self-accept.
+2. **Codex** acknowledges and sets QA. Inspect the complete candidate including untracked files.
+   Independently repeat the card checks and relevant regression paths. Record expected and actual
+   outcomes, skipped tests, severity, steps, evidence and Council votes. Do not repair the code under
+   review. A failed check returns the same ticket to Claude for fixes. Record In Progress on reclaim.
+   A missing dependency means Blocked with a precise unblock action. Never skip ahead silently.
+3. **Codex** after passing checks and required Council acceptance keeps QA and writes **Owner review**
+   in the checkpoint and Review column. Give the owner the guided test below, then stop. An owner
+   decision pending on a product choice must also be explicit. A technical pass cannot decide it.
+4. **Receiving assistant** records the owner's exact result on that revision. Only a clear pass with
+   all required gates satisfied allows Done. Update the row with the decision link, name the next
+   eligible ticket and prepare a Claude handoff. Leave it unstarted. Merged still requires main
+   integration and updated docs. No implicit commit, push, migration, external send or deployment.
+
+Use a commit plus clean tree or a base SHA and digest of the candidate diff and relevant untracked
+files. Separate administrative log edits from the candidate. A changed candidate needs a new revision,
+fresh independent checks, applicable fresh votes and a fresh owner pass. Do not reuse stale sign-off.
+
+## Owner review
+
+Give the owner a short message with the ticket and revision, what changed, where to open it, test
+account or fixture setup without credentials, numbered actions with expected results, one failure
+or cancellation check, cleanup and remaining risks. Include a build link or local start command for
+UI work. For backstage work provide a before/after report and a decision to check. Ask for one of
+these outcomes in plain language. The owner never needs to edit Markdown.
+
+- **Pass** records what was tried, device or report, date and revision.
+- **Changes requested** records expected versus actual, returns to Claude and repeats QA.
+- **Hold** keeps the gate open with the reason and next action. Silence and partial tests stay pending.
+
+## Start prompts
+
+**Claude**
+
+> Read the top of status.md and the latest exchange in docs/agents/codex-claude-handoff.md.
+> Follow the default loop for the single ticket assigned to Claude. Check the actual diff and
+> gates, do only that work, self-test and hand the exact revision to Codex. Stop there.
+
+**Codex**
+
+> Read the top of status.md and the latest exchange in docs/agents/codex-claude-handoff.md.
+> Independently validate the assigned revision. Return reproducible defects to Claude or give
+> me my guided check and wait. Do not edit the implementation or advance the queue.
+
+## Exchange
+
+Append entries here in date order **above the archive**. Link the latest entry from status.md.
+Use a unique heading such as `### SCKRL-931 R1 Claude to Codex`. Include the following information.
+
+```text
+Date and zone / ticket / revision / from → to / model and effort if known
+Branch, base and candidate identity / writer claimed or released / files and exclusions
+What changed / assumptions / contracts, migrations, privacy and rollback impact
+Each criterion → command or steps → expected and actual → redacted evidence link
+Failures, skipped checks, cleanup, risks, Council record and unresolved objections
+Owner instructions and actual response (pending until received)
+Current state / one next action / resume prompt or link
+```
+
+### 2026-12-16 Codex to Claude
+
+The owner requested the ordered Save & Savour program. Planning edits are local on `dev` with
+base `5284345149bc4c6cb7489dcb55d10b66c3fb3b5a`. Preserve the working tree including unrelated
+editor state. Codex releases planning files after [documentation review](council-decisions/COUNCIL-20261216-delivery.md).
+No app changes, live QA or rollout performed here. Start with the [Claude prompt](#start-prompts)
+and [931](../product/delivery.md#sckrl-931) only. Return the gap register to Codex. Owner review
+pending implementation. Do not reopen merge preparation or begin 932.
+
+## Historical Stage 1 merge review
+
+Entries through the former provider preferences below are archival. Current replies go in [Exchange](#exchange).
 
 ### 2026-12-16 · Codex to Claude
 
@@ -18,7 +99,7 @@ The owner reported all seven manual scenarios passed. In the existing `sackerl-q
 worktree, inspect the uncommitted changes and prepare the combined candidate against `dev`.
 Record the candidate SHA here for independent QA and bring F3 to Council for disposition.
 Use the Council outcome and owner authorization to sequence the merge and worktree cleanup.
-[Merge-review checkpoint](../../status.md#current-work-checkpoint--stage-1-merge-review)
+[Merge-review checkpoint](../../status.md#historical-checkpoint--stage-1-merge-review)
 
 ### 2026-12-16 · Claude to Codex
 
@@ -109,7 +190,7 @@ is requested. Update that same Codex package at future stopping points. The olde
 instructions below apply only if the owner explicitly requests a switch again; the shared ownership,
 recovery, evidence and independent QA rules continue to apply between Codex sessions.
 
-Owner clarification (2026-09-16): Codex continues as the active assistant by default. Use a Claude
+Historical clarification (2026-09-16): Codex continues as the active assistant by default. Use a Claude
 handover when unfinished work cannot be completed in the current session, or when the owner asks
 to involve Claude. Saving an ordinary progress checkpoint does not release Codex ownership or
 request a switch. Completing a task does not require a Claude handover.
@@ -144,7 +225,7 @@ workstream is started merely because this workflow exists.
 ## Start or resume
 
 1. Read the **Current work checkpoint** at the top of `status.md`, then `AGENTS.md`,
-   `CLAUDE.md`, `TEAM.md`, and this workflow. Read the active ticket in `features.md`, its linked
+   `CLAUDE.md`, `TEAM.md`, and this workflow. Open the assigned [brief](../product/delivery.md) and any original ticket in `features.md`, its linked
    contract/ADR and the relevant code-map flow note. Consult `PROGRAM.md` for its stage gate.
 2. Inspect `git branch --show-current`, `git rev-parse --short HEAD`, `git status --short`,
    `git diff --stat` and `git diff --cached --stat`. Then read the relevant staged and unstaged
@@ -210,46 +291,3 @@ the last checkpoint plus actual diffs. Treat changes after its last recorded ver
 unverified. Run focused checks needed to establish their state, then replace the stale checkpoint.
 On a different machine, a Git commit alone does not carry uncommitted or ignored files: reconcile
 the transferred checkout before continuing and keep credentials in local ignored env files.
-
-## Review across assistants
-
-Either provider can implement or independently review. Preserve accepted decisions and earlier
-QA evidence when the reviewed code is unchanged; recheck affected criteria after later edits.
-Do not repeat completed audits simply because the assistant changed.
-
-For the current November 1 testing assignment, the owner using Claude executes the remaining
-tests and reports evidence/findings to the owner. Codex finishes publication; returning test
-execution to Codex is not required. If fixes are implemented, preserve independent review of
-those changes before acceptance. The older implementation/review split below applies to later
-work only when it is actually assigned, not to the current testing handover.
-
-For subsequent assigned implementation work, Claude implements and runs its own verification; Codex owns the
-independent QA pass and reports findings without editing the implementation it accepts. Claude
-fixes findings, then Codex rechecks the affected criteria. The Council reviews substantive decisions
-and final evidence; this split does not waive existing votes or product gates.
-
-The incoming implementer owns verification of its edits. Independent QA must come from a reviewer
-that did not implement those edits, followed by Orchestrator integration review. A new model name
-alone is not evidence of review. Record reviewer, scope, commands/results and unresolved findings.
-If independent review is unavailable, finish the reviewable work and leave it in Review/QA with
-that exact next action. It must not be marked Done on self-review alone.
-
-## Prompts to use in either assistant
-
-**Resume in Claude or Codex:**
-
-> Continue Sackerl development from the Current work checkpoint in status.md. The previous writer is
-> stopped. Read AGENTS.md, CLAUDE.md, TEAM.md and docs/agents/codex-claude-handoff.md. Inspect the
-> actual staged and unstaged work, claim the appropriate provider/role, and continue the recorded
-> next action. If no ticket is active, begin the next Ready development ticket named in the
-> checkpoint. Preserve existing changes and accepted QA. Keep
-> status.md and the code map current, and checkpoint before handing back.
-
-**Prepare to switch:**
-
-> Prepare a handoff to the other assistant. Stop at a safe boundary, finish saving your changes,
-> stop delegated writers, and update status.md with ownership, exact remaining work, verification,
-> environment state and the first resume action. Release writer ownership. Do not start a new ticket.
-
-The resume prompt authorizes development when you send it; preparing these documents alone does
-not. Use its "previous writer is stopped" statement only after stopping that session.

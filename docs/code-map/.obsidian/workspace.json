@@ -11,10 +11,14 @@
             "id": "60163992c8753aab",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "Recipes and Shopping.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Recipes and Shopping"
             }
           }
         ]
@@ -183,6 +187,9 @@
   },
   "active": "60163992c8753aab",
   "lastOpenFiles": [
+    "Sackerl Code Map.md",
+    "Method Index.md",
+    "Mobile Navigation.md",
     "generated/Methods - supabase-migrations-20260916100000-sckrl-406-expiry-provenance.md",
     "Recipes and Shopping.md",
     "generated/Methods - apps-mobile-app-add-item.md"

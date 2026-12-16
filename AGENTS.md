@@ -4,14 +4,24 @@
 
 This repo uses a Scrum-style agent workflow for Sackerl, a mobile-first grocery stock management app for households. The app helps users scan or import receipts, review grocery items, place items into real storage locations, track expiry dates, receive reminders, and later use AI-assisted recipe and buying suggestions.
 
-The foundation scaffold, Phase 1 design-system implementation, Slice 1 auth/profile/household setup, onboarding start, storage-zone setup, item data model, and item API are now in place on `dev`. Phase 2 product-screen implementation should follow the active handoff in `Design/Phase 2/sackerl phase 2`.
+For backlog work, start at the [current checkpoint](status.md#current-work-checkpoint) and
+[shared exchange](docs/agents/codex-claude-handoff.md#exchange). **Claude implements one task,
+Codex independently validates it, then the owner reviews and tests that revision.** Follow the
+[default loop](docs/agents/codex-claude-handoff.md#default-delivery-loop). Stop for explicit owner
+acceptance before Done or the next task. Return fixes to Claude and repeat independent QA.
+Older work packages and handoff preferences are historical. Keep Council and authorization gates.
+
+[Save & Savour Phase 3](Design/Phase%203/save-and-savour/README.md) is the forward design
+target for approved mobile tickets. Use the canvas and v1.3 amendments with the
+[delivery briefs](docs/product/delivery.md). Phase 2 remains a reference for uncovered legacy flows.
+Preserve existing behavior, code identifiers and accepted contracts until explicitly changed.
 
 ## Source Of Truth
 
 - [PROGRAM.md](PROGRAM.md): long-term product direction, capability review, staged delivery program, and agent ownership. It does not replace live ticket status or accepted ticket scope.
 - [TEAM.md](TEAM.md): canonical team composition, model assignment, delegation contract, escalation rules, and handoff workflow.
 - [Council workflow](docs/agents/council-workflow.md): issue-sized review uses explicit unanimous votes, independent QA, reciprocal Chair review where required, and fresh votes for each revision.
-- [Codex ↔ Claude handoff](docs/agents/codex-claude-handoff.md): conditional handover or parallel-work workflow; use the current work checkpoint in `status.md` first.
+- [Codex ↔ Claude handoff](docs/agents/codex-claude-handoff.md): default per-ticket exchange; use the current work checkpoint in `status.md` first.
 - [epic.md](epic.md): product epics and high-level delivery map.
 - [features.md](features.md): feature index and feature-document rules.
 - [status.md](status.md): live Scrum ticket status.
@@ -30,13 +40,13 @@ The foundation scaffold, Phase 1 design-system implementation, Slice 1 auth/prof
 - The repo uses pnpm workspaces with Turborepo.
 - `apps/web` is a Next.js App Router scaffold.
 - `apps/web` exposes authenticated API route handlers for profile, household, stock, receipts, receipt parsing, recipes, and shopping lists.
-- `apps/mobile` is an Expo SDK 57 + Expo Router app with auth-gated onboarding, storage-zone setup, stock and expiry flows, recipe suggestions, shopping lists, and a simulated receipt-capture foundation.
+- `apps/mobile` is an Expo SDK 58 + Expo Router app with auth-gated onboarding, storage-zone setup, stock and expiry flows, recipe suggestions, shopping lists, and a simulated receipt-capture foundation.
 - `packages/tokens` and `packages/ui` contain the Phase 1 design-system foundation, including the animated paper bag and tab-shell UI assets.
 - `packages/api-client` contains shared Supabase-backed auth, profile/household, stock, receipt, recipe, and shopping-list clients.
 - `.env*` files are ignored local files and must not be tracked in Git.
 - CI is defined in `.github/workflows/ci.yml` for install, format, lint, typecheck, and tests.
-- Phase 2 product handoff is available at `Design/Phase 2/sackerl phase 2` and is the active source for Slice 1 product-screen work.
-- The current implemented prototype is recorded in `status.md`; Stage 0 is launched through SCKRL-020 through SCKRL-024, and SCKRL-304 remains gated by that product-truth and QA work.
+- The Save & Savour foundation and initial visual restyle are integrated. Receipt review and placement
+  exist. Full real-media intake, reminders and the Stage 1 pilot need separate acceptance.
 - The dev Supabase API secret exposed during runtime QA was deleted and replaced on 2026-06-02. Do not paste the new secret into chat; add it only to ignored local env files if needed.
 
 Do not add unrelated product UI, OCR, notification, or AI provider implementation unless the relevant SCKRL ticket or explicit user request is active.
@@ -92,7 +102,7 @@ Ticket states:
 | Review      | Implementation is ready for review.                    |
 | QA          | QA validation is running or pending.                   |
 | Blocked     | Work cannot continue without a decision or dependency. |
-| Done        | Work is completed locally and validated.               |
+| Done        | Validated locally with explicit owner acceptance.               |
 | Merged      | Work is merged into `main` and docs are updated.       |
 
 ## Delivery Flow

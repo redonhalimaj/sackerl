@@ -1,6 +1,6 @@
 # Sackerl Product And Delivery Program
 
-Last reviewed: 2026-09-11
+Delivery direction updated 2026-12-16. Earlier capability assessments and sprint estimates are historical.
 
 Status: Program direction. This document does not change ticket states.
 
@@ -42,6 +42,20 @@ The near-term product promise should remain narrow and credible:
 
 Budget-aware buying, personalized recipes, conversational storage help, nutrition, and general
 household storage are later layers. They depend on trustworthy data from the food loop.
+
+## Save & Savour direction
+
+Use the [milestone map](epic.md) and [task briefs](docs/product/delivery.md) for the forward plan.
+Phase 3 describes the design. Program stages describe when capabilities may ship. English comes
+first, then German. Receipt media expire 30 days after placement or 30 days after capture for
+abandoned or failed receipts, with earlier deletion on request. Production privacy review remains
+open. Learning stays within a household. Keep confirmed, estimated and learned values distinct.
+
+Stage 2 adds adult invitations, revocation, shared stock and shopping lists, reconnection, restricted
+helper approval and separate frozen state. Require two-device convergence, T07 and export/erasure
+tests before expansion. Stage 4 adds playlist-style recipe collections for friends. Require rights,
+recipient eligibility, explicit audience approval and demonstrated revocation before release.
+Recipe access does not confer household access.
 
 ## Honest Baseline Assessment
 
@@ -492,34 +506,11 @@ under accepted decisions may omit a new decision round; use the Council path for
 
 ## Immediate Recommended Queue
 
-Use the [mobile-first delivery review](docs/product/mobile-first-delivery-plan.md) for the full
-milestone gates and ticket refinements. SCKRL-021 through SCKRL-024 are already Done; use their
-accepted artifacts rather than repeating their audits.
-
-1. Use the locally completed SCKRL-906 harness for bounded SCKRL-907/908 coverage while collecting actual product-owner
-   findings through SCKRL-020. Keep SCKRL-304/307 gated by that feedback; independent foundation
-   work remains available. Refine snooze/expiry and destructive recipe-completion fixes into tickets.
-2. Establish SCKRL-310 review data and SCKRL-406 expiry provenance, then SCKRL-311 atomic placement.
-   Implement only the minimal provenance and acquisition ledger required by ADR-0001.
-3. In a separate workstream, establish SCKRL-308 private media, SCKRL-307 real acquisition, and an
-   installable staging mobile build plus reachable API from a bounded SCKRL-920 increment.
-4. Deliver SCKRL-309 durable OCR against private media and atomic parse-generation contracts.
-   Reconcile completion criteria with ADR-0001's polling decision before implementation.
-5. Deliver SCKRL-304 Review against its accepted contract, then SCKRL-305 drag and tap placement
-   using SCKRL-311. Integrate SCKRL-909 journey validation and SCKRL-306 history/resume. Demonstrate
-   the internal mobile alpha with real receipt input, restart recovery, and safe retries.
-6. Complete Stage 1 reminders, remaining acquisition formats, accessibility/device evidence, and
-   minimum account recovery/deletion, retention, monitoring, and release readiness before external
-   mobile beta acceptance. Split missing release controls into explicit tickets; do not defer the
-   minimum privacy lifecycle to learning work.
-7. Observe a small mobile pilot across repeated shopping cycles. Reconcile the beta evidence with
-   all Stage 1 exit criteria before opening Stage 2.
-8. Deliver a small web companion for shared-account auth, stock/expiry, and printable shopping lists.
-   Add web receipt upload only through the proven pipeline and explicitly scoped web review and
-   placement. Desktop parity and premium remain lower priority than reliable mobile use.
-9. Extend partial consumption and the inventory ledger, then normalization and other learning data,
-   using pilot findings to prioritize Stage 2 work. Begin buying-pattern discovery only when its
-   inputs and outcomes can be measured.
+Use the [top checkpoint](status.md#current-work-checkpoint) and [ordered queue](status.md#delivery-queue).
+The alpha, beta and pilot remain distinct. The [mobile review](docs/product/mobile-first-delivery-plan.md)
+supplies milestone criteria. Its older starting sequence is superseded. The owner prioritizes
+shared household and friend recipe journeys on mobile. Keep the web companion separately scoped
+after the mobile pilot, using the proven receipt pipeline before any web upload.
 
 ## Program Metrics
 
@@ -545,18 +536,16 @@ Metrics should be defined before telemetry implementation and should avoid PII.
 These questions should be resolved progressively, not all before the next sprint:
 
 1. Is the initial customer an individual, couple, family, shared flat, or cost-sensitive household?
-2. Is Austria/DACH the launch market, with German as the first complete product locale?
+2. Is Austria/DACH the launch market for the German rollout after English?
 3. Does "payment model" mean the household's pay cycle and available budget, payment-card transaction
    import, or Sackerl's subscription model? These are three different programs.
-4. What is the first budget unit: weekly groceries, monthly groceries, category envelope, or money
-   available until the next pay date?
+4. Which categories count toward the monthly grocery budget?
 5. How much inventory confirmation effort will users tolerate after each shop and during the week?
 6. Should exact expiry be captured from receipt text, package camera/barcode, or manual entry first?
 7. Which receipt OCR provider, object storage, queue, push provider, telemetry, and error-reporting
    services are approved for dev, staging, and production?
-8. How long should receipt images and raw receipt text be retained by default?
-9. Does one household need multiple members and per-person dietary profiles before personalized
-   recipes launch?
+8. How long should raw receipt text, backups and derivatives be retained?
+9. Which adult, helper and selected-diner permissions should the household pilot support?
 10. Which explicit allergies and dietary restrictions are in scope, and who validates the source
     data and safety rules?
 11. What evidence must buying or recipe recommendations show to earn user trust?
@@ -567,7 +556,7 @@ These questions should be resolved progressively, not all before the next sprint
 
 ## Definition Of Done Additions
 
-For future tickets, "Done" should mean:
+For backlog tickets, Done requires independent Codex validation, applicable Council acceptance and explicit owner acceptance of the same revision. Also require the following.
 
 - Literal acceptance criteria pass with the intended real provider or behavior, not only a mock.
 - A mock-only foundation is named as such and has an explicit production follow-up ticket.

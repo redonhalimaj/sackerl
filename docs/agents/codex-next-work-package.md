@@ -1,5 +1,9 @@
 # Codex QA and continuation checkpoint
 
+> **Historical package.** For current work follow the [live checkpoint](../../status.md#current-work-checkpoint)
+> and [Claude → Codex → owner loop](codex-claude-handoff.md#default-delivery-loop).
+> Do not run these old prompts or treat earlier permissions as current.
+
 ## Current continuation — 2026-11-01
 
 Use the latest [status checkpoint](../../status.md).

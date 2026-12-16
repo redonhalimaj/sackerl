@@ -1,5 +1,9 @@
 # Claude testing handover — SCKRL-311 and open receipt QA
 
+> **Historical package.** For current work follow the [live checkpoint](../../status.md#current-work-checkpoint)
+> and [Claude → Codex → owner loop](codex-claude-handoff.md#default-delivery-loop).
+> Do not run these old prompts or treat earlier permissions as current.
+
 Updated: 2026-11-01. The owner explicitly requests: **“Ill do the testing using claude so add that
 to handover and push the changes”.** The owner will perform the remaining testing using Claude.
 Claude is the next testing assistant after Codex's publication closeout. Before taking ownership,

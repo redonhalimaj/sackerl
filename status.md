@@ -1,6 +1,185 @@
 # Sackerl Delivery Status
 
-## Session Handoff
+## Current work checkpoint
+
+**Next up for Claude** · [SCKRL-931 — Pin the Save & Savour baseline](docs/product/delivery.md#sckrl-931)
+· Ready · Stage 1A · No active writer
+
+| What you need to know | Latest |
+| --- | --- |
+| What landed | `dev` at `5284345` includes the Save & Savour foundation and visual restyle, Expo 58 and the earlier receipt review and placement work. |
+| What happens next | Claude documents which claims have evidence. Codex checks them independently. You review the results before SCKRL-932 can start. |
+| Your next check | No test due yet. For 931, trace one app change and one test result. Confirm the two missing Expo 58 checks are visible. |
+| Still open | Flow 15 and 55 on Expo 58, F3 decision, alert triage, real media and OCR, physical reminder tests and the pilot. |
+| Last handoff | [Codex → Claude](docs/agents/codex-claude-handoff.md#exchange) · 2026-12-16 · [Planning review](docs/agents/council-decisions/COUNCIL-20261216-delivery.md) |
+
+[Roadmap](epic.md) · [Queue](#delivery-queue) · [Your review steps](docs/agents/codex-claude-handoff.md#owner-review) · [Start prompts](docs/agents/codex-claude-handoff.md#start-prompts) · [Open items](#open-items)
+
+Work on one ticket at a time. **Claude → Codex → you**. If you request a change, Claude fixes
+the same ticket and Codex tests it again. Your explicit pass on the tested revision unlocks
+scheduling the next eligible task. It does not merge or publish anything.
+
+## Delivery queue
+
+Priority runs from top to bottom within each milestone. Only **Ready** can be claimed. Follow the
+[current work checkpoint](#current-work-checkpoint) even if an old table says otherwise. Each row
+links to the task, required evidence and your test. Replace the dash with the latest handoff link
+and decision. A dash means no review recorded. Update the checkpoint and row together.
+
+### 1A · Protect the merged build
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-931](docs/product/delivery.md#sckrl-931) | Pin the Save & Savour baseline | Ready | — |
+| [SCKRL-932](docs/product/delivery.md#sckrl-932) | Prove fresh Scan and placement on Expo 58 | Todo | — |
+| [SCKRL-933](docs/product/delivery.md#sckrl-933) | Check CI and database deployment boundaries | Todo | — |
+| [SCKRL-934](docs/product/delivery.md#sckrl-934) | Triage dependency alerts against this branch | Todo | — |
+| [SCKRL-935](docs/product/delivery.md#sckrl-935) | Settle household creation and isolation | Todo | — |
+| [SCKRL-936](docs/product/delivery.md#sckrl-936) | Verify the restyled shell | Todo | — |
+| [SCKRL-922](docs/product/delivery.md#sckrl-922) | Keep long sign-in emails readable | Todo | — |
+| [SCKRL-937](docs/product/delivery.md#sckrl-937) | Finish provenance labels | Todo | — |
+| [SCKRL-938](docs/product/delivery.md#sckrl-938) | Reconcile existing stock with acquisition history | Todo | — |
+| [SCKRL-939](docs/product/delivery.md#sckrl-939) | Protect date evidence | Todo | — |
+| [SCKRL-940](docs/product/delivery.md#sckrl-940) | Test the manual grocery loop | Todo | — |
+| [SCKRL-941](docs/product/delivery.md#sckrl-941) | Preserve shopping intent | Todo | — |
+| [SCKRL-923](docs/product/delivery.md#sckrl-923) | Make list Add work on the first tap | Todo | — |
+| [SCKRL-510](docs/product/delivery.md#sckrl-510) | Stop Cooked it from deleting whole lots | Todo | — |
+
+### 1B · Make storage and placement reliable
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-214](docs/product/delivery.md#sckrl-214) | Move and finish whole lots safely | Todo | — |
+| [SCKRL-215](docs/product/delivery.md#sckrl-215) | Move food on StockBoard | Todo | — |
+| [SCKRL-407](docs/product/delivery.md#sckrl-407) | Explain estimated and overdue dates | Todo | — |
+| [SCKRL-408](docs/product/delivery.md#sckrl-408) | Separate snooze from printed expiry | Todo | — |
+| [SCKRL-313](docs/product/delivery.md#sckrl-313) | Define and enforce optional exact dates | Todo | — |
+| [SCKRL-314](docs/product/delivery.md#sckrl-314) | Guide exact-date corrections | Todo | — |
+| [SCKRL-942](docs/product/delivery.md#sckrl-942) | Replay placement schema | Todo | — |
+| [SCKRL-943](docs/product/delivery.md#sckrl-943) | Prove all-or-nothing placement | Todo | — |
+| [SCKRL-944](docs/product/delivery.md#sckrl-944) | Check hosted placement access | Todo | — |
+| [SCKRL-315](docs/product/delivery.md#sckrl-315) | Recover a lost save response | Todo | — |
+| [SCKRL-945](docs/product/delivery.md#sckrl-945) | Reconcile placed stock and review | Todo | — |
+
+### 1C · Turn real receipts into stock
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-946](docs/product/delivery.md#sckrl-946) | Prepare installable test builds | Todo | — |
+| [SCKRL-316](docs/product/delivery.md#sckrl-316) | Decide private media handling | Todo | — |
+| [SCKRL-317](docs/product/delivery.md#sckrl-317) | Restrict private media access | Todo | — |
+| [SCKRL-307](docs/product/delivery.md#sckrl-307) | Capture or import local pages | Todo | — |
+| [SCKRL-319](docs/product/delivery.md#sckrl-319) | Verify pages before processing | Todo | — |
+| [SCKRL-320](docs/product/delivery.md#sckrl-320) | Resume private uploads | Todo | — |
+| [SCKRL-321](docs/product/delivery.md#sckrl-321) | Choose where OCR runs | Todo | — |
+| [SCKRL-322](docs/product/delivery.md#sckrl-322) | Lease and recover OCR attempts | Todo | — |
+| [SCKRL-323](docs/product/delivery.md#sckrl-323) | Select an OCR provider | Todo | — |
+| [SCKRL-324](docs/product/delivery.md#sckrl-324) | Connect the approved OCR adapter | Todo | — |
+| [SCKRL-325](docs/product/delivery.md#sckrl-325) | Show receipt processing progress | Todo | — |
+| [SCKRL-326](docs/product/delivery.md#sckrl-326) | Prove real OCR end to end | Todo | — |
+| [SCKRL-327](docs/product/delivery.md#sckrl-327) | Normalize difficult receipt lines | Todo | — |
+| [SCKRL-328](docs/product/delivery.md#sckrl-328) | Sort and place corrected groceries | Todo | — |
+| [SCKRL-306](docs/product/delivery.md#sckrl-306) | Find a receipt after shopping | Todo | — |
+| [SCKRL-329](docs/product/delivery.md#sckrl-329) | Purge media and rehearse recovery | Todo | — |
+| [SCKRL-909](docs/product/delivery.md#sckrl-909) | Trace a real shop after purge | Todo | — |
+
+### 1D · Deliver quiet reminders and qualify the pilot
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-416](docs/product/delivery.md#sckrl-416) | Decide who receives reminders | Todo | — |
+| [SCKRL-417](docs/product/delivery.md#sckrl-417) | Register and remove devices | Todo | — |
+| [SCKRL-411](docs/product/delivery.md#sckrl-411) | Preview and control reminders | Todo | — |
+| [SCKRL-418](docs/product/delivery.md#sckrl-418) | Prevent duplicate deliveries | Todo | — |
+| [SCKRL-412](docs/product/delivery.md#sckrl-412) | Schedule the daily summary | Todo | — |
+| [SCKRL-421](docs/product/delivery.md#sckrl-421) | Keep a private reminder inbox | Todo | — |
+| [SCKRL-947](docs/product/delivery.md#sckrl-947) | Open Use soon safely | Todo | — |
+| [SCKRL-948](docs/product/delivery.md#sckrl-948) | Verify real device delivery | Todo | — |
+| [SCKRL-011](docs/product/delivery.md#sckrl-011) | Recover an account safely | Todo | — |
+| [SCKRL-012](docs/product/delivery.md#sckrl-012) | Delete a test account end to end | Todo | — |
+| [SCKRL-949](docs/product/delivery.md#sckrl-949) | Prove beta operations and measurement | Todo | — |
+| [SCKRL-950](docs/product/delivery.md#sckrl-950) | Qualify a small mobile beta | Todo | — |
+| [SCKRL-951](docs/product/delivery.md#sckrl-951) | Decide whether Stage 1 passes | Todo | — |
+
+### 2A · Share one home without losing changes
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-216](docs/product/delivery.md#sckrl-216) | Account for partial use and undo | Todo | — |
+| [SCKRL-217](docs/product/delivery.md#sckrl-217) | Log use and waste from Consume | Todo | — |
+| [SCKRL-218](docs/product/delivery.md#sckrl-218) | Distinguish freezing from moving | Todo | — |
+| [SCKRL-013](docs/product/delivery.md#sckrl-013) | Approve household permissions | Todo | — |
+| [SCKRL-014](docs/product/delivery.md#sckrl-014) | Invite and revoke one adult | Todo | — |
+| [SCKRL-015](docs/product/delivery.md#sckrl-015) | Manage members in HouseholdShare | Todo | — |
+| [SCKRL-219](docs/product/delivery.md#sckrl-219) | Converge on shared stock and list | Todo | — |
+| [SCKRL-220](docs/product/delivery.md#sckrl-220) | Coordinate shopping on two phones | Todo | — |
+| [SCKRL-221](docs/product/delivery.md#sckrl-221) | Evaluate offline drafts | Todo | — |
+| [SCKRL-222](docs/product/delivery.md#sckrl-222) | Verify missed updates and live signals | Todo | — |
+| [SCKRL-419](docs/product/delivery.md#sckrl-419) | Control household activity alerts | Todo | — |
+| [SCKRL-016](docs/product/delivery.md#sckrl-016) | Restrict helper submissions | Todo | — |
+| [SCKRL-017](docs/product/delivery.md#sckrl-017) | Review helper changes together | Todo | — |
+
+### 2B · Explain use and control household data
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-223](docs/product/delivery.md#sckrl-223) | Normalize confirmed products and prices | Todo | — |
+| [SCKRL-224](docs/product/delivery.md#sckrl-224) | Control household learning | Todo | — |
+| [SCKRL-225](docs/product/delivery.md#sckrl-225) | Reconcile Insights with actual use | Todo | — |
+| [SCKRL-018](docs/product/delivery.md#sckrl-018) | Verify export and erasure in a shared home | Todo | — |
+
+### 3 · Help households buy only what they need
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-530](docs/product/delivery.md#sckrl-530) | Reconcile the monthly budget | Todo | — |
+| [SCKRL-531](docs/product/delivery.md#sckrl-531) | Backtest buying recommendations | Todo | — |
+| [SCKRL-532](docs/product/delivery.md#sckrl-532) | Review advice before editing List | Todo | — |
+
+### 4A · Cook from household stock
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-533](docs/product/delivery.md#sckrl-533) | Set recipe rights and diner scope | Todo | — |
+| [SCKRL-534](docs/product/delivery.md#sckrl-534) | Record recipe versions and diner choices | Todo | — |
+| [SCKRL-535](docs/product/delivery.md#sckrl-535) | Enforce eligibility everywhere | Todo | — |
+| [SCKRL-536](docs/product/delivery.md#sckrl-536) | Allocate ingredients without spending stock | Todo | — |
+| [SCKRL-537](docs/product/delivery.md#sckrl-537) | Explain recipe matches on every screen | Todo | — |
+| [SCKRL-507](docs/product/delivery.md#sckrl-507) | Save personal recipes | Todo | — |
+| [SCKRL-538](docs/product/delivery.md#sckrl-538) | Plan several dinners | Todo | — |
+| [SCKRL-517](docs/product/delivery.md#sckrl-517) | Confirm cooking once | Todo | — |
+| [SCKRL-539](docs/product/delivery.md#sckrl-539) | Review the meal plan and deductions | Todo | — |
+
+### 4B · Share recipe albums with friends
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-508](docs/product/delivery.md#sckrl-508) | Decide how friends can share | Todo | — |
+| [SCKRL-540](docs/product/delivery.md#sckrl-540) | Build an ordered private album | Todo | — |
+| [SCKRL-541](docs/product/delivery.md#sckrl-541) | Browse albums like playlists | Todo | — |
+| [SCKRL-542](docs/product/delivery.md#sckrl-542) | Authorize revocable album access | Todo | — |
+| [SCKRL-543](docs/product/delivery.md#sckrl-543) | Preview and send one album | Todo | — |
+| [SCKRL-544](docs/product/delivery.md#sckrl-544) | Save a friend’s album to your library | Todo | — |
+
+### 5 · Suggest storage with an explanation
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-226](docs/product/delivery.md#sckrl-226) | Preview likely storage locations | Todo | — |
+
+### 6 · Evaluate an optional wellness pilot
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-930](docs/product/delivery.md#sckrl-930) | Review nutrition only as discovery | Todo | — |
+
+### 7 · Evaluate an isolated non-food pilot
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-227](docs/product/delivery.md#sckrl-227) | Scope a bathroom-only trial | Todo | — |
+
+## Open items
 
 > ### ⚠️ HIGH IMPORTANCE — open items (2026-12-16)
 >
@@ -31,10 +210,15 @@
 > 4. **SCKRL-921 matcher:** the real-receipt measurement was **NO-GO**. Excluding exact matches,
 >    precision is 74% and coverage 52%. It needs more receipts (including LIDL), or the owner
 >    accepts suggest-only or drops it.
-> 5. **Branch policy:** `dev_design` is design-only during the redesign. Make no `dev` ↔
->    `dev_design` merges until the owner says so.
+> 5. **Branch policy:** Design merged into `dev` at `5284345`. Any additional branch integration still needs owner direction.
 > 6. **Dependencies:** GitHub reports 151 Dependabot alerts on the default branch, 7 of them
 >    critical. Triage is pending.
+
+## Session Handoff
+
+**Archive from here down.** Earlier snapshots, package instructions and table states describe their
+own dates. The board above controls new work. The December NO-GO supersedes the matcher’s
+conditional result. The Stage 1 integration on dev does not certify the full real-receipt pilot.
 
 - **SCKRL-921 (2026-11-05):** the spike is merged into stage1 with a conditional GO. It is blocked on the owner's real receipts. To resume, see [the SCKRL-921 resume note](docs/agents/sckrl-921-resume-2026-11-05.md).
 
@@ -57,7 +241,7 @@ entry (Expo Go server connection), with cleanup confirmed. See the report for th
 revisions and votes. Preserve the historical owner decision A and SCKRL-304/312/305 Done states; Stage 1 merge readiness is a separate gate. The ten
 actual manual-checklist boxes remain unticked. No SCKRL-925 or subsequent feature starts here.
 
-### Current work checkpoint — Stage 1 merge review
+### Historical checkpoint — Stage 1 merge review
 
 - The owner reported passes for scenarios 01–07. The ten Stage 1 checklist boxes are recorded
   as owner-reported passes. Scenarios 01–06 ran on the local Expo SDK 58 QA build. Scenario 07
@@ -80,7 +264,7 @@ actual manual-checklist boxes remain unticked. No SCKRL-925 or subsequent featur
   findings for Council review. Merge, push, and worktree removal require the applicable
   acceptance and owner authorization.
 
-The [shared handoff](docs/agents/codex-claude-handoff.md#current-handoff-for-stage-1-merge-review)
+The [shared handoff](docs/agents/codex-claude-handoff.md#historical-stage-1-merge-review)
 contains Codex's request, Claude's reply, and the pending candidate work. Record further
 Codex–Claude communication there.
 
@@ -180,7 +364,7 @@ Chair review preserves failed-vs-passed archive evidence, historical-only hosted
 all activation gates. Fresh final peer votes are pending on the same unchanged v4 revision;
 handover ownership has not yet been released. Earlier v1/v2/v3 remain unratified history.
 
-### Current work checkpoint — 2026-10-24
+### Historical checkpoint — 2026-10-24
 
 Recovered after a server restart. The checkout remains `feature/SCKRL-311-astra-luna`, HEAD
 `7547916`, with inherited local changes preserved. Codex retains SCKRL-311 local closeout and
@@ -231,7 +415,7 @@ Next: obtain fresh preliminary/final unanimous votes after reciprocal Chair revi
 2026-10-22 build, focused tests, 18-task cache validation and code-map checks; repeat only checks
 affected by subsequent source edits. Hosted target/schema/connected acceptance remain separate.
 
-### Current continuation — 2026-10-22
+### Historical continuation — 2026-10-22
 
 The owner requests continuation after the status/handover check. Codex retains writing ownership
 for SCKRL-311 local review closeout and preparation of a truthful Claude implementation/Codex QA
@@ -499,7 +683,7 @@ batch push/history repair, production changes or deployment are authorized by th
 The historical checkpoints below are retained as evidence. This dev/merge/CI/feedback/next-session
 summary supersedes their outdated draft/publication, uncommitted-source and next-feature instructions.
 
-### Current work checkpoint
+### Historical checkpoint
 
 - **PR publication — 2026-10-12:** the owner authorizes committing, pushing and creating a PR,
   and retains the merge on GitHub. Source/evidence commit `9900c46` is pushed on
@@ -1170,11 +1354,7 @@ Pause handoff for next session:
 - As of 2026-09-06, the first Stage 0 team audit is integrated. SCKRL-021 through SCKRL-024 are Done with accepted audit, QA, architecture, and measurement artifacts. SCKRL-020 remains Ready for product-owner findings. Follow-up tickets SCKRL-307 through SCKRL-311, SCKRL-406, and SCKRL-906 through SCKRL-909 capture the known production gaps before SCKRL-304/305 can complete the receipt loop.
 - No project dev server should be assumed to still be running from this session.
 
-## Current Phase
-
-Foundation scaffold complete; Phase 1 design-system primitives are implemented and QA-passed locally. SCKRL-006 and SCKRL-007 are Done after automated QA and screenshot-based visual QA passed with local Chrome rendering. SCKRL-008 is runtime-QA passed against the configured Supabase dev project for public config, anonymous route state, confirmed-account sign-in, authenticated route state, sign-out, and password reset request through Mailtrap SMTP. SCKRL-009 is runtime-QA passed against the configured Supabase dev project for profile creation/update, one-household creation/update, and authenticated `/me` plus `/household` route handlers. SCKRL-100 and SCKRL-101 are Done after local browser and Expo Go preview on 2026-05-31. SCKRL-102 is Done after focused typechecks, API tests, mobile lint/test, Expo export, migration application, user Expo Go visual QA, and signed-in persistence runtime QA passed. SCKRL-201 is Done after root format/lint/typecheck/test, temporary Postgres migration replay and smoke insert, dev Supabase migration application, and live PostgREST table/seed checks passed; PR #2 was merged into `dev`. SCKRL-202 is Done and merged into `dev` after PR #3 CI and authenticated dev Supabase runtime QA passed for item list/filter, single create, batch create, update, soft delete, active-list exclusion, include-removed readback, and QA-user cleanup. SCKRL-203 is Done after mobile Home dashboard hero implementation, automated validation, and user Expo Go visual QA. SCKRL-204 is Done after dashboard Expiring soon card implementation, automated validation, and user Expo Go visual QA. SCKRL-205 is Done after dashboard Storage grid implementation, automated validation, fallback fix, and user Expo Go visual QA. SCKRL-211 is Done after Stock tab storage detail implementation, automated validation, and user Expo Go visual QA. SCKRL-212 is Done after manual Add item implementation, automated validation, and user Expo Go visual/runtime QA. SCKRL-213 is Done after item detail/edit bottom-sheet implementation, automated validation, FAB placement adjustment, and user Expo Go visual/runtime QA. SCKRL-401 is Done after Expiring tab implementation, automated validation, and user Expo Go visual/runtime QA. SCKRL-405 is Done after shared expiry-estimation implementation, automated validation, and user Expo Go runtime QA. SCKRL-415 is Done after durable removal-outcome tracking, monthly stats support, automated validation, dev Supabase migration application, user Expo Go Used/Compost QA, and authenticated stats endpoint runtime QA. SCKRL-303 is Done after receipt parsing schema application, live PostgREST schema smoke, and authenticated local route runtime QA against dev Supabase. Phase 2 is still the active product-screen handoff, but Stage 0 is now launched to reconcile product truth, QA gates, architecture, and metrics before SCKRL-304 resumes.
-
-The canonical backlog is now defined in [features.md](features.md), with high-level navigation in [epic.md](epic.md). The first implementation track starts with EPIC-1: Foundation And Design System.
+## Earlier delivery snapshot
 
 ## Status Legend
 
@@ -1186,10 +1366,13 @@ The canonical backlog is now defined in [features.md](features.md), with high-le
 | Review      | Ready for review.                                               |
 | QA          | Ready for QA validation or currently being tested.              |
 | Blocked     | Waiting on a decision, dependency, or design input.             |
-| Done        | Completed locally and validated.                                |
+| Done        | Validated locally with explicit owner acceptance.                                |
 | Merged      | Merged into `main` and docs updated.                            |
 
-## Active Queue
+## Historical ticket register
+
+Use the [delivery queue](#delivery-queue) for scheduling. These earlier dispositions remain available for evidence reconciliation in SCKRL-931.
+
 
 | Ticket    | Status      | Owner                       | Summary                                           | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | --------- | ----------- | --------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
