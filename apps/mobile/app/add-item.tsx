@@ -1,4 +1,4 @@
-import { colors, nativeFont, space } from '@sackerl/tokens';
+import { colors, fontFace, space } from '@sackerl/tokens';
 import {
   defaultHouseholdCalendarTimeZone,
   itemCategories,
@@ -9,7 +9,13 @@ import {
   type Household,
   type StorageZone,
 } from '@sackerl/api-client';
-import { categoryMeta, zoneMeta, type TileCategory, type ZoneKind } from '@sackerl/ui';
+import {
+  categoryMeta,
+  ProvenanceBadge,
+  zoneMeta,
+  type TileCategory,
+  type ZoneKind,
+} from '@sackerl/ui';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type JSX } from 'react';
 import {
@@ -51,13 +57,6 @@ type ZoneOption = {
   readonly key: string;
   readonly label: string;
 };
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 const defaultZoneKeys = ['fridge', 'pantry', 'basement', 'freezer'] as const;
 const quantityStep = 1;
@@ -586,9 +585,11 @@ export default function AddItemRoute(): JSX.Element {
           <View style={styles.fieldGroup}>
             <View style={styles.expiryHeader}>
               <Text style={styles.fieldLabel}>Expires on</Text>
-              <Text style={styles.estimatedBadge}>
-                {expiryTouched && expiryInput.trim() ? 'user entered' : 'estimated'}
-              </Text>
+              {expiryTouched && expiryInput.trim() ? (
+                <ProvenanceBadge kind="confirmed" size="sm" text="Your date" />
+              ) : (
+                <ProvenanceBadge kind="estimate" size="sm" text="Estimate" />
+              )}
             </View>
             <TextInput
               editable={!isLocked}
@@ -675,7 +676,7 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 15,
     fontWeight: '700',
     lineHeight: 18,
@@ -710,7 +711,7 @@ const styles = StyleSheet.create({
   },
   categoryChipText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 15,
@@ -729,29 +730,18 @@ const styles = StyleSheet.create({
     width: 38,
   },
   categoryTileText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0,
   },
   errorText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 16,
     marginTop: space[1.5],
-  },
-  estimatedBadge: {
-    backgroundColor: colors.sageSoft,
-    borderRadius: 999,
-    color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
-    fontSize: 11,
-    fontWeight: '700',
-    lineHeight: 14,
-    paddingHorizontal: space[2.5],
-    paddingVertical: space[1],
   },
   expiryHeader: {
     alignItems: 'center',
@@ -764,7 +754,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     color: colors.ink,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans600,
     fontSize: 16,
     fontWeight: '600',
     height: 50,
@@ -777,14 +767,14 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 17,
   },
   formStatusText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -799,7 +789,7 @@ const styles = StyleSheet.create({
   },
   metaText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 12,
     fontWeight: '500',
     lineHeight: 16,
@@ -811,7 +801,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 17,
     fontWeight: '600',
     height: 56,
@@ -824,7 +814,7 @@ const styles = StyleSheet.create({
   quantityInput: {
     color: colors.ink,
     flex: 1,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.display700,
     fontSize: 22,
     fontWeight: '700',
     height: 50,
@@ -870,7 +860,7 @@ const styles = StyleSheet.create({
   },
   segmentText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 15,
@@ -903,7 +893,7 @@ const styles = StyleSheet.create({
   },
   stepButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 24,
     fontWeight: '500',
     lineHeight: 28,
@@ -925,7 +915,7 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 15,
     fontWeight: '800',
     lineHeight: 18,
@@ -940,7 +930,7 @@ const styles = StyleSheet.create({
   },
   topBarTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 18,
     fontWeight: '800',
     lineHeight: 22,
@@ -967,7 +957,7 @@ const styles = StyleSheet.create({
   },
   zoneSegmentText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 16,

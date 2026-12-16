@@ -4,7 +4,7 @@ import {
   type AuthenticatedUserContext,
   type ReceiptPlacement,
 } from '@sackerl/api-client';
-import { colors, nativeFont } from '@sackerl/tokens';
+import { colors, fontFace } from '@sackerl/tokens';
 import { categoryMeta } from '@sackerl/ui';
 import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
@@ -13,7 +13,6 @@ import {
   Alert,
   Animated,
   PanResponder,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -50,8 +49,6 @@ import {
   type PlacementZone,
 } from '../../lib/receipt-placement';
 import { getMobileReceiptsClient } from '../../lib/receipts';
-
-const fontFamily = Platform.OS === 'ios' ? nativeFont.ios.sans : nativeFont.android.sans;
 
 type LoadState = 'loading' | 'ready' | 'error' | 'unavailable' | 'notPlaceable';
 
@@ -854,7 +851,12 @@ function StateCard(props: {
 
 const styles = StyleSheet.create({
   autoSort: { justifyContent: 'center', minHeight: 44, paddingHorizontal: 8 },
-  autoSortText: { color: colors.inkSoft, fontFamily, fontSize: 14, fontWeight: '700' },
+  autoSortText: {
+    color: colors.inkSoft,
+    fontFamily: fontFace.sans700,
+    fontSize: 14,
+    fontWeight: '700',
+  },
   buttonDisabled: { opacity: 0.5 },
   chip: {
     alignItems: 'center',
@@ -870,10 +872,10 @@ const styles = StyleSheet.create({
   },
   chipDragging: { opacity: 0.92, zIndex: 10 },
   chipError: { borderColor: colors.berry, borderWidth: 2 },
-  chipHint: { color: colors.mute, fontFamily, fontSize: 12 },
+  chipHint: { color: colors.mute, fontFamily: fontFace.sans400, fontSize: 12 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
   chipSelected: { borderColor: colors.sageDeep, borderWidth: 2 },
-  chipText: { color: colors.ink, fontFamily, fontSize: 15, fontWeight: '600' },
+  chipText: { color: colors.ink, fontFamily: fontFace.sans600, fontSize: 15, fontWeight: '600' },
   content: { gap: 12, padding: 16, paddingBottom: 32 },
   dock: {
     backgroundColor: colors.card,
@@ -882,9 +884,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 12,
   },
-  dockDone: { color: colors.mute, fontFamily, fontSize: 14, marginTop: 8 },
+  dockDone: { color: colors.mute, fontFamily: fontFace.sans400, fontSize: 14, marginTop: 8 },
   dockHeader: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  eyebrow: { color: colors.inkSoft, fontFamily, fontSize: 13, fontWeight: '700' },
+  eyebrow: { color: colors.inkSoft, fontFamily: fontFace.sans700, fontSize: 13, fontWeight: '700' },
   footer: {
     backgroundColor: colors.bg,
     borderTopColor: colors.border,
@@ -893,7 +895,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 12,
   },
-  footerHint: { color: colors.mute, fontFamily, fontSize: 13, textAlign: 'center' },
+  footerHint: {
+    color: colors.mute,
+    fontFamily: fontFace.sans400,
+    fontSize: 13,
+    textAlign: 'center',
+  },
   header: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -907,7 +914,7 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 12,
   },
-  noticeText: { color: colors.ink, fontFamily, fontSize: 14 },
+  noticeText: { color: colors.ink, fontFamily: fontFace.sans400, fontSize: 14 },
   noticeUnknown: { backgroundColor: colors.amberSoft, borderRadius: 12, gap: 8, padding: 12 },
   primary: {
     alignItems: 'center',
@@ -916,8 +923,8 @@ const styles = StyleSheet.create({
     height: 52,
     justifyContent: 'center',
   },
-  primaryText: { color: colors.ink, fontFamily, fontSize: 15, fontWeight: '800' },
-  progress: { color: colors.muteSoft, fontFamily, fontSize: 12 },
+  primaryText: { color: colors.ink, fontFamily: fontFace.sans800, fontSize: 15, fontWeight: '800' },
+  progress: { color: colors.muteSoft, fontFamily: fontFace.sans400, fontSize: 12 },
   roundButton: {
     alignItems: 'center',
     borderColor: colors.border,
@@ -927,11 +934,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 44,
   },
-  roundButtonText: { color: colors.ink, fontSize: 24 },
+  roundButtonText: { color: colors.ink, fontFamily: fontFace.sans400, fontSize: 24 },
   screen: { backgroundColor: colors.bg, flex: 1 },
   selectionActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   selectionBar: { backgroundColor: colors.sageTint, borderRadius: 12, gap: 8, padding: 12 },
-  selectionText: { color: colors.ink, fontFamily, fontSize: 14, fontWeight: '700' },
+  selectionText: {
+    color: colors.ink,
+    fontFamily: fontFace.sans700,
+    fontSize: 14,
+    fontWeight: '700',
+  },
   smallButton: {
     alignItems: 'center',
     backgroundColor: colors.card,
@@ -942,10 +954,15 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 14,
   },
-  smallButtonText: { color: colors.ink, fontFamily, fontSize: 14, fontWeight: '700' },
+  smallButtonText: {
+    color: colors.ink,
+    fontFamily: fontFace.sans700,
+    fontSize: 14,
+    fontWeight: '700',
+  },
   stateCard: { gap: 12, justifyContent: 'center', padding: 24 },
-  step: { color: colors.mute, fontFamily, fontSize: 14, fontWeight: '500' },
-  subtitle: { color: colors.mute, fontFamily, fontSize: 14 },
+  step: { color: colors.mute, fontFamily: fontFace.sans500, fontSize: 14, fontWeight: '500' },
+  subtitle: { color: colors.mute, fontFamily: fontFace.sans400, fontSize: 14 },
   tile: {
     alignItems: 'center',
     backgroundColor: colors.borderSoft,
@@ -954,8 +971,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 28,
   },
-  tileText: { color: colors.ink, fontFamily, fontSize: 11, fontWeight: '800' },
-  title: { color: colors.ink, fontFamily, fontSize: 26, fontWeight: '700' },
+  tileText: { color: colors.ink, fontFamily: fontFace.sans800, fontSize: 11, fontWeight: '800' },
+  title: { color: colors.ink, fontFamily: fontFace.display700, fontSize: 26, fontWeight: '700' },
   zone: {
     backgroundColor: colors.card,
     borderColor: colors.border,
@@ -964,7 +981,7 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   zoneActive: { borderColor: colors.sage, borderWidth: 2 },
-  zoneCount: { color: colors.mute, fontFamily, fontSize: 14, marginLeft: 'auto' },
+  zoneCount: { color: colors.mute, fontFamily: fontFace.sans400, fontSize: 14, marginLeft: 'auto' },
   zoneHeader: { alignItems: 'center', flexDirection: 'row', gap: 12, minHeight: 44 },
   zoneIcon: {
     alignItems: 'center',
@@ -974,6 +991,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 42,
   },
-  zoneIconText: { color: colors.kraftInk, fontFamily, fontSize: 16, fontWeight: '800' },
-  zoneLabel: { color: colors.ink, fontFamily, fontSize: 16, fontWeight: '700' },
+  zoneIconText: {
+    color: colors.kraftInk,
+    fontFamily: fontFace.sans800,
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  zoneLabel: { color: colors.ink, fontFamily: fontFace.sans700, fontSize: 16, fontWeight: '700' },
 });

@@ -1,48 +1,106 @@
 import type { CSSProperties, JSX } from 'react';
 
-import { markViewBox, wordmarkTracking, type LogoProps, type MarkProps } from './logo-data';
+import {
+  brandName,
+  markPaths,
+  markStrokeWidth,
+  markViewBox,
+  markWheels,
+  wordmarkTracking,
+  type LogoProps,
+  type MarkProps,
+} from './logo-data';
 
-export { markViewBox, wordmarkTracking, type LogoProps, type MarkProps } from './logo-data';
+export {
+  brandName,
+  markPaths,
+  markViewBox,
+  wordmarkTracking,
+  type LogoProps,
+  type MarkProps,
+} from './logo-data';
 
 type LogoStyle = CSSProperties & Record<`--${string}`, string | number>;
 
-export function Mark({ color = 'var(--sage-deep)', size = 20 }: MarkProps): JSX.Element {
+// Fallbacks keep the logo correct where the token stylesheet is not loaded (e.g. Expo web).
+const fallback = {
+  amber: 'var(--amber, #E8B931)',
+  amberLine: 'var(--amber-line, #C9961A)',
+  ink: 'var(--ink, #1E2A1F)',
+  sage: 'var(--sage, #2F7D32)',
+} as const;
+
+export function Mark({
+  color = fallback.sage,
+  goldColor = fallback.amber,
+  size = 20,
+}: MarkProps): JSX.Element {
   return (
     <svg
       aria-hidden="true"
       fill="none"
-      height={size * 1.08}
-      stroke={color}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.7"
+      height={size}
       style={{ display: 'inline-block', flexShrink: 0 }}
       viewBox={markViewBox}
       width={size}
     >
-      <path d="M9 7c0-2.5 1.4-4 3-4s3 1.5 3 4" />
       <path
-        d="M4.6 7.6h14.8l-1.2 14a2 2 0 0 1-2 1.9H7.8a2 2 0 0 1-2-1.9L4.6 7.6z"
-        fill={color}
-        fillOpacity="0.10"
+        d={markPaths.handle}
+        stroke={color}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={markStrokeWidth}
       />
-      <path d="M12 11.5v7" strokeOpacity="0.55" />
+      <path
+        d={markPaths.house}
+        stroke={color}
+        strokeLinejoin="round"
+        strokeWidth={markStrokeWidth}
+      />
+      <path d={markPaths.leaf} fill={color} />
+      <path d={markPaths.bowl} fill={goldColor} />
+      {markWheels.map((wheel) => (
+        <circle cx={wheel.cx} cy={wheel.cy} fill={goldColor} key={wheel.cx} r={wheel.r} />
+      ))}
     </svg>
   );
 }
 
-export function Logo({ color = 'var(--ink)', markColor, size = 22 }: LogoProps): JSX.Element {
+export function Logo({
+  accentColor = fallback.amberLine,
+  color = fallback.ink,
+  markColor,
+  size = 22,
+}: LogoProps): JSX.Element {
   const logoStyle: LogoStyle = {
     '--sk-logo-color': color,
-    '--sk-logo-gap': `${size * 0.32}px`,
+    '--sk-logo-gap': `${size * 0.4}px`,
     '--sk-logo-size': `${size}px`,
     '--sk-logo-tracking': `${wordmarkTracking * size}px`,
+    alignItems: 'center',
+    color,
+    display: 'inline-flex',
+    gap: size * 0.4,
+    lineHeight: 1,
   };
 
   return (
-    <span aria-label="sackerl" className="sk-logo" role="img" style={logoStyle}>
-      <Mark color={markColor ?? 'var(--sage-deep)'} size={size * 0.95} />
-      <span className="sk-logo__wordmark">sackerl</span>
+    <span aria-label={brandName} className="sk-logo" role="img" style={logoStyle}>
+      <Mark color={markColor ?? fallback.sage} size={size * 1.7} />
+      <span
+        aria-hidden="true"
+        className="sk-logo__wordmark"
+        style={{
+          fontFamily:
+            "var(--font-display, 'Bricolage Grotesque', 'BricolageGrotesque_800ExtraBold', system-ui, sans-serif)",
+          fontSize: size,
+          fontWeight: 800,
+          letterSpacing: wordmarkTracking * size,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        Save <span style={{ color: accentColor }}>&amp;</span> Savour
+      </span>
     </span>
   );
 }

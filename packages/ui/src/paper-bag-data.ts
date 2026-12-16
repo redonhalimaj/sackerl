@@ -25,7 +25,7 @@ export type PaperBagProps = {
 export const paperBagDefaults = {
   animationDuration: 4.4,
   height: 300,
-  label: 'SACKERL',
+  label: 'SAVOUR',
   width: 280,
 } as const;
 
@@ -108,19 +108,19 @@ export function resolvePaperBagItem(item: PaperBagItem): ResolvedPaperBagItem {
 
 export function resolveNativePaperBagColor(color: string): string {
   if (color === 'var(--sage)') {
-    return '#4F9D3A';
+    return '#2F7D32';
   }
 
   if (color === 'var(--ink)') {
-    return '#1B2418';
+    return '#1E2A1F';
   }
 
   if (color === 'var(--amber)') {
-    return '#F2C014';
+    return '#E8B931';
   }
 
   if (color === 'var(--sage-deep)') {
-    return '#2F6A20';
+    return '#1F5A22';
   }
 
   return color;

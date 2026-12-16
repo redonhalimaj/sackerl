@@ -404,10 +404,9 @@
 }
 
 .sk-logo__wordmark {
-  font-family: var(--font-sans);
-  font-feature-settings: 'ss01';
+  font-family: var(--font-display, var(--font-sans));
   font-size: var(--sk-logo-size);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: var(--sk-logo-tracking);
   line-height: 1;
 }

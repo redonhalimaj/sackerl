@@ -6,23 +6,25 @@ type TokenRole = {
 };
 
 export const colors = {
-  bg: '#FCFDFA',
-  bgWarm: '#F4F7EE',
+  bg: '#FFFDF7',
+  bgWarm: '#F6F2E7',
   card: '#FFFFFF',
-  ink: '#1B2418',
-  inkSoft: '#364232',
-  mute: '#6E7A6A',
-  muteSoft: '#A3AC9E',
-  border: '#E8ECDF',
-  borderSoft: '#F1F4EA',
-  hairline: 'rgba(27, 36, 24, 0.08)',
-  sage: '#4F9D3A',
-  sageDeep: '#2F6A20',
-  sageSoft: '#ECF6E5',
-  sageTint: '#D4E9C6',
-  amber: '#F2C014',
-  amberDeep: '#B58A0C',
-  amberSoft: '#FBF3CC',
+  ink: '#1E2A1F',
+  inkSoft: '#3F4B3E',
+  mute: '#5B6657',
+  muteSoft: '#8A9386',
+  border: '#ECE6D6',
+  borderSoft: '#F2EDE0',
+  hairline: 'rgba(30, 42, 31, 0.08)',
+  sage: '#2F7D32',
+  sageDeep: '#1F5A22',
+  sageSoft: '#EAF4E3',
+  sageTint: '#D5EBC8',
+  amber: '#E8B931',
+  amberDeep: '#6B4E00',
+  amberSoft: '#FBEFC8',
+  amberLine: '#C9961A',
+  sprout: '#7DB85A',
   kraft: '#C8A06E',
   kraftDeep: '#8A6238',
   kraftSoft: '#F4E8D2',
@@ -37,13 +39,13 @@ export const colorTokens = {
   bg: {
     cssVariable: '--bg',
     value: colors.bg,
-    oklch: 'oklch(.99 .005 117)',
-    role: 'Paper / app background',
+    oklch: 'oklch(0.994 0.008 91.5)',
+    role: 'Warm white app background',
   },
   bgWarm: {
     cssVariable: '--bg-warm',
     value: colors.bgWarm,
-    oklch: 'oklch(.97 .015 117)',
+    oklch: 'oklch(0.961 0.015 90.2)',
     role: 'Warm surface, soft buttons',
   },
   card: {
@@ -55,86 +57,98 @@ export const colorTokens = {
   ink: {
     cssVariable: '--ink',
     value: colors.ink,
-    oklch: 'oklch(.21 .015 134)',
+    oklch: 'oklch(0.270 0.026 147.0)',
     role: 'Body text, secondary CTA',
   },
   inkSoft: {
     cssVariable: '--ink-soft',
     value: colors.inkSoft,
-    oklch: 'oklch(0.363 0.031 137.9)',
+    oklch: 'oklch(0.398 0.026 143.0)',
     role: 'Subdued body text',
   },
   mute: {
     cssVariable: '--mute',
     value: colors.mute,
-    oklch: 'oklch(0.565 0.028 137.9)',
+    oklch: 'oklch(0.496 0.027 137.3)',
     role: 'Captions, metadata',
   },
   muteSoft: {
     cssVariable: '--mute-soft',
     value: colors.muteSoft,
-    oklch: 'oklch(0.733 0.022 134.1)',
-    role: 'Disabled labels',
+    oklch: 'oklch(0.652 0.022 135.9)',
+    role: 'Disabled labels, placeholders',
   },
   border: {
     cssVariable: '--border',
     value: colors.border,
-    oklch: 'oklch(.93 .015 122)',
+    oklch: 'oklch(0.925 0.022 89.8)',
     role: 'Hairlines, card edges',
   },
   borderSoft: {
     cssVariable: '--border-soft',
     value: colors.borderSoft,
-    oklch: 'oklch(0.962 0.014 120.3)',
+    oklch: 'oklch(0.946 0.018 89.4)',
     role: 'Inner row dividers',
   },
   hairline: {
     cssVariable: '--hairline',
     value: colors.hairline,
-    oklch: 'oklch(.21 .015 134 / .08)',
+    oklch: 'oklch(0.270 0.026 147.0 / 0.08)',
     role: 'Translucent rule on tinted backgrounds',
   },
   sage: {
     cssVariable: '--sage',
     value: colors.sage,
-    oklch: 'oklch(.66 .17 138)',
-    role: 'Brand mark, info chips',
+    oklch: 'oklch(0.524 0.134 144.0)',
+    role: 'Grass green: brand, active tab, primary actions',
   },
   sageDeep: {
     cssVariable: '--sage-deep',
     value: colors.sageDeep,
-    oklch: 'oklch(.49 .14 138)',
-    role: 'From-your-stock headline tint',
+    oklch: 'oklch(0.415 0.107 144.2)',
+    role: 'Deep green text on green tints, Confirmed label text',
   },
   sageSoft: {
     cssVariable: '--sage-soft',
     value: colors.sageSoft,
-    oklch: 'oklch(0.961 0.025 132.1)',
-    role: 'Sage chip background',
+    oklch: 'oklch(0.955 0.025 132.1)',
+    role: 'Green chip background, Confirmed label fill',
   },
   sageTint: {
     cssVariable: '--sage-tint',
     value: colors.sageTint,
-    oklch: 'oklch(0.909 0.052 132.8)',
+    oklch: 'oklch(0.915 0.052 133.8)',
     role: 'Sage card backgrounds',
   },
   amber: {
     cssVariable: '--amber',
     value: colors.amber,
-    oklch: 'oklch(.81 .17 91)',
-    role: 'Primary CTA, Scan FAB',
+    oklch: 'oklch(0.806 0.152 88.2)',
+    role: 'Gold: Scan FAB, highlights',
   },
   amberDeep: {
     cssVariable: '--amber-deep',
     value: colors.amberDeep,
-    oklch: 'oklch(.64 .13 86)',
-    role: 'Primary hover, expiry dot',
+    oklch: 'oklch(0.443 0.091 83.8)',
+    role: 'Gold ink: readable text on gold tints, Estimate label text',
   },
   amberSoft: {
     cssVariable: '--amber-soft',
     value: colors.amberSoft,
-    oklch: 'oklch(0.961 0.051 97.7)',
-    role: 'Warning chip background',
+    oklch: 'oklch(0.952 0.052 92.9)',
+    role: 'Honey: warning chip background',
+  },
+  amberLine: {
+    cssVariable: '--amber-line',
+    value: colors.amberLine,
+    oklch: 'oklch(0.703 0.139 82.9)',
+    role: 'Gold outline: Estimate label border, decorative strokes (not for text)',
+  },
+  sprout: {
+    cssVariable: '--sprout',
+    value: colors.sprout,
+    oklch: 'oklch(0.721 0.140 135.1)',
+    role: 'Sprout green: Learned label border, illustration leaves',
   },
   kraft: {
     cssVariable: '--kraft',
@@ -221,25 +235,50 @@ export const shadow = {
   lg: '0 6px 20px rgba(26,29,26,.06), 0 20px 50px rgba(26,29,26,.08)',
 } as const;
 
+const systemSans =
+  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif";
+
 export const font = {
-  sans: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif",
+  display: `'Bricolage Grotesque', ${systemSans}`,
+  sans: `'DM Sans', ${systemSans}`,
   serif: "'New York', ui-serif, 'Iowan Old Style', Georgia, 'Times New Roman', serif",
   mono: "ui-monospace, 'SF Mono', 'Menlo', 'Monaco', monospace",
 } as const;
 
+/**
+ * Save & Savour font faces for React Native. Each name is one loaded weight, as registered by
+ * expo-font from @expo-google-fonts (see apps/mobile/lib/brand-fonts.ts). Pick the face that
+ * matches the style's fontWeight: React Native does not map weights onto custom families.
+ */
+export const fontFace = {
+  display600: 'BricolageGrotesque_600SemiBold',
+  display700: 'BricolageGrotesque_700Bold',
+  display800: 'BricolageGrotesque_800ExtraBold',
+  sans400: 'DMSans_400Regular',
+  sans500: 'DMSans_500Medium',
+  sans600: 'DMSans_600SemiBold',
+  sans700: 'DMSans_700Bold',
+  sans800: 'DMSans_800ExtraBold',
+} as const;
+
+export type FontFaceName = keyof typeof fontFace;
+
 export const nativeFont = {
   ios: {
-    sans: 'SF Pro Display',
+    display: fontFace.display800,
+    sans: fontFace.sans500,
     serif: 'New York',
     mono: 'SF Mono',
   },
   android: {
-    sans: 'Inter',
+    display: fontFace.display800,
+    sans: fontFace.sans500,
     serif: 'serif',
     mono: 'monospace',
   },
   fallback: {
-    sans: 'System',
+    display: fontFace.display800,
+    sans: fontFace.sans500,
     serif: 'serif',
     mono: 'monospace',
   },
@@ -247,21 +286,21 @@ export const nativeFont = {
 
 export const typography = {
   display: {
-    fontFamily: font.sans,
+    fontFamily: font.display,
     fontSize: 56,
     fontWeight: '700',
     letterSpacing: 0,
     lineHeight: 0.95,
   },
   headline: {
-    fontFamily: font.sans,
+    fontFamily: font.display,
     fontSize: 32,
     fontWeight: '600',
     letterSpacing: 0,
     lineHeight: 1.05,
   },
   title: {
-    fontFamily: font.sans,
+    fontFamily: font.display,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: 0,
@@ -307,47 +346,65 @@ export const typography = {
   },
 } as const;
 
+function displayFace(weight: string): string {
+  return weight === '800'
+    ? fontFace.display800
+    : weight === '700'
+      ? fontFace.display700
+      : fontFace.display600;
+}
+
+function sansFace(weight: string): string {
+  return weight === '700' || weight === '800'
+    ? fontFace.sans700
+    : weight === '600'
+      ? fontFace.sans600
+      : weight === '500'
+        ? fontFace.sans500
+        : fontFace.sans400;
+}
+
 function createNativeTypography(platform: keyof typeof nativeFont) {
   const family = nativeFont[platform];
 
   return {
     display: {
-      fontFamily: family.sans,
+      fontFamily: displayFace(typography.display.fontWeight),
       fontSize: typography.display.fontSize,
       fontWeight: typography.display.fontWeight,
       letterSpacing: 0,
       lineHeight: Math.round(typography.display.fontSize * typography.display.lineHeight),
     },
     headline: {
-      fontFamily: family.sans,
+      fontFamily: displayFace(typography.headline.fontWeight),
       fontSize: typography.headline.fontSize,
       fontWeight: typography.headline.fontWeight,
       letterSpacing: 0,
       lineHeight: Math.round(typography.headline.fontSize * typography.headline.lineHeight),
     },
     title: {
-      fontFamily: family.sans,
+      fontFamily: displayFace(typography.title.fontWeight),
       fontSize: typography.title.fontSize,
       fontWeight: typography.title.fontWeight,
       letterSpacing: 0,
       lineHeight: Math.round(typography.title.fontSize * typography.title.lineHeight),
     },
     body: {
-      fontFamily: family.sans,
+      fontFamily: sansFace(typography.body.fontWeight),
       fontSize: typography.body.fontSize,
       fontWeight: typography.body.fontWeight,
       letterSpacing: 0,
       lineHeight: Math.round(typography.body.fontSize * typography.body.lineHeight),
     },
     caption: {
-      fontFamily: family.sans,
+      fontFamily: sansFace(typography.caption.fontWeight),
       fontSize: typography.caption.fontSize,
       fontWeight: typography.caption.fontWeight,
       letterSpacing: 0,
       lineHeight: Math.round(typography.caption.fontSize * typography.caption.lineHeight),
     },
     eyebrow: {
-      fontFamily: family.mono,
+      fontFamily: sansFace(typography.eyebrow.fontWeight),
       fontSize: typography.eyebrow.fontSize,
       fontWeight: typography.eyebrow.fontWeight,
       letterSpacing: 0,
@@ -355,7 +412,7 @@ function createNativeTypography(platform: keyof typeof nativeFont) {
       textTransform: typography.eyebrow.textTransform,
     },
     meta: {
-      fontFamily: family.mono,
+      fontFamily: sansFace(typography.meta.fontWeight),
       fontSize: typography.meta.fontSize,
       fontWeight: typography.meta.fontWeight,
       letterSpacing: 0,
@@ -397,6 +454,8 @@ export const cssVariables = {
   '--amber': colors.amber,
   '--amber-deep': colors.amberDeep,
   '--amber-soft': colors.amberSoft,
+  '--amber-line': colors.amberLine,
+  '--sprout': colors.sprout,
   '--kraft': colors.kraft,
   '--kraft-deep': colors.kraftDeep,
   '--kraft-soft': colors.kraftSoft,
@@ -412,6 +471,7 @@ export const cssVariables = {
   '--shadow-sm': shadow.sm,
   '--shadow-md': shadow.md,
   '--shadow-lg': shadow.lg,
+  '--font-display': font.display,
   '--font-sans': font.sans,
   '--font-serif': font.serif,
   '--font-mono': font.mono,
@@ -456,6 +516,8 @@ export const cssVarsStylesheet = `:root {
   --amber: ${colors.amber};
   --amber-deep: ${colors.amberDeep};
   --amber-soft: ${colors.amberSoft};
+  --amber-line: ${colors.amberLine};
+  --sprout: ${colors.sprout};
   --kraft: ${colors.kraft};
   --kraft-deep: ${colors.kraftDeep};
   --kraft-soft: ${colors.kraftSoft};
@@ -471,6 +533,7 @@ export const cssVarsStylesheet = `:root {
   --shadow-sm: ${shadow.sm};
   --shadow-md: ${shadow.md};
   --shadow-lg: ${shadow.lg};
+  --font-display: ${font.display};
   --font-sans: ${font.sans};
   --font-serif: ${font.serif};
   --font-mono: ${font.mono};
@@ -504,6 +567,7 @@ export const tokens = {
   radius,
   shadow,
   font,
+  fontFace,
   nativeFont,
   typography,
   nativeTypography,

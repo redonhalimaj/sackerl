@@ -122,11 +122,11 @@ export type TileProps = {
 };
 
 export const zoneMeta = {
-  fridge: { bg: '#E4ECEF', ink: '#3F5360', label: 'Fridge', short: 'FR' },
-  pantry: { bg: '#F2EBDD', ink: '#7A5A2A', label: 'Pantry', short: 'PA' },
-  basement: { bg: '#E8E7DF', ink: '#54514A', label: 'Basement', short: 'BS' },
-  freezer: { bg: '#E0EAF0', ink: '#3D5468', label: 'Freezer', short: 'FZ' },
-  cabinet: { bg: '#F0E9DC', ink: '#6B5024', label: 'Cabinet', short: 'CB' },
+  fridge: { bg: '#EAF4E3', ink: '#1F5A22', label: 'Fridge', short: 'FR' },
+  pantry: { bg: '#FBEFC8', ink: '#6B4E00', label: 'Pantry', short: 'PA' },
+  basement: { bg: '#F6F2E7', ink: '#3F4B3E', label: 'Basement', short: 'BS' },
+  freezer: { bg: '#EEF3F6', ink: '#2F4B5E', label: 'Freezer', short: 'FZ' },
+  cabinet: { bg: '#F3EAD7', ink: '#5E4520', label: 'Cabinet', short: 'CB' },
 } as const;
 
 export type ZoneKind = keyof typeof zoneMeta;

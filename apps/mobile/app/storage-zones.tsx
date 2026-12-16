@@ -1,4 +1,4 @@
-import { colors, nativeFont, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import { Logo, PaperBag } from '@sackerl/ui';
 import { useRouter } from 'expo-router';
 import { useMemo, useState, type JSX } from 'react';
@@ -37,13 +37,6 @@ const typography =
     : Platform.OS === 'android'
       ? nativeTypography.android
       : nativeTypography.fallback;
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 const baseZones = [
   {
@@ -492,7 +485,7 @@ const styles = StyleSheet.create({
   checkPill: {
     alignItems: 'center',
     backgroundColor: colors.amber,
-    borderColor: colors.ink,
+    borderColor: colors.amber,
     borderRadius: 11,
     borderWidth: 1.5,
     height: 22,
@@ -527,7 +520,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.body.fontSize,
     fontWeight: typography.body.fontWeight,
     height: 54,
@@ -550,7 +543,7 @@ const styles = StyleSheet.create({
   },
   messageText: {
     color: colors.amberDeep,
-    fontFamily: typography.caption.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: 13,
     fontWeight: typography.caption.fontWeight,
     lineHeight: 18,
@@ -562,7 +555,7 @@ const styles = StyleSheet.create({
   primaryButton: {
     alignItems: 'center',
     backgroundColor: colors.amber,
-    borderColor: colors.ink,
+    borderColor: colors.amber,
     borderRadius: 999,
     borderWidth: 1.5,
     flexDirection: 'row',
@@ -576,7 +569,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: typography.body.fontSize,
     fontWeight: '600',
     lineHeight: typography.body.lineHeight,
@@ -618,7 +611,7 @@ const styles = StyleSheet.create({
   sheetButton: {
     alignItems: 'center',
     backgroundColor: colors.amber,
-    borderColor: colors.ink,
+    borderColor: colors.amber,
     borderRadius: 999,
     borderWidth: 1.5,
     height: 50,
@@ -627,14 +620,14 @@ const styles = StyleSheet.create({
   },
   sheetButtonText: {
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: typography.body.fontSize,
     fontWeight: '600',
     lineHeight: typography.body.lineHeight,
   },
   sheetCopy: {
     color: colors.inkSoft,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: 14,
     fontWeight: typography.body.fontWeight,
     lineHeight: 20,
@@ -642,7 +635,7 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     color: colors.ink,
-    fontFamily: typography.headline.fontFamily,
+    fontFamily: fontFace.display600,
     fontSize: 28,
     fontWeight: typography.headline.fontWeight,
     lineHeight: 32,
@@ -655,7 +648,7 @@ const styles = StyleSheet.create({
   },
   stepLabel: {
     color: colors.mute,
-    fontFamily: typography.meta.fontFamily,
+    fontFamily: fontFace.sans400,
     fontSize: 11,
     fontWeight: typography.meta.fontWeight,
     letterSpacing: 0,
@@ -664,7 +657,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colors.inkSoft,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: 14,
     fontWeight: typography.body.fontWeight,
     lineHeight: 20,
@@ -673,16 +666,15 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display700,
     fontSize: 30,
     fontWeight: '700',
     letterSpacing: 0,
     lineHeight: 32,
   },
   titleAccent: {
-    fontFamily: fontFamily.serif,
-    fontStyle: 'italic',
-    fontWeight: '400',
+    fontFamily: fontFace.display700,
+    fontWeight: '700',
   },
   titleBlock: {
     marginTop: space[8],
@@ -723,7 +715,7 @@ const styles = StyleSheet.create({
     width: 48,
   },
   zoneGlyphText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     letterSpacing: 0,
@@ -731,7 +723,7 @@ const styles = StyleSheet.create({
   },
   zoneHint: {
     color: colors.mute,
-    fontFamily: typography.caption.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: 12,
     fontWeight: typography.caption.fontWeight,
     lineHeight: 16,
@@ -739,7 +731,7 @@ const styles = StyleSheet.create({
   },
   zoneLabel: {
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: 16,
     fontWeight: '600',
     lineHeight: 20,

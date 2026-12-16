@@ -9,6 +9,7 @@ import {
   chipVariants,
   defaultPaperBagItems,
   kraftTexture,
+  brandName,
   markViewBox,
   paperBagDefaults,
   resolveNativePaperBagColor,
@@ -59,11 +60,12 @@ describe('primitives', () => {
       kind: 'rect',
       width: 16,
     });
-    expect(resolveNativePaperBagColor('var(--amber)')).toBe('#F2C014');
+    expect(resolveNativePaperBagColor('var(--amber)')).toBe('#E8B931');
   });
 
-  it('exports the Sackerl brand mark constants', () => {
-    expect(markViewBox).toBe('0 0 24 26');
-    expect(wordmarkTracking).toBe(0);
+  it('exports the Save & Savour brand mark constants', () => {
+    expect(markViewBox).toBe('0 0 120 120');
+    expect(wordmarkTracking).toBe(-0.01);
+    expect(brandName).toBe('Save & Savour');
   });
 });

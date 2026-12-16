@@ -1,4 +1,4 @@
-import { colors, nativeFont, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import type {
   AuthenticatedUserContext,
   Receipt,
@@ -6,7 +6,7 @@ import type {
   StockItem,
   StorageZone,
 } from '@sackerl/api-client';
-import { categoryMeta, PaperBag, zoneMeta, type TileCategory, type ZoneKind } from '@sackerl/ui';
+import { categoryMeta, Mark, zoneMeta, type TileCategory, type ZoneKind } from '@sackerl/ui';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type JSX } from 'react';
 import {
@@ -25,6 +25,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useAuthSession } from '../../lib/auth-session';
+import { estimateSymbol, isEstimatedExpiry } from '../../lib/expiry-provenance';
 import { getMobileItemsClient } from '../../lib/items';
 import { getMobileProfileClient } from '../../lib/profile';
 import { getMobileRecipesClient } from '../../lib/recipes';
@@ -35,6 +36,7 @@ type DashboardLoadState = 'error' | 'loading' | 'ready';
 type ExpiringSummaryItem = {
   readonly category: TileCategory;
   readonly chipLabel: string;
+  readonly isEstimate: boolean;
   readonly id: string;
   readonly name: string;
   readonly zoneLabel: string;
@@ -57,13 +59,6 @@ const typography =
     : Platform.OS === 'android'
       ? nativeTypography.android
       : nativeTypography.fallback;
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 const defaultDashboardZoneKeys = ['fridge', 'pantry', 'basement', 'freezer'] as const;
 let homeScrollOffsetY = 0;
@@ -187,6 +182,7 @@ function mapExpiringItem(
     category: item.categoryId,
     chipLabel: formatExpiryChip(item.expiresOn),
     id: item.id,
+    isEstimate: isEstimatedExpiry(item),
     name: item.name,
     zoneLabel: zoneLabelsById.get(item.zoneId) ?? 'Storage',
   };
@@ -718,18 +714,15 @@ export default function HomeRoute(): JSX.Element {
           ]}
           testID="home.hero"
         >
-          <View aria-hidden style={styles.kraftFiberA} />
-          <View aria-hidden style={styles.kraftFiberB} />
-
           <View style={styles.stamp}>
             <View style={styles.stampRule} />
-            <Text style={styles.stampText}>dein sackerl</Text>
+            <Text style={styles.stampText}>your kitchen</Text>
           </View>
 
           <View style={styles.heroCopy}>
             {loadState === 'loading' ? (
               <View style={styles.loadingRow}>
-                <ActivityIndicator color={colors.kraftInk} size="small" />
+                <ActivityIndicator color={colors.sageDeep} size="small" />
                 <Text style={styles.loadingText}>Counting stock</Text>
               </View>
             ) : (
@@ -755,7 +748,7 @@ export default function HomeRoute(): JSX.Element {
           </View>
 
           <View style={styles.bagFrame}>
-            <PaperBag animated={loadState === 'ready'} height={158} width={144} />
+            <Mark size={116} />
           </View>
         </Pressable>
 
@@ -880,7 +873,9 @@ export default function HomeRoute(): JSX.Element {
           ) : expiringItems.length > 0 ? (
             expiringItems.map((item, index) => (
               <View
-                accessibilityLabel={`${item.name}, in ${item.zoneLabel}, ${item.chipLabel}`}
+                accessibilityLabel={`${item.name}, in ${item.zoneLabel}, ${item.chipLabel}${
+                  item.isEstimate ? ', estimated date, please check' : ''
+                }`}
                 key={item.id}
                 style={[styles.expiringRow, index > 0 ? styles.expiringRowDivider : null]}
                 testID={`home.expiring.row.${index}`}
@@ -896,8 +891,13 @@ export default function HomeRoute(): JSX.Element {
                   </Text>
                 </View>
 
-                <View style={styles.expiryChip}>
-                  <Text style={styles.expiryChipText}>{item.chipLabel}</Text>
+                <View
+                  style={[styles.expiryChip, item.isEstimate ? styles.expiryChipEstimate : null]}
+                >
+                  <Text style={styles.expiryChipText}>
+                    {item.isEstimate ? `${estimateSymbol} ` : null}
+                    {item.chipLabel}
+                  </Text>
                 </View>
               </View>
             ))
@@ -1034,7 +1034,7 @@ const styles = StyleSheet.create({
   },
   pendingReviewBody: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans400,
     fontSize: 12,
     lineHeight: 17,
   },
@@ -1050,7 +1050,7 @@ const styles = StyleSheet.create({
   pendingReviewCopy: { flex: 1, gap: 2 },
   pendingReviewItemTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -1063,14 +1063,14 @@ const styles = StyleSheet.create({
   },
   pendingReviewMoreText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
   },
   pendingReviewPressed: { opacity: 0.75 },
   pendingReviewTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 15,
     fontWeight: '800',
     marginBottom: space[2],
@@ -1078,10 +1078,10 @@ const styles = StyleSheet.create({
   bagFrame: {
     alignItems: 'center',
     alignSelf: 'flex-end',
-    height: 168,
-    justifyContent: 'flex-end',
-    marginBottom: -6,
-    width: 138,
+    height: 150,
+    justifyContent: 'center',
+    marginBottom: space[2],
+    width: 124,
   },
   storageCard: {
     backgroundColor: colors.card,
@@ -1121,7 +1121,7 @@ const styles = StyleSheet.create({
   },
   storageLabel: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 16,
     fontWeight: '700',
     lineHeight: 20,
@@ -1140,7 +1140,7 @@ const styles = StyleSheet.create({
   },
   storageMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 16,
@@ -1148,14 +1148,14 @@ const styles = StyleSheet.create({
   },
   storageSoonPill: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 14,
   },
   storageTotal: {
     color: colors.mute,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans500,
     fontSize: 11,
     fontWeight: '500',
     letterSpacing: 0,
@@ -1169,7 +1169,7 @@ const styles = StyleSheet.create({
     width: 38,
   },
   categoryTileText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0,
@@ -1218,7 +1218,7 @@ const styles = StyleSheet.create({
   },
   expiringHeaderText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 18,
@@ -1236,7 +1236,7 @@ const styles = StyleSheet.create({
   },
   expiringItemName: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 15,
     fontWeight: '600',
     lineHeight: 19,
@@ -1250,7 +1250,7 @@ const styles = StyleSheet.create({
   },
   expiringMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 12,
     fontWeight: '500',
     lineHeight: 16,
@@ -1272,9 +1272,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[2.5],
     paddingVertical: space[1.5],
   },
+  expiryChipEstimate: {
+    backgroundColor: colors.card,
+    borderColor: colors.amberLine,
+    borderStyle: 'dashed',
+    borderWidth: 1.5,
+  },
   expiryChipText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 14,
@@ -1284,15 +1290,14 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   greetingName: {
-    fontFamily: fontFamily.serif,
-    fontStyle: 'italic',
-    fontWeight: '400',
+    fontFamily: fontFace.display700,
+    fontWeight: '700',
   },
   greetingTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.serif,
+    fontFamily: fontFace.display800,
     fontSize: 30,
-    fontWeight: '400',
+    fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 36,
     marginTop: space[1],
@@ -1310,21 +1315,21 @@ const styles = StyleSheet.create({
     gap: space[2],
   },
   heroBody: {
-    color: colors.kraftInk,
-    fontFamily: fontFamily.sans,
+    color: colors.inkSoft,
+    fontFamily: fontFace.sans500,
     fontSize: 12.5,
     fontWeight: '500',
     lineHeight: 18,
     marginTop: space[2.5],
     maxWidth: 176,
-    opacity: 0.78,
   },
   heroBodyStrong: {
+    fontFamily: fontFace.sans700,
     fontWeight: '700',
   },
   heroCard: {
-    backgroundColor: colors.kraftSoft,
-    borderColor: 'rgba(74, 53, 32, 0.18)',
+    backgroundColor: colors.sageSoft,
+    borderColor: colors.sageSoft,
     borderRadius: 22,
     borderWidth: 1,
     flexDirection: 'row',
@@ -1337,7 +1342,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   heroCardError: {
-    borderColor: 'rgba(181, 138, 12, 0.44)',
+    borderColor: colors.amberLine,
   },
   heroCopy: {
     flex: 1,
@@ -1347,21 +1352,18 @@ const styles = StyleSheet.create({
     paddingTop: 34,
   },
   heroPill: {
-    backgroundColor: 'rgba(255, 255, 255, 0.55)',
-    borderColor: 'rgba(74, 53, 32, 0.25)',
-    borderRadius: 3,
-    borderWidth: StyleSheet.hairlineWidth,
-    paddingHorizontal: space[2],
+    backgroundColor: colors.card,
+    borderRadius: 999,
+    paddingHorizontal: space[2.5],
     paddingVertical: space[1],
   },
   heroPillText: {
-    color: colors.kraftInk,
-    fontFamily: fontFamily.mono,
-    fontSize: 10,
-    fontWeight: '500',
+    color: colors.sageDeep,
+    fontFamily: fontFace.sans700,
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 0,
-    lineHeight: 13,
-    textTransform: 'uppercase',
+    lineHeight: 15,
   },
   heroPills: {
     flexDirection: 'row',
@@ -1374,32 +1376,12 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.995 }],
   },
   heroTitle: {
-    color: colors.kraftInk,
-    fontFamily: fontFamily.sans,
+    color: colors.ink,
+    fontFamily: fontFace.display800,
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0,
-    lineHeight: 29,
-  },
-  kraftFiberA: {
-    backgroundColor: 'rgba(74, 53, 32, 0.08)',
-    borderRadius: 1,
-    height: 2,
-    left: 28,
-    position: 'absolute',
-    top: 26,
-    transform: [{ rotate: '-12deg' }],
-    width: 34,
-  },
-  kraftFiberB: {
-    backgroundColor: 'rgba(74, 53, 32, 0.06)',
-    borderRadius: 1,
-    bottom: 34,
-    height: 2,
-    position: 'absolute',
-    right: 74,
-    transform: [{ rotate: '10deg' }],
-    width: 42,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+    lineHeight: 30,
   },
   loadingRow: {
     alignItems: 'center',
@@ -1408,8 +1390,8 @@ const styles = StyleSheet.create({
     minHeight: 58,
   },
   loadingText: {
-    color: colors.kraftInk,
-    fontFamily: fontFamily.mono,
+    color: colors.sageDeep,
+    fontFamily: fontFace.sans500,
     fontSize: 10,
     fontWeight: '500',
     letterSpacing: 0,
@@ -1460,7 +1442,7 @@ const styles = StyleSheet.create({
   },
   seeAllText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 16,
@@ -1475,17 +1457,16 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   stampRule: {
-    backgroundColor: colors.kraftDeep,
+    backgroundColor: colors.sage,
     height: 1,
-    opacity: 0.8,
     width: 18,
   },
   stampText: {
-    color: colors.kraftDeep,
-    fontFamily: fontFamily.mono,
-    fontSize: 9,
-    fontWeight: '500',
-    letterSpacing: 0,
+    color: colors.sageDeep,
+    fontFamily: fontFace.sans700,
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.8,
     textTransform: 'uppercase',
   },
   suggestionButton: {
@@ -1506,7 +1487,7 @@ const styles = StyleSheet.create({
   },
   suggestionButtonText: {
     color: colors.bg,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 18,
@@ -1531,7 +1512,7 @@ const styles = StyleSheet.create({
   },
   suggestionChipText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 15,
@@ -1564,7 +1545,7 @@ const styles = StyleSheet.create({
   },
   suggestionSeeAllText: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 16,
@@ -1574,9 +1555,9 @@ const styles = StyleSheet.create({
   },
   suggestionTitle: {
     color: colors.sageDeep,
-    fontFamily: fontFamily.serif,
+    fontFamily: fontFace.display800,
     fontSize: 24,
-    fontWeight: '400',
+    fontWeight: '800',
     letterSpacing: 0,
     lineHeight: 28,
     maxWidth: 286,
@@ -1589,7 +1570,7 @@ const styles = StyleSheet.create({
     width: 42,
   },
   zoneGlyphText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0,

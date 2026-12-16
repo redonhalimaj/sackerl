@@ -1,4 +1,4 @@
-import { colors, nativeFont, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import {
   ApiRequestError,
   itemCategories,
@@ -29,6 +29,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useAuthSession } from '../../lib/auth-session';
+import {
+  estimateSymbol,
+  expiryProvenanceSpoken,
+  isEstimatedExpiry,
+} from '../../lib/expiry-provenance';
 import { buildEditItemMutation, isValidGregorianDate } from '../../lib/add-item-form';
 import { getMobileItemsClient } from '../../lib/items';
 import { getMobileProfileClient } from '../../lib/profile';
@@ -58,13 +63,6 @@ const typography =
     : Platform.OS === 'android'
       ? nativeTypography.android
       : nativeTypography.fallback;
-
-const fontFamily =
-  Platform.OS === 'ios'
-    ? nativeFont.ios
-    : Platform.OS === 'android'
-      ? nativeFont.android
-      : nativeFont.fallback;
 
 const defaultZoneKeys = ['fridge', 'pantry', 'basement', 'freezer'] as const;
 const itemPageSize = 100;
@@ -377,12 +375,13 @@ function LocationRow({
   readonly testID?: string | undefined;
 }): JSX.Element {
   const isUrgent = item.expiresOn ? daysUntilIsoDate(item.expiresOn) <= 2 : false;
+  const isEstimate = isEstimatedExpiry(item);
 
   return (
     <Pressable
       accessibilityLabel={`${item.name}, ${formatQuantity(item)}, ${formatExpiryChip(
         item.expiresOn,
-      )}`}
+      )}${expiryProvenanceSpoken(item)}`}
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [
@@ -405,8 +404,21 @@ function LocationRow({
           {formatQuantity(item)} · {formatAddedMeta(item.addedOn)}
         </Text>
       </View>
-      <View style={[styles.expiryChip, isUrgent ? styles.expiryChipUrgent : null]}>
-        <Text style={[styles.expiryChipText, isUrgent ? styles.expiryChipTextUrgent : null]}>
+      <View
+        style={[
+          styles.expiryChip,
+          isUrgent ? styles.expiryChipUrgent : null,
+          isEstimate ? styles.expiryChipEstimate : null,
+        ]}
+      >
+        <Text
+          style={[
+            styles.expiryChipText,
+            isUrgent ? styles.expiryChipTextUrgent : null,
+            isEstimate ? styles.expiryChipTextEstimate : null,
+          ]}
+        >
+          {isEstimate ? `${estimateSymbol} ` : null}
           {formatExpiryChip(item.expiresOn)}
         </Text>
       </View>
@@ -1396,14 +1408,14 @@ const styles = StyleSheet.create({
   },
   deleteSheetButtonText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 16,
   },
   detailError: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 16,
@@ -1418,7 +1430,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 15,
     fontWeight: '600',
     height: 48,
@@ -1427,14 +1439,14 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 17,
   },
   detailMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 16,
@@ -1454,7 +1466,7 @@ const styles = StyleSheet.create({
   },
   detailStatusText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -1479,7 +1491,7 @@ const styles = StyleSheet.create({
   },
   editCategoryChipText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 11,
     fontWeight: '800',
     lineHeight: 14,
@@ -1493,7 +1505,7 @@ const styles = StyleSheet.create({
   editQuantityInput: {
     color: colors.ink,
     flex: 1,
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 20,
     fontWeight: '700',
     height: 48,
@@ -1530,7 +1542,7 @@ const styles = StyleSheet.create({
   },
   editSegmentText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 15,
@@ -1546,7 +1558,7 @@ const styles = StyleSheet.create({
   },
   editStepButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 23,
     fontWeight: '500',
     lineHeight: 27,
@@ -1567,7 +1579,7 @@ const styles = StyleSheet.create({
   },
   editZoneChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 16,
@@ -1593,7 +1605,7 @@ const styles = StyleSheet.create({
   },
   categoryChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 15,
@@ -1612,7 +1624,7 @@ const styles = StyleSheet.create({
     width: 38,
   },
   categoryTileText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0,
@@ -1626,7 +1638,7 @@ const styles = StyleSheet.create({
   },
   emptyBody: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 13,
     fontWeight: '500',
     lineHeight: 18,
@@ -1646,7 +1658,7 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: colors.kraftInk,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 17,
     fontWeight: '700',
     lineHeight: 22,
@@ -1665,9 +1677,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[2.5],
     paddingVertical: space[1.5],
   },
+  expiryChipEstimate: {
+    backgroundColor: colors.card,
+    borderColor: colors.amberLine,
+    borderStyle: 'dashed',
+    borderWidth: 1.5,
+  },
+  expiryChipTextEstimate: {
+    color: colors.amberDeep,
+  },
   expiryChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 14,
@@ -1687,7 +1708,7 @@ const styles = StyleSheet.create({
   },
   inlineAddButtonText: {
     color: colors.bg,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 16,
@@ -1705,7 +1726,7 @@ const styles = StyleSheet.create({
   },
   itemMeta: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans500,
     fontSize: 12,
     fontVariant: ['tabular-nums'],
     fontWeight: '500',
@@ -1714,7 +1735,7 @@ const styles = StyleSheet.create({
   },
   itemName: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 15,
     fontWeight: '600',
     lineHeight: 19,
@@ -1749,7 +1770,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 16,
@@ -1776,7 +1797,7 @@ const styles = StyleSheet.create({
   },
   moveButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 12,
     fontWeight: '800',
     lineHeight: 15,
@@ -1799,7 +1820,7 @@ const styles = StyleSheet.create({
   },
   recordLabel: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 16,
@@ -1813,7 +1834,7 @@ const styles = StyleSheet.create({
   recordValue: {
     color: colors.ink,
     flexShrink: 1,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 16,
@@ -1849,7 +1870,7 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 14,
     fontWeight: '800',
     lineHeight: 18,
@@ -1868,7 +1889,7 @@ const styles = StyleSheet.create({
   },
   secondarySheetButtonText: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 13,
     fontWeight: '800',
     lineHeight: 16,
@@ -1898,7 +1919,7 @@ const styles = StyleSheet.create({
   },
   sheetEyebrow: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans800,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.4,
@@ -1921,7 +1942,7 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display800,
     fontSize: 22,
     fontWeight: '800',
     letterSpacing: 0,
@@ -1955,7 +1976,7 @@ const styles = StyleSheet.create({
   },
   sortLabelText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 15,
@@ -1986,7 +2007,7 @@ const styles = StyleSheet.create({
   },
   zoneChipText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 15,
@@ -2002,7 +2023,7 @@ const styles = StyleSheet.create({
     width: 64,
   },
   zoneGlyphText: {
-    fontFamily: fontFamily.mono,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     letterSpacing: 0,
@@ -2022,7 +2043,7 @@ const styles = StyleSheet.create({
   },
   zoneMetaDivider: {
     color: colors.muteSoft,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -2036,7 +2057,7 @@ const styles = StyleSheet.create({
   },
   zoneMetaText: {
     color: colors.mute,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans600,
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 18,
@@ -2048,14 +2069,14 @@ const styles = StyleSheet.create({
   },
   zoneSoonText: {
     color: colors.amberDeep,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.sans700,
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 18,
   },
   zoneTitle: {
     color: colors.ink,
-    fontFamily: fontFamily.sans,
+    fontFamily: fontFace.display700,
     fontSize: 30,
     fontWeight: '700',
     letterSpacing: 0,

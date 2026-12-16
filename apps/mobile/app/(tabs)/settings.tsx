@@ -1,4 +1,4 @@
-import { colors, nativeTypography, space } from '@sackerl/tokens';
+import { colors, fontFace, nativeTypography, space } from '@sackerl/tokens';
 import { Logo } from '@sackerl/ui';
 import { type Household } from '@sackerl/api-client';
 import { useFocusEffect } from 'expo-router';
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     color: colors.ink,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: 16,
     minHeight: 48,
     marginTop: space[3],
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: colors.bg,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans600,
     fontSize: typography.body.fontSize,
     fontWeight: '600',
     lineHeight: typography.body.lineHeight,
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   },
   copy: {
     color: colors.inkSoft,
-    fontFamily: typography.body.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.body.fontSize,
     fontWeight: typography.body.fontWeight,
     lineHeight: typography.body.lineHeight,
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: colors.mute,
-    fontFamily: typography.eyebrow.fontFamily,
+    fontFamily: fontFace.sans500,
     fontSize: typography.eyebrow.fontSize,
     fontWeight: typography.eyebrow.fontWeight,
     lineHeight: typography.eyebrow.lineHeight,
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontFamily: typography.title.fontFamily,
+    fontFamily: fontFace.display600,
     fontSize: typography.title.fontSize,
     fontWeight: typography.title.fontWeight,
     lineHeight: typography.title.lineHeight,

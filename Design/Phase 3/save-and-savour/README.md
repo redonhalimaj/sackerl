@@ -121,3 +121,27 @@ These rules are part of the design. They are not decoration.
 - OCR provider (SS-11C), worker hosting (SS-11A, SCKRL-309) and push transport (SCKRL-411/412).
 - Whether daily reminders go to each member or to the household (section 11, step 4).
 - Shared, cross-household learning: deliberately out of scope until a separate consent decision.
+
+## Implementation started on `dev_design` (2026-12-15)
+
+The design foundation and a Stage 1 visual restyle are applied on this branch. Behaviour, routes,
+test IDs and data flows are unchanged; only presentation changed.
+
+| Area | What changed |
+| ---- | ------------ |
+| `@sackerl/tokens` | Save & Savour palette (warm white, grass green, gold). OKLCH values recomputed. New `amberLine` and `sprout` tokens. `amberDeep` is now the readable gold ink `#6B4E00`. A test checks WCAG AA text contrast. |
+| Fonts | Bricolage Grotesque (headings) and DM Sans (body), bundled through `@expo-google-fonts` and loaded in `apps/mobile/app/_layout.tsx`. `fontFace` in tokens names one face per weight; every mobile text style uses the face that matches its weight. |
+| `@sackerl/ui` | House-cart mark and "Save & Savour" wordmark (`Logo`, `Mark`). New `ProvenanceBadge` (Confirmed / Estimate / Learned) for SS-04B. Warmer zone colours. |
+| Mobile screens | Tab bar: white bar, green active tab, gold Scan button with warm-white ring. Home hero card is green with the brand mark. Estimated expiry dates show a dashed gold "≈" chip and are announced as estimates on Home, Stock and Use soon. Add item shows "≈ Estimate" or "✓ Your date". |
+
+Still open (owner decisions):
+
+- **Tab layout.** The design shows Home / Stock / Scan / Recipes / List. The app keeps
+  Home / Stock / Scan / Expiring / Settings until the owner decides, because architecture p10 says
+  Recipes is revealed only when ready.
+- **App name.** In-app branding says Save & Savour. The store name in `app.json` (`Sackerl`) and
+  all code identifiers are unchanged.
+- **Paper bag.** The onboarding and placeholder screens keep the paper-bag illustration, now labelled
+  "SAVOUR". Replace it with design illustrations when those screens are redesigned.
+- **Tickets.** SS-04B (provenance labels) still needs its SCKRL ticket, and this work still needs
+  independent QA under the Council workflow before it counts as Done.
