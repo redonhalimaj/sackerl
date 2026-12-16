@@ -40,6 +40,7 @@ Run artifacts go to `.env.e2e-mobile/<runId>/` (git-ignored, mode 0700): `report
 ```bash
 pnpm --filter @sackerl/mobile e2e                 # all flows (provision -> maestro -> cleanup)
 node apps/mobile/e2e/run.mjs --placement-fault    # SCKRL-305 fault mode: own Metro + 10, 15 and 56 only
+node apps/mobile/e2e/run.mjs --fresh-user         # SCKRL-932 F4: fresh user, 12 then 15 only
 node apps/mobile/e2e/run.mjs --cleanup <runId>    # reap a leaked user recorded in .env.e2e-mobile/<runId>/fixture.json
 ```
 
@@ -58,6 +59,8 @@ Exit codes: 0 all passed · 1 a flow failed · 2 aborted · 4 cleanup incomplete
 | Flow                                 | Covers                                                                                                                                                                                                                                                                |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `10-auth-onboarding`                 | Signed-out onboarding, default zones, sign-in, dismiss iOS "Save Password?" (Not Now), household created, Home.                                                                                                                                                       |
+| `12-sign-in-existing`                | Fresh-user mode only (tag `fresh-user`). Signs in through "I already have an account", which returns Home without the storage-zones Continue that creates the household. |
+| `15-fresh-user-scan`                 | Fresh-user mode only (tag `fresh-user`, excluded from the default suite since SCKRL-932: flow 10's storage-zones Continue creates the household first). Asserts 0 households/memberships before Scan, then exactly 1 household, 1 membership and 1 owned-with-membership after Load sample. |
 | `20-storage-zones`                   | Home shows fridge and pantry zones.                                                                                                                                                                                                                                   |
 | `30-stock-add`                       | Empty stock, manual add with a user-entered expiry of tomorrow, row in Stock.                                                                                                                                                                                         |
 | `35-recipe-suggestions`              | Suggestions list (from the exact "E2E Milk" stock item) and opening a recipe (`recipe.title`).                                                                                                                                                                        |

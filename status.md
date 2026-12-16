@@ -2,16 +2,16 @@
 
 ## Current work checkpoint
 
-**Next up for Claude** · [SCKRL-931 — Pin the Save & Savour baseline](docs/product/delivery.md#sckrl-931)
-· Ready · Stage 1A · No active writer
+**Active** · [SCKRL-933 — Check CI and database deployment boundaries](docs/product/delivery.md#sckrl-933)
+· In Progress · Stage 1A · Writer: Claude (Opus 5.5) · Branch `qa/SCKRL-932-expo58-flows` (uncommitted, carries 931/932)
 
 | What you need to know | Latest |
 | --- | --- |
-| What landed | `dev` at `5284345` includes the Save & Savour foundation and visual restyle, Expo 58 and the earlier receipt review and placement work. |
-| What happens next | Claude documents which claims have evidence. Codex checks them independently. You review the results before SCKRL-932 can start. |
-| Your next check | No test due yet. For 931, trace one app change and one test result. Confirm the two missing Expo 58 checks are visible. |
-| Still open | Flow 15 and 55 on Expo 58, F3 decision, alert triage, real media and OCR, physical reminder tests and the pilot. |
-| Last handoff | [Codex → Claude](docs/agents/codex-claude-handoff.md#exchange) · 2026-12-16 · [Planning review](docs/agents/council-decisions/COUNCIL-20261216-delivery.md) |
+| What landed | SCKRL-931 and SCKRL-932 Done (owner pass 2026-12-16, Codex QA). Flows 15 and 55 proven on Expo 58 (fresh-user mode for 15). |
+| What happens next | Claude works 933, Codex validates. **Standing owner direction (2026-12-16):** continue ticket by ticket, Claude → Codex QA, owner kept informed only; owner validates at Stage 1 completion with a full regression and smoke suite. |
+| Your next check | Deferred to Stage 1 completion: regression and smoke suite you run yourself. |
+| Still open | Placement-fault suite setup, F3 decision, alert triage, real media and OCR, physical reminder tests and the pilot. |
+| Last handoff | [Owner direction + 932 pass](docs/agents/codex-claude-handoff.md#sckrl-932-r2-owner-pass-and-standing-direction) · 2026-12-16 |
 
 [Roadmap](epic.md) · [Queue](#delivery-queue) · [Your review steps](docs/agents/codex-claude-handoff.md#owner-review) · [Start prompts](docs/agents/codex-claude-handoff.md#start-prompts) · [Open items](#open-items)
 
@@ -30,9 +30,9 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 
 | Ticket | Task | State | Review |
 | --- | --- | --- | --- |
-| [SCKRL-931](docs/product/delivery.md#sckrl-931) | Pin the Save & Savour baseline | Ready | — |
-| [SCKRL-932](docs/product/delivery.md#sckrl-932) | Prove fresh Scan and placement on Expo 58 | Todo | — |
-| [SCKRL-933](docs/product/delivery.md#sckrl-933) | Check CI and database deployment boundaries | Todo | — |
+| [SCKRL-931](docs/product/delivery.md#sckrl-931) | Pin the Save & Savour baseline | Done | [Owner Pass · R2](docs/agents/codex-claude-handoff.md#sckrl-931-r2-owner-pass) |
+| [SCKRL-932](docs/product/delivery.md#sckrl-932) | Prove fresh Scan and placement on Expo 58 | Done | [Owner pass](docs/agents/codex-claude-handoff.md#sckrl-932-r2-owner-pass-and-standing-direction) |
+| [SCKRL-933](docs/product/delivery.md#sckrl-933) | Check CI and database deployment boundaries | In Progress | — |
 | [SCKRL-934](docs/product/delivery.md#sckrl-934) | Triage dependency alerts against this branch | Todo | — |
 | [SCKRL-935](docs/product/delivery.md#sckrl-935) | Settle household creation and isolation | Todo | — |
 | [SCKRL-936](docs/product/delivery.md#sckrl-936) | Verify the restyled shell | Todo | — |
@@ -203,7 +203,8 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 >    - **Older installed app builds** keep the two-step path until they update.
 >
 > 2. **F4/F5 live evidence.** Maestro Flow 15 (fresh-user household) and Flow 55 (pending-review
->    count) have never run on Expo 58. They need the simulator and hosted dev fixtures.
+>    count) were pending on Expo 58 at this checkpoint. Both subsequently passed on Expo 58 in
+>    [SCKRL-932 R2 independent QA](docs/agents/codex-claude-handoff.md#sckrl-932-r2-codex-to-owner).
 > 3. **Unmerged branches (Codex recommendation: keep).** `feature/household-category` needs its
 >    database category migration reviewed. `feature/ebon-parser` is a spike that needs an integration
 >    contract and representative receipts.
