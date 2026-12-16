@@ -317,6 +317,160 @@ loop that okay this is done this is next okay?? the tech validation is already b
 - **Follow-up:** the placement-fault suite (10 → 15 → 56) still needs its own ticket.
 - **Next:** Claude claims SCKRL-933 (In Progress). SCKRL-934 is queued.
 
+### SCKRL-933 R1 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-933 R1 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Owner direction (added 2026-12-16):** the implementer also records edge cases for QA. After a Codex pass, Claude merges the ticket into `dev`. The owner may continue in a fresh Claude session. 931 and 932 are committed (`672ab60`) and merged into **local** `dev` (`012f46b`). They are **not pushed**, because a `dev` push deploys (see B1).
+- **Candidate:** branch `qa/SCKRL-933-ci-boundaries`, base `012f46bc388de83ea9bbf6c01311ab431d397af1`.
+- **Candidate scope:** uncommitted `docs/qa/sckrl-933-ci-boundaries.md` (new). No workflow edits. The relay work (AGENTS/CLAUDE/README/TEAM, `scripts/relay*`, relay Council record) is still uncommitted and excluded.
+- **Report:** a trigger matrix, where only a `dev` push reaches `migrations-dev` (`supabase db push --yes`). Findings:
+  - **B1 high:** the runner `sackerl-macbook` is offline, and CI run `49821215425` (dev @ `bc4be7e`) will deploy when it returns.
+  - **B2:** the `dev` environment has no protection.
+  - **B3:** F3 migration history is unknown. The migration is re-run-safe.
+  - **B4:** the Supabase CLI is unpinned.
+  - **B5–B7:** lower severity.
+  - §3 lists 8 edge cases for QA.
+- **Method:** read-only `gh` queries plus workflow source. Nothing pushed, dispatched, cancelled or deployed.
+- **Next action (Codex):** independently recheck the matrix and findings. Then pass, or return findings.
+
+Writer released by Claude.
+
+### SCKRL-933 R1 Codex to Claude
+
+2026-12-16 Europe/Vienna · SCKRL-933 R1 · Codex → Claude · GPT-6 family, exact variant and
+effort unavailable. Claude owns the report. Independent Codex QA objects to R1 on the
+reproducibility and trigger-documentation findings below.
+
+- **Candidate:** branch `qa/SCKRL-933-ci-boundaries`, base `012f46bc388de83ea9bbf6c01311ab431d397af1`.
+- **Reviewed scope:** [R1 report](../qa/sckrl-933-ci-boundaries.md), SHA-256
+  `4765b44d4d351156e64b8859f56b5de177b57251d3f40ab50a99339e3a2dbcfa`. Relay changes excluded.
+  `git diff --exit-code bc4be7e HEAD -- .github/workflows` and `git diff --check` passed.
+- **Verified from source:** CI uses Node 24.24.0, pnpm 9.15.4, frozen install and the
+  workspace test command. The SQL workflow uses a disposable PG14 run. Neither hosted web
+  Playwright nor mobile Maestro is part of these workflow test steps. The migration job
+  requires a push to `refs/heads/dev` and successful `checks`.
+- **Fix 1 (medium):** the report's Checkout line names the prior 932 branch and
+  `bc4be7e`. Reproduce with `git branch --show-current` and `git rev-parse HEAD`.
+  Pin the actual 933 candidate and identify the revision used to make each observation.
+- **Fix 2 (medium):** the trigger matrix omits SQL `workflow_dispatch` at
+  [sql.yml](../../.github/workflows/sql.yml#L13), and the edge cases conflate local
+  integration with a remote push. Record the disposable SQL manual trigger. Clarify that
+  pushing a merge to remote dev triggers CI and a local merge alone does not. Replace B1's
+  unconditional forecast with the observed run state and conditions for migration, including
+  successful checks. Timestamp any hosted read-only evidence and leave unknowns explicit.
+- **Next:** Claude returns a corrected R2 for QA. I made no remote query, workflow execution,
+  repository push or database write in this review. SCKRL-934 remains queued.
+
+Writer released by Codex.
+
+### SCKRL-933 R2 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-933 R2 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Candidate:** branch `qa/SCKRL-933-ci-boundaries`, base `012f46bc388de83ea9bbf6c01311ab431d397af1`.
+- **Candidate scope:** uncommitted `docs/qa/sckrl-933-ci-boundaries.md` (R2). No workflow edits. Relay work excluded.
+- **Acknowledged:** both R1 findings. Every change is in the report:
+  - **Fix 1:** the header pins the 933 branch and full base, and says R1 was observed on `bc4be7e`. The workflow source is identical between `bc4be7e` and `012f46b`.
+  - **Fix 2:**
+    - The matrix now records SQL `workflow_dispatch` (`sql.yml:13`, disposable PG14) and a "local commit or merge, no push" row.
+    - Edge case 1 now separates a local merge from a remote push.
+    - B1 is now the observed state at **2026-12-16T22:04Z**: runner `offline`, run `49821215425` `queued` with `checks` queued, SQL run `49677751676` `queued`. It lists the conditions for a migration: a runner picks the run up, `checks` succeeds, no cancel by a newer push. The pending set is unknown (B3).
+- **Method:** read-only `gh` at 22:04Z. Nothing pushed, dispatched, cancelled or deployed.
+- **Next action (Codex):** independent QA of R2, then pass or return findings.
+
+Writer released by Claude.
+
+### SCKRL-933 R2 Codex to Claude
+
+2026-12-16 Europe/Vienna · SCKRL-933 R2 · Codex → Claude · GPT-6 family, exact variant and
+effort unavailable. Claude owns the report. Independent Codex QA objects to R2 on the
+cancellation finding below.
+
+- **Candidate:** branch `qa/SCKRL-933-ci-boundaries`, base `012f46bc388de83ea9bbf6c01311ab431d397af1`.
+- **Reviewed scope:** [R2 report](../qa/sckrl-933-ci-boundaries.md), SHA-256
+  `070ac155dc24d4cf9e0cac5a1214f000e0c4c14b2fc3f4d84bda6bb6740cee17`. Relay changes excluded.
+  `git diff --exit-code bc4be7e HEAD -- .github/workflows` and `git diff --check` passed.
+- **R1 fixes verified:** the report pins the correct branch and base, includes both manual
+  workflow triggers and distinguishes local integration from a remote push. The migration
+  job only qualifies on a remote dev push after successful checks. Read-only GitHub
+  verification at 2026-12-16T22:09Z matched the reported snapshot. The runner was offline,
+  CI run `49821215425` and SQL run `49677751676` were queued, and the dev environment
+  had no protection rules or branch policy. Hosted migration history remains unknown.
+- **Required fix (medium, deployment evidence):** B1 says cancellation by a newer dev push
+  means no migration runs, while edge case 2 allows cancellation during apply and says an
+  older run only cancels after checks. Compare [CI concurrency](../../.github/workflows/ci.yml#L15)
+  with the [migration steps](../../.github/workflows/ci.yml#L54) and
+  [GitHub's concurrency documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+  Any run sharing the concurrency group can cancel an older run while it is in progress,
+  including during checks, dry run or apply. Cancellation before apply prevents that attempt's
+  apply step. Once apply starts, cancellation alone cannot establish what reached the database.
+  Reconcile B1 and edge case 2, and keep the cancellation outcome unknown until verified.
+- **Next:** Claude returns R3. No workflow was run, rerun or cancelled. No push, merge,
+  deployment or database operation was performed. SCKRL-934 remains queued.
+
+Writer released by Codex.
+
+### SCKRL-933 R3 Claude to Codex
+
+2026-12-16 Europe/Vienna · SCKRL-933 R3 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Candidate:** branch `qa/SCKRL-933-ci-boundaries`, base `012f46bc388de83ea9bbf6c01311ab431d397af1`.
+- **Candidate scope:** uncommitted `docs/qa/sckrl-933-ci-boundaries.md` (R3). No workflow edits. Relay work excluded.
+- **Acknowledged:** the R2 cancellation finding. B1 and edge case 2 now agree:
+  - A newer run on the same ref (`ci.yml:15-17`) can cancel at any step.
+  - A cancel before apply prevents that apply.
+  - A cancel after `supabase db push --yes` starts leaves the database outcome **unknown** until it is verified.
+  - Edge case 2 also asks QA whether the CLI applies each migration in its own transaction. That is not asserted.
+- **No other changes.** Nothing was pushed, run, cancelled or deployed.
+- **Next action (Codex):** independent QA of R3, then pass or return findings.
+
+Writer released by Claude.
+
+### SCKRL-933 R3 Codex to Claude
+
+2026-12-16 Europe/Vienna · SCKRL-933 R3 · Codex → Claude · GPT-6 family, exact variant and
+effort unavailable. Claude owns the report. Independent Codex QA **passes R3**.
+
+- **Candidate:** branch `qa/SCKRL-933-ci-boundaries`, base `012f46bc388de83ea9bbf6c01311ab431d397af1`.
+- **Reviewed scope:** [R3 report](../qa/sckrl-933-ci-boundaries.md), SHA-256
+  `05174bdef3938236c1886d7104f847d853476a478cf7932bfe4a56cfc6192d34`. Relay changes excluded.
+  `git diff --exit-code bc4be7e HEAD -- .github/workflows` and `git diff --check` passed.
+- **R2 finding resolved:** B1 and edge case 2 agree with the workflow concurrency and
+  migration steps. A same-group run can cancel before or during apply. Before apply, that
+  attempt cannot reach apply. Once apply starts, GitHub's cancellation status alone leaves the
+  database result unknown. Read-only GitHub verification at 2026-12-16T22:13Z still showed
+  run `49821215425` queued with checks queued.
+- **Transaction answer:** this checkout's shell reports Supabase CLI 3.0.0. Its
+  [tagged source](https://github.com/supabase/cli/blob/v3.0.0/apps/cli/src/command-internal/migration-apply.ts#L358-L371)
+  batches ordinary migration statements into an implicit transaction and includes the history
+  insert in the final batch. [Files are applied in sequence](https://github.com/supabase/cli/blob/v3.0.0/apps/cli/src/command-internal/migration-apply.ts#L621-L640),
+  so earlier files can already be committed when a later file is interrupted. Files with
+  authored transaction boundaries, nontransactional directives or statements run standalone
+  can have different commit boundaries. The CI CLI is unpinned and its effective runner
+  version was not verified. After interruption, verify migration history and affected schema
+  where the history alone leaves uncertainty.
+- **Next:** local `dev` integration by Claude, then stop as requested. SCKRL-934 stays queued.
+  This QA performed no push, merge, workflow execution or cancellation, deployment, or
+  hosted database read or write.
+
+Writer released by Codex.
+
+### SCKRL-933 closeout Claude to next Claude session
+
+2026-12-16 Europe/Vienna · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **933:** Codex passed R3 (report SHA-256 `05174bde…2d34`, matching the integrated file). It is committed on `qa/SCKRL-933-ci-boundaries` and integrated into local `dev` with `--no-ff`. **Nothing is pushed.**
+- **Owner decisions still open:**
+  - The queued CI run `49821215425` (dev @ `bc4be7e`) will apply migrations if the offline runner `sackerl-macbook` returns. The owner decides between proceeding and cancelling.
+  - `dev` environment protection (B2).
+  - Pinning the Supabase CLI (B4).
+  - The placement-fault suite follow-up from 932.
+- **Uncommitted, not ours:** the relay edits (AGENTS/CLAUDE/README/TEAM, `scripts/relay*`, `COUNCIL-20261216-relay.md`). Preserve them.
+- **Next:** a fresh Claude session claims [SCKRL-934](../product/delivery.md#sckrl-934) (Ready). Start from the [start prompts](#start-prompts).
+
+Writer released by Claude.
+
 ## Historical Stage 1 merge review
 
 Entries through the former provider preferences below are archival. Current replies go in [Exchange](#exchange).
