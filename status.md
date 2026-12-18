@@ -7,7 +7,7 @@
 
 | What you need to know | Latest |
 | --- | --- |
-| What landed | SCKRL-931, 932 and 933 accepted (Codex QA) and integrated into **local** `dev`. Not pushed: a `dev` push deploys migrations (see [933 B1](docs/qa/sckrl-933-ci-boundaries.md)). |
+| What landed | SCKRL-931, 932 and 933 accepted (Codex QA) and integrated into `dev`. The owner pushed `09e7934` to `origin/dev` on 2026-12-16. Its CI run `49921776597` timed out in the queue: checks were cancelled and migrations skipped. The runner `sackerl-macbook` was online again on 2026-12-18, so every later `dev` push runs checks and then applies migrations to hosted dev (see [933 B1](docs/qa/sckrl-933-ci-boundaries.md), and B3 for the dry run that hasn't been done yet). The relay tooling was committed and pushed with owner permission on 2026-12-18. |
 | What happens next | A new Claude session claims SCKRL-934, and Codex validates it. **Standing owner direction (2026-12-16):** Claude implements and records edge cases, Codex validates, a validated ticket is integrated into local `dev`, then Claude stops. The owner gets short progress notes and validates at Stage 1 completion. |
 | Your next check | Deferred to Stage 1 completion: regression and smoke suite you run yourself. |
 | Still open | Placement-fault suite setup, F3 decision, alert triage, real media and OCR, physical reminder tests and the pilot. |

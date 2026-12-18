@@ -11,6 +11,12 @@ Codex independently validates it, then the owner reviews and tests that revision
 acceptance before Done or the next task. Return fixes to Claude and repeat independent QA.
 Older work packages and handoff preferences are historical. Keep Council and authorization gates.
 
+[Optional local relay](scripts/relay.md) · The owner can arm one ticket in a terminal instead of
+manually opening the receiving session. Check `scripts/relay status TICKET` with the actual ID before
+handoff. When waiting or running, follow the release format, update both records, stop delegated
+writers, send the matching release as the final action and stop. Never arm a dispatcher yourself.
+Owner review, hold and missing permissions stop automation. All other handoff gates still apply.
+
 [Save & Savour Phase 3](Design/Phase%203/save-and-savour/README.md) is the forward design
 target for approved mobile tickets. Use the canvas and v1.3 amendments with the
 [delivery briefs](docs/product/delivery.md). Phase 2 remains a reference for uncovered legacy flows.

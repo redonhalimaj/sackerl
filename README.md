@@ -7,6 +7,7 @@
 > - [CLAUDE.md](CLAUDE.md) - project context, agent guidance, conventions
 > - [PROGRAM.md](PROGRAM.md) - long-term product direction, delivery stages, and agent ownership
 > - [TEAM.md](TEAM.md) - canonical agent roster, model routing, delegation, and handoffs
+> - [Local handoff watcher](scripts/relay.md) - optional Claude and Codex session switching for one ticket
 > - [status.md](status.md) - tactical delivery status and decisions
 > - [epic.md](epic.md) - product epic map
 > - [features.md](features.md) - canonical SCKRL ticket backlog
