@@ -1,0 +1,256 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/authenticate.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Sign in and restore a session\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Mount the provider and route gate around the Expo stack.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-07eec9e02469|RootLayout]]\n\n`apps/mobile/app/_layout.tsx:8`\n\n**Related steps**  Uses 2, 9",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Start a session read and subscribe to later auth events. Discard out-of-date reads.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-531586ab574a|AuthSessionProvider]]\n\n`apps/mobile/lib/auth-session.tsx:30`\n\n**Related steps**  Used by 1 · Uses 3, 4",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Reuse a client with AsyncStorage persistence and URL detection disabled.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-47b47b8c758c|getMobileAuthClient]]\n\n`apps/mobile/lib/auth.ts:18`\n\n**Related steps**  Used by 2, 7",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Read the current Supabase session.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-7bcc4681cf18|SackerlAuthClient.getSession]]\n\n`packages/api-client/src/auth.ts:140`\n\n**Related steps**  Used by 2",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Email entry branches to password reset, sign-up or sign-in.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-317fa35e9956|AuthRoute.handleEmailSubmit]]\n\n`apps/mobile/app/auth.tsx:60`\n\n**Related steps**  Uses 6",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Submit credentials for the email sign-in branch.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-9a33eb320d5c|SackerlAuthClient.signInWithEmail]]\n\n`packages/api-client/src/auth.ts:156`\n\n**Related steps**  Used by 5",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · On supported iOS devices, request the Apple identity token for the alternative sign-in path.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-680e5c3632d2|signInWithApple]]\n\n`apps/mobile/lib/auth.ts:31`\n\n**Related steps**  Uses 3, 8",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · Exchange the Apple token through Supabase.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-06a106b730ce|SackerlAuthClient.signInWithAppleIdentityToken]]\n\n`packages/api-client/src/auth.ts:163`\n\n**Related steps**  Used by 7",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**9 · Wait for the session read, then redirect protected routes or resume zone setup.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-9a55b9a62946|AuthRouteGate]]\n\n`apps/mobile/lib/auth-session.tsx:147`\n\n**Related steps**  Used by 1",
+      "x": 0,
+      "y": 2800,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s10",
+      "type": "text",
+      "text": "**10 · End a session and ignore superseded results.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-7eeffd930578|AuthSessionProvider.value.signOut]]\n\n`apps/mobile/lib/auth-session.tsx:125`",
+      "x": 0,
+      "y": 3150,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--s9",
+      "fromNode": "s8",
+      "toNode": "s9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s9--s10",
+      "fromNode": "s9",
+      "toNode": "s10",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

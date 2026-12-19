@@ -40,6 +40,8 @@ Calls / references: [[Methods - packages-api-client-src-recipes#^s-8fbf6b0e6259|
 
 Used by: [[Methods - apps-mobile-lib-recipes#^s-ae337ad477d7|getMobileRecipesClient]] (call), [[Methods - apps-web-lib-recipes#^s-a1b74df1cc5a|getWebRecipesClient]] (call)
 
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 291
+
 ## encodeQuery
 
 TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/src/recipes.ts>), line 284. ^s-08157a17d82a
@@ -55,6 +57,8 @@ TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/s
 Calls / references: [[Methods - packages-api-client-src-recipes#^s-a04e70ac91d2|isWordSubset]] (call), [[Methods - packages-api-client-src-recipes#^s-040c0940aafe|meaningfulWords]] (call), [[Methods - packages-api-client-src-recipes#^s-b2fd66c5e8b3|normaliseIngredientWords]] (call), [[Methods - packages-api-client-src-recipes#^s-c8bb2db62389|phraseContains]] (call)
 
 Used by: [[Methods - packages-api-client-src-recipes#^s-953d4d082ed3|scoreRecipeAgainstStock]] (call)
+
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 86
 
 ## isValidIsoDate
 
@@ -80,6 +84,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-recipes#^s-43164b0377fc|SackerlRecipesClient.getSuggestion]] (call), [[Methods - packages-api-client-src-recipes#^s-738c9fc1a5ed|SackerlRecipesClient.listSuggestions]] (argument reference)
 
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 41
+
 ## mapRecipeStockItemRow
 
 TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/src/recipes.ts>), line 126. ^s-13ad5b9f918b
@@ -87,6 +93,8 @@ TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/s
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-recipes#^s-0ae8c68f8986|SackerlRecipesClient.listActiveStockItems]] (argument reference)
+
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 63
 
 ## meaningfulWords
 
@@ -152,6 +160,8 @@ Calls / references: [[Methods - packages-api-client-src-recipes#^s-9707d08f697a|
 
 Used by: [[Methods - packages-api-client-src-recipes#^s-32657f0a1dd5|recipeMatchesSuggestionFilter]] (call)
 
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 246
+
 ## recipeIsVegetarian
 
 TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/src/recipes.ts>), line 226. ^s-ac87898751aa
@@ -160,6 +170,8 @@ Calls / references: [[Methods - packages-api-client-src-recipes#^s-9707d08f697a|
 
 Used by: [[Methods - packages-api-client-src-recipes#^s-32657f0a1dd5|recipeMatchesSuggestionFilter]] (call)
 
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 244
+
 ## recipeMatchesSuggestionFilter
 
 TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/src/recipes.ts>), line 207. ^s-32657f0a1dd5
@@ -167,6 +179,8 @@ TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/s
 Calls / references: [[Methods - packages-api-client-src-recipes#^s-ebd7f42ff564|recipeIsDinner]] (call), [[Methods - packages-api-client-src-recipes#^s-ac87898751aa|recipeIsVegetarian]] (call)
 
 Used by: [[Methods - apps-mobile-app-suggestions#^s-d27e780b2f5d|SuggestionsRoute.filteredSuggestions]] (call)
+
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 241
 
 ## recipeSearchWords
 
@@ -200,6 +214,8 @@ Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|
 
 Used by: [[Methods - apps-mobile-app-recipe-id-#^s-99fb8f6d393a|RecipeDetailRoute.loadRecipeDetail]] (call)
 
+Test references: [apps/mobile/lib/recipes.test.ts](<../../../apps/mobile/lib/recipes.test.ts>), line 48 · [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 509
+
 ## SackerlRecipesClient.listActiveStockItems
 
 TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/src/recipes.ts>), line 482. ^s-0ae8c68f8986
@@ -215,6 +231,8 @@ TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/s
 Calls / references: [[Methods - packages-api-client-src-recipes#^s-8a6774a9f347|compareRecipeSuggestions]] (argument reference), [[Methods - packages-api-client-src-recipes#^s-24dddedcae81|mapRecipeRow]] (argument reference), [[Methods - packages-api-client-src-recipes#^s-471414fd83e7|normaliseMinimumScore]] (call), [[Methods - packages-api-client-src-recipes#^s-62475531011b|normaliseSuggestionLimit]] (call), [[Methods - packages-api-client-src-recipes#^s-0ae8c68f8986|SackerlRecipesClient.listActiveStockItems]] (call), [[Methods - packages-api-client-src-recipes#^s-7e576e867739|SackerlRecipesClient.requestRows]] (call), [[Methods - packages-api-client-src-recipes#^s-ab6f8df0d601|SackerlRecipesClient.today]] (call), [[Methods - packages-api-client-src-recipes#^s-953d4d082ed3|scoreRecipeAgainstStock]] (call), [[Methods - packages-api-client-src-recipes#^s-50471b3222cc|validateHouseholdId]] (call)
 
 Used by: [[Methods - apps-mobile-app-tabs-index#^s-970c8a490451|HomeRoute.loadDashboardHero]] (call), [[Methods - apps-mobile-app-suggestions#^s-317e061e76db|SuggestionsRoute.loadSuggestions]] (call), [[Methods - apps-web-app-suggestions-route#^s-7345b087b5ee|GET]] (call)
+
+Test references: [apps/mobile/lib/recipes.test.ts](<../../../apps/mobile/lib/recipes.test.ts>), line 47 · [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 298
 
 ## SackerlRecipesClient.requestRows
 
@@ -239,6 +257,8 @@ TypeScript. [packages/api-client/src/recipes.ts](<../../../packages/api-client/s
 Calls / references: [[Methods - packages-api-client-src-recipes#^s-19b30ee91957|ingredientMatchesStockItem]] (call), [[Methods - packages-api-client-src-recipes#^s-758c6f94e6cf|recipeStockItemIsEligibleForScoring]] (call), [[Methods - packages-api-client-src-recipes#^s-d36f2b87bdf9|validateRecipeScoringDate]] (call)
 
 Used by: [[Methods - packages-api-client-src-recipes#^s-43164b0377fc|SackerlRecipesClient.getSuggestion]] (call), [[Methods - packages-api-client-src-recipes#^s-738c9fc1a5ed|SackerlRecipesClient.listSuggestions]] (call)
+
+Test references: [packages/api-client/src/recipes.test.ts](<../../../packages/api-client/src/recipes.test.ts>), line 93
 
 ## singulariseIngredientWord
 

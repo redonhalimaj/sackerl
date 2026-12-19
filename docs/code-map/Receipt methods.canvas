@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 1230,
+      "height": 150,
+      "text": "# Receipt methods\n\nFollow each column down from mobile or web to the shared client and SQL. Open a method to see its callers, dependencies and test references."
+    },
+    {
+      "id": "saveentry",
+      "type": "text",
+      "x": 0,
+      "y": 205,
+      "width": 380,
+      "height": 175,
+      "text": "### Save a review\n\nMobile  ·  [[Methods - apps-mobile-app-receipt-review-id-#^s-1acc32fe1b86|handleSaveReview]]\n\nWeb  ·  [[Methods - apps-web-app-receipts-id-items-route#^s-ac5010b53f7a|PUT]] items",
+      "color": "5"
+    },
+    {
+      "id": "saveclient",
+      "type": "text",
+      "x": 0,
+      "y": 485,
+      "width": 380,
+      "height": 130,
+      "text": "**Shared client**\n\n[[Methods - packages-api-client-src-receipts#^s-b0c76619a982|saveReceiptReview]]",
+      "color": "6"
+    },
+    {
+      "id": "savesql",
+      "type": "text",
+      "x": 0,
+      "y": 720,
+      "width": 380,
+      "height": 130,
+      "text": "**Postgres**\n\n[[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-940dc229ae6b|save_receipt_review]]",
+      "color": "4"
+    },
+    {
+      "id": "placeentry",
+      "type": "text",
+      "x": 425,
+      "y": 205,
+      "width": 380,
+      "height": 175,
+      "text": "### Write stock\n\nMobile  ·  [[Methods - apps-mobile-app-receipt-placement-id-#^s-0629a1e4e887|submit]]\n\nWeb  ·  [[Methods - apps-web-app-receipts-id-placement-route#^s-7db3d1cc3650|POST]] placement",
+      "color": "5"
+    },
+    {
+      "id": "placeclient",
+      "type": "text",
+      "x": 425,
+      "y": 485,
+      "width": 380,
+      "height": 130,
+      "text": "**Shared client**\n\n[[Methods - packages-api-client-src-receipts#^s-72cb19cb2d2d|finalizeReceiptPlacement]]",
+      "color": "6"
+    },
+    {
+      "id": "placesql",
+      "type": "text",
+      "x": 425,
+      "y": 720,
+      "width": 380,
+      "height": 130,
+      "text": "**Postgres**\n\n[[Methods - supabase-migrations-20261102225020-sckrl-912-placement-error-codes#^s-858075f43201|finalize_receipt_placement]]",
+      "color": "4"
+    },
+    {
+      "id": "statusentry",
+      "type": "text",
+      "x": 850,
+      "y": 205,
+      "width": 380,
+      "height": 175,
+      "text": "### Check an outcome\n\nMobile  ·  [[Methods - apps-mobile-app-receipt-placement-id-#^s-36523bae5c7e|checkStatus]]\n\nWeb  ·  [[Methods - apps-web-app-receipts-id-placement-route#^s-6f2a2f157ce9|GET]] placement",
+      "color": "5"
+    },
+    {
+      "id": "statusclient",
+      "type": "text",
+      "x": 850,
+      "y": 485,
+      "width": 380,
+      "height": 130,
+      "text": "**Shared client**\n\n[[Methods - packages-api-client-src-receipts#^s-3edc7e9b5a66|getReceiptPlacement]]",
+      "color": "6"
+    },
+    {
+      "id": "statussql",
+      "type": "text",
+      "x": 850,
+      "y": 720,
+      "width": 380,
+      "height": 130,
+      "text": "**Postgres**\n\n[[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-eacfdd800780|get_receipt_placement]]",
+      "color": "4"
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "x": 0,
+      "y": 905,
+      "width": 1230,
+      "height": 100,
+      "text": "[[Receipt Pipeline|Receipt flow]]  ·  [[API and Database|Database boundaries]]  ·  [[Method Index|All methods]]  ·  [[Testing and Delivery|Tests]]  ·  [[Maintenance|Refresh]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "save-client",
+      "fromNode": "saveentry",
+      "toNode": "saveclient",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "call"
+    },
+    {
+      "id": "save-sql",
+      "fromNode": "saveclient",
+      "toNode": "savesql",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "RPC"
+    },
+    {
+      "id": "place-client",
+      "fromNode": "placeentry",
+      "toNode": "placeclient",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "call"
+    },
+    {
+      "id": "place-sql",
+      "fromNode": "placeclient",
+      "toNode": "placesql",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "RPC"
+    },
+    {
+      "id": "status-client",
+      "fromNode": "statusentry",
+      "toNode": "statusclient",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "call"
+    },
+    {
+      "id": "status-sql",
+      "fromNode": "statusclient",
+      "toNode": "statussql",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "RPC"
+    }
+  ]
+}

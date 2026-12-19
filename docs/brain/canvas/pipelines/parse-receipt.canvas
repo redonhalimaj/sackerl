@@ -1,0 +1,443 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/parse-receipt.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Parse a receipt\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Authenticate caller and resolve the household before starting the job.**\n\nWeb  ·  [[Sackerl/CODEMAP#^s-6aa73fca7faa|POST]]\n\n`apps/web/app/receipts/[id]/parse/route.ts:14`\n\n**Related steps**  Uses 2",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "4"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Load the receipt, resolve a text provider, extract text, parse, and validate nonempty items.**\n\nWeb  ·  [[Sackerl/CODEMAP#^s-74590945c56c|runReceiptParseJob]]\n\n`apps/web/lib/receipt-parsing.ts:85`\n\n**Related steps**  Used by 1 · Uses 3, 4, 5, 8",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "4"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Choose the configured or deterministic provider. Unavailable providers fail explicitly.**\n\nWeb  ·  [[Sackerl/CODEMAP#^s-0d6f0c5e738b|resolveReceiptTextProvider]]\n\n`apps/web/lib/receipt-parsing.ts:146`\n\n**Related steps**  Used by 2",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "4"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Convert extracted receipt text into metadata and confidence-scored line items.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-386c2f7035ca|parseReceiptText]]\n\n`packages/api-client/src/receipt-parsing.ts:114`\n\n**Related steps**  Used by 2",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Submit parsed output with the expected active generation and review revision.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-81753287320b|SackerlReceiptsClient.promoteReceiptParse]]\n\n`packages/api-client/src/receipts.ts:1458`\n\n**Related steps**  Used by 2 · Uses 6",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Reject placed receipts, then delegate to the renamed parser-promotion implementation.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-1202d8e191d7|promote_receipt_parse]]\n\n`supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql:253`\n\n**Related steps**  Used by 5 · Uses 7",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · Commit a new generation only when the expected receipt snapshot still matches.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-6875a8b9c220|promote_receipt_parse_before_311]]\n\n`supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql:531`\n\n**Related steps**  Used by 6",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · On job error mark only an unpromoted receipt failed while preserving the original error.**\n\nWeb  ·  [[Sackerl/CODEMAP#^s-61ffaa34136c|markReceiptFailed]]\n\n`apps/web/lib/receipt-parsing.ts:128`\n\n**Related steps**  Used by 2 · Uses 9",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "4"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**9 · Request conditional failure marking against the original generation and revision.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-dc907bbcc416|SackerlReceiptsClient.markReceiptParseFailed]]\n\n`packages/api-client/src/receipts.ts:1499`\n\n**Related steps**  Used by 8",
+      "x": 0,
+      "y": 2800,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "load-sample",
+      "type": "text",
+      "text": "### [[pipelines/load-sample|Load the development sample receipt]]\n\nSame method · steps 5, 6, 7\n\n• `SackerlReceiptsClient.promoteReceiptParse`\n• `promote_receipt_parse`\n• `promote_receipt_parse_before_311`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 290,
+      "color": "1"
+    },
+    {
+      "id": "review-receipt",
+      "type": "text",
+      "text": "### [[pipelines/review-receipt|Review and save a receipt]]\n\nSame file only · steps 5, 6, 9\n\n• `packages/api-client/src/receipts.ts`\n• `supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql`",
+      "x": 900,
+      "y": 335,
+      "width": 500,
+      "height": 290,
+      "color": "1"
+    },
+    {
+      "id": "resume-review",
+      "type": "text",
+      "text": "### [[pipelines/resume-review|Resume a saved review from Home]]\n\nSame file only · steps 5, 6, 9\n\n• `packages/api-client/src/receipts.ts`\n• `supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql`",
+      "x": 900,
+      "y": 670,
+      "width": 500,
+      "height": 290,
+      "color": "1"
+    },
+    {
+      "id": "recover-placement",
+      "type": "text",
+      "text": "### [[pipelines/recover-placement|Recover an uncertain placement]]\n\nSame file only · steps 5, 6, 9\n\n• `packages/api-client/src/receipts.ts`\n• `supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql`",
+      "x": 900,
+      "y": 1005,
+      "width": 500,
+      "height": 290,
+      "color": "1"
+    },
+    {
+      "id": "capture-receipt",
+      "type": "text",
+      "text": "### [[pipelines/capture-receipt|Capture a receipt]]\n\nSame file only · steps 5, 9\n\n• `packages/api-client/src/receipts.ts`",
+      "x": 900,
+      "y": 1340,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "place-receipt",
+      "type": "text",
+      "text": "### [[pipelines/place-receipt|Place reviewed items into storage]]\n\nSame file only · steps 5, 9\n\n• `packages/api-client/src/receipts.ts`",
+      "x": 900,
+      "y": 1615,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--s9",
+      "fromNode": "s8",
+      "toNode": "s9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--load-sample",
+      "fromNode": "s5",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s6--load-sample",
+      "fromNode": "s6",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s7--load-sample",
+      "fromNode": "s7",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s5--review-receipt",
+      "fromNode": "s5",
+      "toNode": "review-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--review-receipt",
+      "fromNode": "s6",
+      "toNode": "review-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s9--review-receipt",
+      "fromNode": "s9",
+      "toNode": "review-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--resume-review",
+      "fromNode": "s5",
+      "toNode": "resume-review",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--resume-review",
+      "fromNode": "s6",
+      "toNode": "resume-review",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s9--resume-review",
+      "fromNode": "s9",
+      "toNode": "resume-review",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--recover-placement",
+      "fromNode": "s5",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--recover-placement",
+      "fromNode": "s6",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s9--recover-placement",
+      "fromNode": "s9",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--capture-receipt",
+      "fromNode": "s5",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s9--capture-receipt",
+      "fromNode": "s9",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--place-receipt",
+      "fromNode": "s5",
+      "toNode": "place-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s9--place-receipt",
+      "fromNode": "s9",
+      "toNode": "place-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}

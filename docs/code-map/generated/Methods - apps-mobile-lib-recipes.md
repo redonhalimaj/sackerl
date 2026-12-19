@@ -15,3 +15,5 @@ TypeScript. [apps/mobile/lib/recipes.ts](<../../../apps/mobile/lib/recipes.ts>),
 Calls / references: [[Methods - packages-api-client-src-recipes#^s-0d4e02b77577|createSackerlRecipesClient]] (call)
 
 Used by: [[Methods - apps-mobile-app-tabs-index#^s-970c8a490451|HomeRoute.loadDashboardHero]] (call), [[Methods - apps-mobile-app-recipe-id-#^s-99fb8f6d393a|RecipeDetailRoute.loadRecipeDetail]] (call), [[Methods - apps-mobile-app-suggestions#^s-317e061e76db|SuggestionsRoute.loadSuggestions]] (call)
+
+Test references: [apps/mobile/lib/recipes.test.ts](<../../../apps/mobile/lib/recipes.test.ts>), line 43

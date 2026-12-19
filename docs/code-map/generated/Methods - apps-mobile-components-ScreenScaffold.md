@@ -15,3 +15,5 @@ TypeScript. [apps/mobile/components/ScreenScaffold.tsx](<../../../apps/mobile/co
 Calls / references: [[Methods - packages-ui-src-logo#^s-29e96f3176b9|Logo]] (JSX), [[Methods - packages-ui-src-paper-bag#^s-49e3a864c2b1|PaperBag]] (JSX)
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+
+Test references: [apps/mobile/components/ScreenScaffold.test.tsx](<../../../apps/mobile/components/ScreenScaffold.test.tsx>), line 53

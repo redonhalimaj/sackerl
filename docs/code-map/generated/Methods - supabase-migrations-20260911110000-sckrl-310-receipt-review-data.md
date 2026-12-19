@@ -14,4 +14,20 @@ SQL function. [supabase/migrations/20260911110000_sckrl_310_receipt_review_data.
 
 Calls / references: [[Methods - supabase-migrations-20260531203000-sckrl-201-item-data-model#^s-113273a3193b|is_household_member]] (SQL call)
 
-Used by: [[Methods - packages-api-client-src-receipts#^s-b931771335be|SackerlReceiptsClient.getReceiptReview]] (RPC)
+Used by: [[Methods - packages-api-client-src-receipts#^s-b931771335be|SackerlReceiptsClient.getReceiptReview]] (RPC), [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-3dccb76c00f6|mark_receipt_parse_failed_before_311]] (SQL call), [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-6875a8b9c220|promote_receipt_parse_before_311]] (SQL call), [[Methods - supabase-migrations-20260930100000-sckrl-312-receipt-expiry#^s-4b4b2261782d|save_receipt_review_before_311]] (SQL call)
+
+## mark_receipt_parse_failed_before_311
+
+SQL function. [supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql](<../../../supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql>), line 476. ^s-3dccb76c00f6
+
+Calls / references: [[Methods - supabase-migrations-20260531203000-sckrl-201-item-data-model#^s-113273a3193b|is_household_member]] (SQL call), [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-e61d34f22abd|get_receipt_review]] (SQL call)
+
+Used by: [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-dcf82caf18c2|mark_receipt_parse_failed]] (SQL call)
+
+## promote_receipt_parse_before_311
+
+SQL function. [supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql](<../../../supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql>), line 531. ^s-6875a8b9c220
+
+Calls / references: [[Methods - supabase-migrations-20260531203000-sckrl-201-item-data-model#^s-113273a3193b|is_household_member]] (SQL call), [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-e61d34f22abd|get_receipt_review]] (SQL call)
+
+Used by: [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-1202d8e191d7|promote_receipt_parse]] (SQL call)

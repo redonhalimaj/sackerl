@@ -16,6 +16,8 @@ Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-3b5f1e0caa38|e
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-1acc32fe1b86|ReceiptReviewRoute.handleSaveReview]] (call)
 
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 40
+
 ## createManualClientLineId
 
 TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receipt-review.ts>), line 87. ^s-4d2611de2206
@@ -32,6 +34,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-b2e3fded5c30|ReceiptReviewRoute.handleAddManualLine]] (call)
 
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 101
+
 ## createReceiptReviewDraft
 
 TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receipt-review.ts>), line 49. ^s-af1f7abd538c
@@ -39,6 +43,8 @@ TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receip
 Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-4d29ce2e4547|quantityText]] (call)
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-1acc32fe1b86|ReceiptReviewRoute.handleSaveReview]] (call), [[Methods - apps-mobile-app-receipt-review-id-#^s-6a1bc4b188f9|ReceiptReviewRoute.loadReview]] (call)
+
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 27
 
 ## expiryForDraftLine
 
@@ -56,6 +62,8 @@ Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-a1f2035eecc2|n
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-2bec1253836c|expirySummary]] (call), [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call)
 
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 33
+
 ## includedLineCount
 
 TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receipt-review.ts>), line 289. ^s-31d5af4a07f6
@@ -63,6 +71,8 @@ TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receip
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call)
+
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 131
 
 ## lineKey
 
@@ -79,6 +89,8 @@ TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receip
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-2bec1253836c|expirySummary]] (call), [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-3b5f1e0caa38|expiryForDraftLine]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-c930c5162973|formatReceiptExpiryDate]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-eaa69f644476|validateReceiptReviewDraft]] (call)
+
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 29
 
 ## quantityText
 
@@ -104,6 +116,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call)
 
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 72
+
 ## setDraftLineIncluded
 
 TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receipt-review.ts>), line 273. ^s-b948dfa9a2b5
@@ -111,6 +125,8 @@ TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receip
 Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-8b2a6e82e408|lineKey]] (call)
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call)
+
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 118
 
 ## setDraftLineReviewState
 
@@ -120,6 +136,8 @@ Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-8b2a6e82e408|l
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call)
 
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 76
+
 ## updateDraftLine
 
 TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receipt-review.ts>), line 236. ^s-abba8a18a455
@@ -127,6 +145,8 @@ TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receip
 Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-8b2a6e82e408|lineKey]] (call)
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-493f628a47a0|ReceiptReviewRoute.updateLine]] (call)
+
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 73
 
 ## updateDraftLineExpiry
 
@@ -136,6 +156,8 @@ Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-8b2a6e82e408|l
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-69fd3b08ad11|ReceiptReviewRoute.updateLineExpiry]] (call)
 
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 38
+
 ## validateReceiptReviewDraft
 
 TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receipt-review.ts>), line 137. ^s-eaa69f644476
@@ -143,6 +165,8 @@ TypeScript. [apps/mobile/lib/receipt-review.ts](<../../../apps/mobile/lib/receip
 Calls / references: [[Methods - apps-mobile-lib-receipt-review#^s-8b2a6e82e408|lineKey]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-a1f2035eecc2|normaliseReceiptExpiryDate]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-55e49e9c091b|quantityValue]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-f28c0009846c|validCategory]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-50a5db6a89c7|validUnit]] (call)
 
 Used by: [[Methods - apps-mobile-app-receipt-review-id-#^s-1acc32fe1b86|ReceiptReviewRoute.handleSaveReview]] (call), [[Methods - apps-mobile-lib-receipt-review#^s-34e9260aee64|buildSaveReceiptReviewInput]] (call)
+
+Test references: [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 124
 
 ## validCategory
 

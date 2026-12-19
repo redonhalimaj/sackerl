@@ -29,3 +29,7 @@ coverage/
 # Local synchli session state (tool lives outside this repo)
 .synchli/
 __pycache__/
+
+# Local knowledge vault state and ad hoc change comparison
+/docs/brain/.obsidian/
+/docs/brain/canvas/comparison.canvas

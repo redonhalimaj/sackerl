@@ -31,3 +31,5 @@ TypeScript. [packages/ui/src/icons.tsx](<../../../packages/ui/src/icons.tsx>), l
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-tabs-layout#^s-f896c43eb871|TabIcon]] (call), [[Methods - packages-ui-src-icons#^s-cf78f3badb3e|Icon]] (call)
+
+Test references: [packages/ui/src/icons.test.ts](<../../../packages/ui/src/icons.test.ts>), line 42

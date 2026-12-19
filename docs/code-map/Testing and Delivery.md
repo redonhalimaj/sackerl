@@ -29,7 +29,10 @@ flowchart LR
 | Focused package  | `pnpm --filter @sackerl/api-client test`                                 | Shared client and parser tests.                                                    |
 | Focused apps     | `pnpm --filter @sackerl/web test` / `pnpm --filter @sackerl/mobile test` | Route/parser tests or deterministic mobile component behavior.                     |
 
-The CI workflow ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)) runs frozen install, format check, lint, typecheck, and test on pushes to `main`/`dev` and pull requests. It does not apply migrations, start Supabase, run a device, or configure OCR providers.
+The [CI workflow](../../.github/workflows/ci.yml) runs checks on same-repository pull requests,
+pushes to `main` or `dev`, and manual dispatch. **A push to dev can apply migrations after checks.**
+The separate SQL suite uses a disposable cluster. See [delivery evidence](../brain/components/delivery/KNOWLEDGE.md)
+for triggers and [the CI review](../qa/sckrl-933-ci-boundaries.md) for operational limits.
 
 ## Current test map
 

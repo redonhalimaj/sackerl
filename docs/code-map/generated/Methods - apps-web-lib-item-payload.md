@@ -24,6 +24,8 @@ Calls / references: [[Methods - apps-web-lib-item-payload#^s-b8a75e111b2e|readEx
 
 Used by: [[Methods - apps-web-app-items-route#^s-27f2e1242cf4|POST]] (call), [[Methods - apps-web-lib-item-payload#^s-3f3ca35fe995|readCreateItemBatchBody]] (argument reference)
 
+Test references: [apps/web/lib/item-payload.test.ts](<../../../apps/web/lib/item-payload.test.ts>), line 15
+
 ## readExpiryDeclaration
 
 TypeScript. [apps/web/lib/item-payload.ts](<../../../apps/web/lib/item-payload.ts>), line 118. ^s-b8a75e111b2e
@@ -87,6 +89,8 @@ TypeScript. [apps/web/lib/item-payload.ts](<../../../apps/web/lib/item-payload.t
 Calls / references: [[Methods - apps-web-lib-item-payload#^s-b8a75e111b2e|readExpiryDeclaration]] (call), [[Methods - apps-web-lib-item-payload#^s-8b010367b18e|readOptionalNullableString]] (call), [[Methods - apps-web-lib-item-payload#^s-c7dbfef74c91|readOptionalNumber]] (call), [[Methods - apps-web-lib-item-payload#^s-5b3117be6bae|readOptionalString]] (call), [[Methods - apps-web-lib-item-payload#^s-a7c6e8c9806b|requireRecord]] (call)
 
 Used by: [[Methods - apps-web-app-items-id-route#^s-8a2544933a25|PATCH]] (call)
+
+Test references: [apps/web/lib/item-payload.test.ts](<../../../apps/web/lib/item-payload.test.ts>), line 18
 
 ## requireRecord
 

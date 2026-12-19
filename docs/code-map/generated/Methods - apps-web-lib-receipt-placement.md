@@ -18,7 +18,7 @@ Used by: [[Methods - apps-web-app-receipts-id-placement-route#^s-6f2a2f157ce9|GE
 
 ## placementAuthResponse
 
-TypeScript. [apps/web/lib/receipt-placement.ts](<../../../apps/web/lib/receipt-placement.ts>), line 90. ^s-8359e1a737a3
+TypeScript. [apps/web/lib/receipt-placement.ts](<../../../apps/web/lib/receipt-placement.ts>), line 89. ^s-8359e1a737a3
 
 Calls / references: [[Methods - apps-web-lib-api-auth#^s-dd6bbe65c50a|jsonResponse]] (call), [[Methods - apps-web-lib-receipt-placement#^s-c5bb5acbe677|withNoStore]] (call)
 
@@ -26,7 +26,7 @@ Used by: [[Methods - apps-web-lib-receipt-placement#^s-44e506e4e79d|getPlacement
 
 ## placementHouseholdResponse
 
-TypeScript. [apps/web/lib/receipt-placement.ts](<../../../apps/web/lib/receipt-placement.ts>), line 99. ^s-b4cb0cc8e09b
+TypeScript. [apps/web/lib/receipt-placement.ts](<../../../apps/web/lib/receipt-placement.ts>), line 98. ^s-b4cb0cc8e09b
 
 Calls / references: [[Methods - apps-web-lib-api-auth#^s-dd6bbe65c50a|jsonResponse]] (call), [[Methods - apps-web-lib-receipt-placement#^s-8359e1a737a3|placementAuthResponse]] (call), [[Methods - apps-web-lib-receipt-placement#^s-c5bb5acbe677|withNoStore]] (call)
 

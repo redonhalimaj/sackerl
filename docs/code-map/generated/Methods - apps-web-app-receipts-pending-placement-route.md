@@ -15,3 +15,5 @@ TypeScript. [apps/web/app/receipts/pending-placement/route.ts](<../../../apps/we
 Calls / references: [[Methods - apps-web-lib-api-auth#^s-dd6bbe65c50a|jsonResponse]] (call), [[Methods - apps-web-lib-receipt-placement-payload#^s-4e71dbefab14|readReceiptPlacementPageParams]] (call), [[Methods - apps-web-lib-receipt-placement#^s-44e506e4e79d|getPlacementRequestContext]] (call), [[Methods - apps-web-lib-receipt-placement#^s-00fa229c01a8|receiptPlacementApiErrorResponse]] (call), [[Methods - apps-web-lib-receipt-placement#^s-c5bb5acbe677|withNoStore]] (call), [[Methods - apps-web-lib-receipts#^s-a9102adb1a8c|getWebReceiptsClient]] (call), [[Methods - packages-api-client-src-receipts#^s-1c4109910df0|SackerlReceiptsClient.listUnplacedReceiptReviews]] (call)
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+
+Test references: [apps/web/app/receipts/pending-placement/route.test.ts](<../../../apps/web/app/receipts/pending-placement/route.test.ts>), line 31

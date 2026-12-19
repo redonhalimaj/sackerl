@@ -1,0 +1,398 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/configure-zones.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Set up storage zones\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Toggle a tile in the selected set.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-af8f15d91e59|StorageZonesRoute.toggleZone]]\n\n`apps/mobile/app/storage-zones.tsx:193`",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · For a custom location, choose an unused key and select it.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-2da3ac93850e|StorageZonesRoute.handleSaveCustomZone]]\n\n`apps/mobile/app/storage-zones.tsx:208`",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Require a selection. If signed out, open auth with a return path to storage setup.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-fefe1b252301|StorageZonesRoute.handleContinue]]\n\n`apps/mobile/app/storage-zones.tsx:245`\n\n**Related steps**  Uses 4, 6",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Resolve or create the household before writing zones.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-b1449ad2a4d9|SackerlProfileClient.ensureHousehold]]\n\n`packages/api-client/src/profile.ts:336`\n\n**Related steps**  Used by 3 · Uses 5",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Ensure membership and return the household.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-f96b41faa2b5|ensure_household]]\n\n`supabase/migrations/20261216100000_f3_ensure_household.sql:6`\n\n**Related steps**  Used by 4",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Require a normalized selection and PATCH by owner ID.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-c6188ab936b0|SackerlProfileClient.updateHouseholdZones]]\n\n`packages/api-client/src/profile.ts:389`\n\n**Related steps**  Used by 3 · Uses 7",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · Lowercase, validate and deduplicate keys.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-b7277a258c26|normaliseHouseholdZones]]\n\n`packages/api-client/src/profile.ts:198`\n\n**Related steps**  Used by 6",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · On household insert or zone update, upsert zone labels and order and delete keys outside the selection.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-a7f514528857|sync_household_zones]]\n\n`supabase/migrations/20260531203000_sckrl_201_item_data_model.sql:72`\n\n**Related steps**  Uses 9",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**9 · Resolve display labels for synchronized keys.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-90bfe93f2817|zone_label_from_key]]\n\n`supabase/migrations/20260531203000_sckrl_201_item_data_model.sql:57`\n\n**Related steps**  Used by 8",
+      "x": 0,
+      "y": 2800,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "ensure-household",
+      "type": "text",
+      "text": "### [[pipelines/ensure-household|Find or repair a household]]\n\nSame method · steps 4, 5\n\n• `SackerlProfileClient.ensureHousehold`\n• `ensure_household`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "capture-receipt",
+      "type": "text",
+      "text": "### [[pipelines/capture-receipt|Capture a receipt]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 305,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "load-sample",
+      "type": "text",
+      "text": "### [[pipelines/load-sample|Load the development sample receipt]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 580,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "add-item",
+      "type": "text",
+      "text": "### [[pipelines/add-item|Add an item to stock]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 855,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "set-calendar",
+      "type": "text",
+      "text": "### [[pipelines/set-calendar|Set the household calendar]]\n\nSame file only · steps 4, 6, 7\n\n• `packages/api-client/src/profile.ts`",
+      "x": 900,
+      "y": 1130,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "load-home",
+      "type": "text",
+      "text": "### [[pipelines/load-home|Load Home and storage summaries]]\n\nSame file only · steps 4, 6, 7\n\n• `packages/api-client/src/profile.ts`",
+      "x": 900,
+      "y": 1405,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--s9",
+      "fromNode": "s8",
+      "toNode": "s9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--ensure-household",
+      "fromNode": "s4",
+      "toNode": "ensure-household",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s5--ensure-household",
+      "fromNode": "s5",
+      "toNode": "ensure-household",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--capture-receipt",
+      "fromNode": "s4",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--load-sample",
+      "fromNode": "s4",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--add-item",
+      "fromNode": "s4",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--set-calendar",
+      "fromNode": "s4",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--set-calendar",
+      "fromNode": "s6",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s7--set-calendar",
+      "fromNode": "s7",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s4--load-home",
+      "fromNode": "s4",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--load-home",
+      "fromNode": "s6",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s7--load-home",
+      "fromNode": "s7",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}

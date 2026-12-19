@@ -19,6 +19,14 @@ Work on one ticket at a time. **Claude → Codex → you**. If you request a cha
 the same ticket and Codex tests it again. Your explicit pass on the tested revision unlocks
 scheduling the next eligible task. It does not merge or publish anything.
 
+## Engineering documentation
+
+Separate owner request on `ai/second_brain`. The product checkpoint and queue are unchanged.
+
+| Ticket | Task | State | Review |
+| --- | --- | --- | --- |
+| [SCKRL-952](docs/brain/README.md) | Second brain, pipeline canvases and method usage across workflows | QA | [Owner review · R2](docs/brain/handoffs/SCKRL-952/r2.md) |
+
 ## Delivery queue
 
 Priority runs from top to bottom within each milestone. Only **Ready** can be claimed. Follow the

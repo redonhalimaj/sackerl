@@ -1,0 +1,534 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/place-receipt.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Place reviewed items into storage\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Open placement only from a clean saved review with included items and no unresolved rows.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-975160331027|ReceiptReviewRoute.handleContinueToPlacement]]\n\n`apps/mobile/app/receipt-review/[id].tsx:434`",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Load canonical review and household zones before enabling assignments.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-2aeffcda7631|ReceiptPlacementRoute.load]]\n\n`apps/mobile/app/receipt-placement/[id].tsx:124`\n\n**Related steps**  Used by 8 · Uses 3",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Map included lines to item IDs, labels, quantities and categories. Expiry values stay on the server.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-0bbba05f8054|placementLinesFromReview]]\n\n`apps/mobile/lib/receipt-placement.ts:128`\n\n**Related steps**  Used by 2",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Require a nonempty line set with every line assigned while editing.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-ed34183a8f74|canSubmit]]\n\n`apps/mobile/lib/receipt-placement.ts:183`\n\n**Related steps**  Used by 8, 10",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Freeze and persist the command attempt before sending it.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-0629a1e4e887|ReceiptPlacementRoute.submit]]\n\n`apps/mobile/app/receipt-placement/[id].tsx:223`\n\n**Related steps**  Used by 8 · Uses 6",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Send idempotency key, generation, revision, and exact zone assignments.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-72cb19cb2d2d|SackerlReceiptsClient.finalizeReceiptPlacement]]\n\n`packages/api-client/src/receipts.ts:1108`\n\n**Related steps**  Used by 5, 9 · Uses 7",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · Lock and validate state, then commit stock, expiry facts, events, and immutable result atomically.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-858075f43201|finalize_receipt_placement]]\n\n`supabase/migrations/20261102225020_sckrl_912_placement_error_codes.sql:64`\n\n**Related steps**  Used by 6",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · On a successful placement, clear the stored attempt, show the count and return to Home.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-82c4e79e09fb|ReceiptPlacementRoute]]\n\n`apps/mobile/app/receipt-placement/[id].tsx:90`\n\n**Related steps**  Uses 2, 4, 5",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**9 · Web alternative calls the same shared finalize client after auth and household checks.**\n\nWeb  ·  [[Sackerl/CODEMAP#^s-7db3d1cc3650|POST]]\n\n`apps/web/app/receipts/[id]/placement/route.ts:19`\n\n**Related steps**  Uses 6",
+      "x": 0,
+      "y": 2800,
+      "width": 660,
+      "height": 307,
+      "color": "4"
+    },
+    {
+      "id": "s10",
+      "type": "text",
+      "text": "**10 · Build a new attempt only in an eligible state. Preserve recoverable failures for correction.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-e9e86b39a1b1|placementReducer]]\n\n`apps/mobile/lib/receipt-placement.ts:315`\n\n**Related steps**  Uses 4, 11",
+      "x": 0,
+      "y": 3150,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s11",
+      "type": "text",
+      "text": "**11 · Bind the zone assignments to a generation, revision and key.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-a4802ff50387|buildPlacementCommand]]\n\n`apps/mobile/lib/receipt-placement.ts:219`\n\n**Related steps**  Used by 10",
+      "x": 0,
+      "y": 3500,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s12",
+      "type": "text",
+      "text": "**12 · The item trigger projects applicable expiry evidence during the database write.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-437954bb1d64|sync_item_expiry_fact]]\n\n`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql:309`",
+      "x": 0,
+      "y": 3850,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "recover-placement",
+      "type": "text",
+      "text": "### [[pipelines/recover-placement|Recover an uncertain placement]]\n\nSame method · steps 5, 6, 7, 10\n\n• `ReceiptPlacementRoute.submit`\n• `SackerlReceiptsClient.finalizeReceiptPlacement`\n• `finalize_receipt_placement`\n• `placementReducer`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 320,
+      "color": "1"
+    },
+    {
+      "id": "review-receipt",
+      "type": "text",
+      "text": "### [[pipelines/review-receipt|Review and save a receipt]]\n\nSame method · steps 1\n\n• `ReceiptReviewRoute.handleContinueToPlacement`",
+      "x": 900,
+      "y": 365,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "add-item",
+      "type": "text",
+      "text": "### [[pipelines/add-item|Add an item to stock]]\n\nSame method · steps 12\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 640,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "track-expiry",
+      "type": "text",
+      "text": "### [[pipelines/track-expiry|Track and snooze expiring items]]\n\nSame method · steps 12\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 915,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "confirm-expiry",
+      "type": "text",
+      "text": "### [[pipelines/confirm-expiry|Confirm an expiry date]]\n\nSame method · steps 12\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 1190,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "capture-receipt",
+      "type": "text",
+      "text": "### [[pipelines/capture-receipt|Capture a receipt]]\n\nSame file only · steps 1, 6\n\n• `apps/mobile/app/receipt-review/[id].tsx`\n• `packages/api-client/src/receipts.ts`",
+      "x": 900,
+      "y": 1465,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "load-sample",
+      "type": "text",
+      "text": "### [[pipelines/load-sample|Load the development sample receipt]]\n\nSame file only · steps 1, 6\n\n• `apps/mobile/app/receipt-review/[id].tsx`\n• `packages/api-client/src/receipts.ts`",
+      "x": 900,
+      "y": 1770,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "resume-review",
+      "type": "text",
+      "text": "### [[pipelines/resume-review|Resume a saved review from Home]]\n\nSame file only · steps 1, 6\n\n• `apps/mobile/app/receipt-review/[id].tsx`\n• `packages/api-client/src/receipts.ts`",
+      "x": 900,
+      "y": 2075,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "set-calendar",
+      "type": "text",
+      "text": "### [[pipelines/set-calendar|Set the household calendar]]\n\nSame file only · steps 12\n\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 2380,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "parse-receipt",
+      "type": "text",
+      "text": "### [[pipelines/parse-receipt|Parse a receipt]]\n\nSame file only · steps 6\n\n• `packages/api-client/src/receipts.ts`",
+      "x": 900,
+      "y": 2685,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--s9",
+      "fromNode": "s8",
+      "toNode": "s9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s9--s10",
+      "fromNode": "s9",
+      "toNode": "s10",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s10--s11",
+      "fromNode": "s10",
+      "toNode": "s11",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s11--s12",
+      "fromNode": "s11",
+      "toNode": "s12",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--recover-placement",
+      "fromNode": "s5",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s6--recover-placement",
+      "fromNode": "s6",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s7--recover-placement",
+      "fromNode": "s7",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s10--recover-placement",
+      "fromNode": "s10",
+      "toNode": "recover-placement",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s1--review-receipt",
+      "fromNode": "s1",
+      "toNode": "review-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s12--add-item",
+      "fromNode": "s12",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s12--track-expiry",
+      "fromNode": "s12",
+      "toNode": "track-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s12--confirm-expiry",
+      "fromNode": "s12",
+      "toNode": "confirm-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s1--capture-receipt",
+      "fromNode": "s1",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--capture-receipt",
+      "fromNode": "s6",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s1--load-sample",
+      "fromNode": "s1",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--load-sample",
+      "fromNode": "s6",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s1--resume-review",
+      "fromNode": "s1",
+      "toNode": "resume-review",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--resume-review",
+      "fromNode": "s6",
+      "toNode": "resume-review",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s12--set-calendar",
+      "fromNode": "s12",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--parse-receipt",
+      "fromNode": "s6",
+      "toNode": "parse-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}

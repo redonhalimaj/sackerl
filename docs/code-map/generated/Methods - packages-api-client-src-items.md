@@ -80,6 +80,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-33b884079e1e|Sa
 
 Used by: [[Methods - apps-mobile-lib-items#^s-fcacdce6e990|getMobileItemsClient]] (call), [[Methods - apps-web-lib-items#^s-aa93d2c8df17|getWebItemsClient]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 260
+
 ## encodeQuery
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 550. ^s-08550e579b9c
@@ -96,6 +98,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-6d1a685d68eb|ad
 
 Used by: [[Methods - apps-mobile-lib-add-item-form#^s-02e2e23c7256|estimateExpiryForHousehold]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 194
+
 ## estimateExpiryDays
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 656. ^s-a9133c10c535
@@ -103,6 +107,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: [[Methods - packages-api-client-src-items#^s-4e4844411332|isExpiryEstimateZoneKey]] (call), [[Methods - packages-api-client-src-items#^s-9009d459e66f|normaliseZoneKey]] (call), [[Methods - packages-api-client-src-items#^s-3f8ff3a196f0|validateCategoryId]] (call)
 
 Used by: [[Methods - packages-api-client-src-items#^s-f4e0ec0602f7|estimateExpiryDate]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 179
 
 ## firstRow
 
@@ -120,6 +126,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-web-lib-item-payload#^s-b8a75e111b2e|readExpiryDeclaration]] (call), [[Methods - packages-api-client-src-items#^s-0a3e852071e6|buildExpiryDeclarationRow]] (call), [[Methods - packages-api-client-src-items#^s-d42de2214726|SackerlItemsClient.confirmItemExpiry]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 637
+
 ## isExpiryEstimateZoneKey
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 652. ^s-4e4844411332
@@ -136,6 +144,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 641
+
 ## isExpiryFactSource
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 453. ^s-def8bb48fb07
@@ -143,6 +153,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-0a3e852071e6|buildExpiryDeclarationRow]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 636
 
 ## isExpiryPrintedMarking
 
@@ -152,6 +164,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-web-lib-item-payload#^s-b8a75e111b2e|readExpiryDeclaration]] (call), [[Methods - packages-api-client-src-items#^s-0a3e852071e6|buildExpiryDeclarationRow]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 640
+
 ## isItemCategoryId
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 449. ^s-ca65b733c0f7
@@ -159,6 +173,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-3f8ff3a196f0|validateCategoryId]] (call), [[Methods - packages-api-client-src-receipts#^s-cb31f0687d52|validateCategoryId]] (call), [[Methods - packages-api-client-src-shopping-list#^s-e0f945f11d39|validateCategoryId]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 121
 
 ## isItemQuantityUnit
 
@@ -168,6 +184,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-2b7985ac5c20|validateQuantityUnit]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-f0513f863e17|normaliseQuantityUnit]] (call), [[Methods - packages-api-client-src-receipts#^s-6792f087ce07|validateQuantityUnit]] (call), [[Methods - packages-api-client-src-shopping-list#^s-59e20f899760|validateQuantityUnit]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 115
+
 ## isItemRemovalReason
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 445. ^s-243b8ce6defc
@@ -175,6 +193,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-5efe3d9bc71b|normaliseRemovalReason]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 119
 
 ## isItemSource
 
@@ -184,6 +204,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-8f07bd2bf241|validateSource]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 117
+
 ## isUnconfirmedExpiryEstimate
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 476. ^s-b08d534ef6bd
@@ -191,6 +213,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: No resolved internal relationship.
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 705
 
 ## mapItemExpiryFactRow
 
@@ -200,6 +224,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-e87d77aad52d|SackerlItemsClient.getActiveItemExpiryFact]] (call), [[Methods - packages-api-client-src-items#^s-ae11119fc8be|SackerlItemsClient.listItemExpiryHistory]] (argument reference)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 752
+
 ## mapItemExpiryProvenance
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 495. ^s-266e6ed76a86
@@ -208,6 +234,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-items#^s-e594d48b8b2d|mapStockItemRow]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 675
+
 ## mapStockItemRow
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 528. ^s-e594d48b8b2d
@@ -215,6 +243,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: [[Methods - packages-api-client-src-items#^s-266e6ed76a86|mapItemExpiryProvenance]] (call)
 
 Used by: [[Methods - packages-api-client-src-items#^s-ee571f763422|SackerlItemsClient.createItemRows]] (argument reference), [[Methods - packages-api-client-src-items#^s-964648c2f130|SackerlItemsClient.listItems]] (argument reference), [[Methods - packages-api-client-src-items#^s-fd644ae033c3|SackerlItemsClient.updateItem]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 127
 
 ## mapStorageZoneRow
 
@@ -312,6 +342,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-fd644ae033c3|Sa
 
 Used by: [[Methods - apps-mobile-app-tabs-stock#^s-32ad3c9a6139|StockRoute.handleSaveItem]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 1123
+
 ## SackerlItemsClient.confirmItemExpiry
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 1157. ^s-d42de2214726
@@ -319,6 +351,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: [[Methods - packages-api-client-src-items#^s-9540cc50843f|isDeclarableExpiryFactSource]] (call), [[Methods - packages-api-client-src-items#^s-e87d77aad52d|SackerlItemsClient.getActiveItemExpiryFact]] (call), [[Methods - packages-api-client-src-items#^s-fd644ae033c3|SackerlItemsClient.updateItem]] (call), [[Methods - packages-api-client-src-items#^s-5e9b55854d20|validateExpiryFactId]] (call), [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|ApiRequestError.constructor]] (call)
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 959
 
 ## SackerlItemsClient.constructor
 
@@ -336,6 +370,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-969cca7aeb70|fi
 
 Used by: [[Methods - apps-mobile-app-add-item#^s-35db5f40795f|AddItemRoute.handleSubmit]] (call), [[Methods - apps-web-app-items-route#^s-27f2e1242cf4|POST]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 348
+
 ## SackerlItemsClient.createItemRows
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 1285. ^s-ee571f763422
@@ -352,6 +388,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-ee571f763422|Sa
 
 Used by: [[Methods - apps-web-app-items-batch-route#^s-a501059cd806|POST]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 397
+
 ## SackerlItemsClient.deleteItem
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 1141. ^s-ca99b9591151
@@ -359,6 +397,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: [[Methods - packages-api-client-src-items#^s-fd644ae033c3|SackerlItemsClient.updateItem]] (call), [[Methods - packages-api-client-src-items#^s-acdadc64392d|todayIsoDate]] (call)
 
 Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-7f773608f3fc|ExpiringRoute.removeItem]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-e9ba78cb14e6|StockRoute.removeSelectedItem]] (call), [[Methods - apps-mobile-app-recipe-id-#^s-2b1f2324068f|RecipeDetailRoute.handleCookedIt]] (call), [[Methods - apps-web-app-items-id-route#^s-3a03a45fddcd|DELETE]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 514
 
 ## SackerlItemsClient.getActiveItemExpiryFact
 
@@ -376,6 +416,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-6eca8a805c65|ad
 
 Used by: [[Methods - apps-web-app-items-removal-stats-route#^s-cda7fb73e255|GET]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 549
+
 ## SackerlItemsClient.getZoneByKey
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 1373. ^s-e3d2d5a5e5a4
@@ -392,6 +434,8 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-04e4de9e9ae5|cl
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 1189
+
 ## SackerlItemsClient.listItems
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 957. ^s-964648c2f130
@@ -400,13 +444,15 @@ Calls / references: [[Methods - packages-api-client-src-items#^s-81dde090b457|ad
 
 Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-9b980dd275f8|loadAllExpiringItems]] (call), [[Methods - apps-mobile-app-tabs-index#^s-970c8a490451|HomeRoute.loadDashboardHero]] (call), [[Methods - apps-mobile-app-tabs-index#^s-869a91590007|loadStorageCards]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-915728456881|loadAllZoneItems]] (call), [[Methods - apps-web-app-items-route#^s-55d3ec4ef7b6|GET]] (call)
 
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 263
+
 ## SackerlItemsClient.listZones
 
 TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src/items.ts>), line 944. ^s-700c15598679
 
 Calls / references: [[Methods - packages-api-client-src-items#^s-3aa584102e80|mapStorageZoneRow]] (argument reference), [[Methods - packages-api-client-src-items#^s-ede48faf474f|SackerlItemsClient.requestRows]] (call), [[Methods - packages-api-client-src-items#^s-5c2e53b58c48|validateHouseholdId]] (call)
 
-Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-fea579a61cde|ExpiringRoute.loadExpiringItems]] (call), [[Methods - apps-mobile-app-tabs-index#^s-970c8a490451|HomeRoute.loadDashboardHero]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-c706ab084151|StockRoute.loadStockDetail]] (call), [[Methods - apps-mobile-app-add-item#^s-9a0c62df28c5|loadWritableZones]] (call)
+Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-fea579a61cde|ExpiringRoute.loadExpiringItems]] (call), [[Methods - apps-mobile-app-tabs-index#^s-970c8a490451|HomeRoute.loadDashboardHero]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-c706ab084151|StockRoute.loadStockDetail]] (call), [[Methods - apps-mobile-app-add-item#^s-9a0c62df28c5|loadWritableZones]] (call), [[Methods - apps-mobile-app-receipt-placement-id-#^s-2aeffcda7631|ReceiptPlacementRoute.load]] (call), [[Methods - apps-mobile-app-receipt-placement-id-#^s-f164f7dc5f16|ReceiptPlacementRoute.reloadZones]] (call)
 
 ## SackerlItemsClient.request
 
@@ -447,6 +493,8 @@ TypeScript. [packages/api-client/src/items.ts](<../../../packages/api-client/src
 Calls / references: [[Methods - packages-api-client-src-items#^s-0a3e852071e6|buildExpiryDeclarationRow]] (call), [[Methods - packages-api-client-src-items#^s-969cca7aeb70|firstRow]] (call), [[Methods - packages-api-client-src-items#^s-e594d48b8b2d|mapStockItemRow]] (call), [[Methods - packages-api-client-src-items#^s-ed9ae390ba20|normaliseDate]] (call), [[Methods - packages-api-client-src-items#^s-5efe3d9bc71b|normaliseRemovalReason]] (call), [[Methods - packages-api-client-src-items#^s-ede48faf474f|SackerlItemsClient.requestRows]] (call), [[Methods - packages-api-client-src-items#^s-f8e481b7f5e2|SackerlItemsClient.resolveMutationZoneId]] (call), [[Methods - packages-api-client-src-items#^s-3f8ff3a196f0|validateCategoryId]] (call), [[Methods - packages-api-client-src-items#^s-5c2e53b58c48|validateHouseholdId]] (call), [[Methods - packages-api-client-src-items#^s-cecb739ca3fb|validateItemId]] (call), [[Methods - packages-api-client-src-items#^s-80f8635cc972|validateName]] (call), [[Methods - packages-api-client-src-items#^s-2b7985ac5c20|validateQuantityUnit]] (call), [[Methods - packages-api-client-src-items#^s-2dc18bb0c0f4|validateQuantityValue]] (call), [[Methods - packages-api-client-src-items#^s-8f07bd2bf241|validateSource]] (call), [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|ApiRequestError.constructor]] (call)
 
 Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-7714ec14e99d|ExpiringRoute.snoozeItem]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-32ad3c9a6139|StockRoute.handleSaveItem]] (call), [[Methods - apps-web-app-items-id-route#^s-8a2544933a25|PATCH]] (call), [[Methods - packages-api-client-src-items#^s-44e45c32a92c|SackerlItemsClient.clearItemExpiry]] (call), [[Methods - packages-api-client-src-items#^s-d42de2214726|SackerlItemsClient.confirmItemExpiry]] (call), [[Methods - packages-api-client-src-items#^s-ca99b9591151|SackerlItemsClient.deleteItem]] (call)
+
+Test references: [packages/api-client/src/items.test.ts](<../../../packages/api-client/src/items.test.ts>), line 506
 
 ## todayIsoDate
 

@@ -24,6 +24,8 @@ Calls / references: [[Methods - apps-mobile-lib-auth-session#^s-4c0d69b506ab|Aut
 
 Used by: [[Methods - apps-mobile-app-layout#^s-07eec9e02469|RootLayout]] (JSX)
 
+Test references: [apps/mobile/lib/auth-session.test.tsx](<../../../apps/mobile/lib/auth-session.test.tsx>), line 88
+
 ## AuthSessionProvider.current
 
 TypeScript. [apps/mobile/lib/auth-session.tsx](<../../../apps/mobile/lib/auth-session.tsx>), line 42. ^s-4c0d69b506ab
@@ -62,4 +64,6 @@ TypeScript. [apps/mobile/lib/auth-session.tsx](<../../../apps/mobile/lib/auth-se
 
 Calls / references: No resolved internal relationship.
 
-Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-899cf5c393e5|ExpiringRoute]] (call), [[Methods - apps-mobile-app-tabs-index#^s-12f015ec3ac2|HomeRoute]] (call), [[Methods - apps-mobile-app-tabs-scan#^s-65e397b9af94|ScanRoute]] (call), [[Methods - apps-mobile-app-tabs-settings#^s-eab5a67c69e3|SettingsRoute]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-1849c9c0fb4a|StockRoute]] (call), [[Methods - apps-mobile-app-add-item#^s-ae59f2c29648|AddItemRoute]] (call), [[Methods - apps-mobile-app-auth#^s-d3098fb6b218|AuthRoute]] (call), [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call), [[Methods - apps-mobile-app-recipe-id-#^s-d6f999984fe6|RecipeDetailRoute]] (call), [[Methods - apps-mobile-app-shopping-list#^s-1dc4f7671fb1|ShoppingListRoute]] (call), [[Methods - apps-mobile-app-storage-zones#^s-367a47104308|StorageZonesRoute]] (call), [[Methods - apps-mobile-app-suggestions#^s-e1154ebcea1f|SuggestionsRoute]] (call), [[Methods - apps-mobile-lib-auth-session#^s-9a55b9a62946|AuthRouteGate]] (call)
+Used by: [[Methods - apps-mobile-app-tabs-expiring#^s-899cf5c393e5|ExpiringRoute]] (call), [[Methods - apps-mobile-app-tabs-index#^s-12f015ec3ac2|HomeRoute]] (call), [[Methods - apps-mobile-app-tabs-scan#^s-65e397b9af94|ScanRoute]] (call), [[Methods - apps-mobile-app-tabs-settings#^s-eab5a67c69e3|SettingsRoute]] (call), [[Methods - apps-mobile-app-tabs-stock#^s-1849c9c0fb4a|StockRoute]] (call), [[Methods - apps-mobile-app-add-item#^s-ae59f2c29648|AddItemRoute]] (call), [[Methods - apps-mobile-app-auth#^s-d3098fb6b218|AuthRoute]] (call), [[Methods - apps-mobile-app-receipt-placement-id-#^s-82c4e79e09fb|ReceiptPlacementRoute]] (call), [[Methods - apps-mobile-app-receipt-review-id-#^s-bc38db651897|ReceiptReviewRoute]] (call), [[Methods - apps-mobile-app-recipe-id-#^s-d6f999984fe6|RecipeDetailRoute]] (call), [[Methods - apps-mobile-app-shopping-list#^s-1dc4f7671fb1|ShoppingListRoute]] (call), [[Methods - apps-mobile-app-storage-zones#^s-367a47104308|StorageZonesRoute]] (call), [[Methods - apps-mobile-app-suggestions#^s-e1154ebcea1f|SuggestionsRoute]] (call), [[Methods - apps-mobile-lib-auth-session#^s-9a55b9a62946|AuthRouteGate]] (call)
+
+Test references: [apps/mobile/lib/auth-session.test.tsx](<../../../apps/mobile/lib/auth-session.test.tsx>), line 39

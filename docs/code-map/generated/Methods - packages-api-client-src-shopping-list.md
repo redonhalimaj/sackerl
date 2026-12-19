@@ -32,6 +32,8 @@ Calls / references: [[Methods - packages-api-client-src-shopping-list#^s-05ed5db
 
 Used by: [[Methods - apps-mobile-lib-shopping-list#^s-8679d3609ef1|getMobileShoppingListClient]] (call), [[Methods - apps-web-lib-shopping-list#^s-fe65198aead7|getWebShoppingListClient]] (call)
 
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 87
+
 ## encodeQuery
 
 TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-client/src/shopping-list.ts>), line 175. ^s-d2279c19fedb
@@ -71,6 +73,8 @@ TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-cl
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-api-client-src-shopping-list#^s-fa59049917e5|SackerlShoppingListClient.createItemRows]] (argument reference), [[Methods - packages-api-client-src-shopping-list#^s-edc61f30e256|SackerlShoppingListClient.deleteItem]] (call), [[Methods - packages-api-client-src-shopping-list#^s-cb13362e0eac|SackerlShoppingListClient.filterExistingRecipeRows]] (argument reference), [[Methods - packages-api-client-src-shopping-list#^s-758f07200a18|SackerlShoppingListClient.listItems]] (argument reference), [[Methods - packages-api-client-src-shopping-list#^s-6a96555ec3c6|SackerlShoppingListClient.updateItem]] (call)
+
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 38
 
 ## normaliseBaseUrl
 
@@ -144,6 +148,8 @@ Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|
 
 Used by: [[Methods - apps-mobile-app-shopping-list#^s-89ceeaf76793|ShoppingListRoute.handleAddManual]] (call), [[Methods - apps-mobile-app-shopping-list#^s-e64dfd3041e4|ShoppingListRoute.handleAddSuggestion]] (call), [[Methods - apps-web-app-shopping-list-route#^s-5980c675aeab|POST]] (call)
 
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 290
+
 ## SackerlShoppingListClient.createItemRows
 
 TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-client/src/shopping-list.ts>), line 571. ^s-fa59049917e5
@@ -159,6 +165,8 @@ TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-cl
 Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|ApiRequestError.constructor]] (call), [[Methods - packages-api-client-src-shopping-list#^s-fa59049917e5|SackerlShoppingListClient.createItemRows]] (call), [[Methods - packages-api-client-src-shopping-list#^s-7766da51239e|validateHouseholdId]] (call)
 
 Used by: [[Methods - apps-mobile-app-recipe-id-#^s-8891435c58e2|RecipeDetailRoute.handleAddMissingToShoppingList]] (call), [[Methods - apps-web-app-shopping-list-batch-route#^s-ac03104d6d50|POST]] (call)
+
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 135
 
 ## SackerlShoppingListClient.deleteItem
 
@@ -184,6 +192,8 @@ Calls / references: [[Methods - packages-api-client-src-shopping-list#^s-2ba947e
 
 Used by: [[Methods - apps-mobile-app-shopping-list#^s-4a70de8e1a95|ShoppingListRoute.loadShoppingList]] (call), [[Methods - apps-web-app-shopping-list-route#^s-0b1b9f118707|GET]] (call)
 
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 90
+
 ## SackerlShoppingListClient.listSuggestions
 
 TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-client/src/shopping-list.ts>), line 554. ^s-b3172cdf2eee
@@ -191,6 +201,8 @@ TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-cl
 Calls / references: [[Methods - packages-api-client-src-shopping-list#^s-3d2693156e8c|mapReceiptSuggestions]] (call), [[Methods - packages-api-client-src-shopping-list#^s-ba7f5d34ef20|parsePositiveInteger]] (call), [[Methods - packages-api-client-src-shopping-list#^s-9a2850f1b5aa|SackerlShoppingListClient.requestRows]] (call), [[Methods - packages-api-client-src-shopping-list#^s-7766da51239e|validateHouseholdId]] (call)
 
 Used by: [[Methods - apps-mobile-app-shopping-list#^s-4a70de8e1a95|ShoppingListRoute.loadShoppingList]] (call), [[Methods - apps-web-app-shopping-list-suggestions-route#^s-05478431e824|GET]] (call)
+
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 261
 
 ## SackerlShoppingListClient.request
 
@@ -215,6 +227,8 @@ TypeScript. [packages/api-client/src/shopping-list.ts](<../../../packages/api-cl
 Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|ApiRequestError.constructor]] (call), [[Methods - packages-api-client-src-shopping-list#^s-0430d0f6c414|firstRow]] (call), [[Methods - packages-api-client-src-shopping-list#^s-43aba53eecf3|mapShoppingListItemRow]] (call), [[Methods - packages-api-client-src-shopping-list#^s-5a1b201f1265|normaliseTimestamp]] (call), [[Methods - packages-api-client-src-shopping-list#^s-9a2850f1b5aa|SackerlShoppingListClient.requestRows]] (call), [[Methods - packages-api-client-src-shopping-list#^s-e0f945f11d39|validateCategoryId]] (call), [[Methods - packages-api-client-src-shopping-list#^s-7766da51239e|validateHouseholdId]] (call), [[Methods - packages-api-client-src-shopping-list#^s-60509eccc379|validateName]] (call), [[Methods - packages-api-client-src-shopping-list#^s-59e20f899760|validateQuantityUnit]] (call), [[Methods - packages-api-client-src-shopping-list#^s-5c672b8db29b|validateQuantityValue]] (call), [[Methods - packages-api-client-src-shopping-list#^s-1c0c34c00629|validateRecipeId]] (call), [[Methods - packages-api-client-src-shopping-list#^s-d319662485c1|validateShoppingListItemId]] (call), [[Methods - packages-api-client-src-shopping-list#^s-e09588660633|validateSource]] (call)
 
 Used by: [[Methods - apps-mobile-app-shopping-list#^s-58c0a1a04576|ShoppingListRoute.handleToggleItem]] (call), [[Methods - apps-web-app-shopping-list-id-route#^s-4482806b1225|PATCH]] (call)
+
+Test references: [packages/api-client/src/shopping-list.test.ts](<../../../packages/api-client/src/shopping-list.test.ts>), line 218
 
 ## validateCategoryId
 

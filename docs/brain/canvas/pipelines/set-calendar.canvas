@@ -1,0 +1,512 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/set-calendar.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Set the household calendar\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Load the household and populate the zone field while Settings has focus.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-9d08ef1e51a3|SettingsRoute.loadHousehold]]\n\n`apps/mobile/app/(tabs)/settings.tsx:47`\n\n**Related steps**  Uses 2",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Read the current membership and household, including calendar settings.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-47e9083eeefa|SackerlProfileClient.getHousehold]]\n\n`packages/api-client/src/profile.ts:305`\n\n**Related steps**  Used by 1",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Only allow an owner to save a ready form once. Ignore a superseded response.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-0a72713bd0dd|SettingsRoute.saveCalendar]]\n\n`apps/mobile/app/(tabs)/settings.tsx:79`\n\n**Related steps**  Uses 4",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Validate the input and PATCH calendar_time_zone by owner ID.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-9a39ae2e9d36|SackerlProfileClient.updateHouseholdCalendar]]\n\n`packages/api-client/src/profile.ts:419`\n\n**Related steps**  Used by 3 · Uses 5",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Reject a zone outside the supported IANA identifiers.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-625ebb8059fa|normaliseCalendarTimeZone]]\n\n`packages/api-client/src/profile.ts:168`\n\n**Related steps**  Used by 4",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Validate writes against the database time zone catalog.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-02cf27b4394f|validate_household_calendar_time_zone]]\n\n`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql:169`",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · On reload, reuse the recipe client for that calendar or create a new one.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-ae337ad477d7|getMobileRecipesClient]]\n\n`apps/mobile/lib/recipes.ts:7`",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · Translate the current clock reading to the configured calendar day.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-ab6f8df0d601|SackerlRecipesClient.today]]\n\n`packages/api-client/src/recipes.ts:495`",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "load-home",
+      "type": "text",
+      "text": "### [[pipelines/load-home|Load Home and storage summaries]]\n\nSame method · steps 2\n\n• `SackerlProfileClient.getHousehold`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "ensure-household",
+      "type": "text",
+      "text": "### [[pipelines/ensure-household|Find or repair a household]]\n\nSame method · steps 2\n\n• `SackerlProfileClient.getHousehold`",
+      "x": 900,
+      "y": 275,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "score-recipes",
+      "type": "text",
+      "text": "### [[pipelines/score-recipes|Score recipes against household stock]]\n\nSame method · steps 8\n\n• `SackerlRecipesClient.today`",
+      "x": 900,
+      "y": 550,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "add-item",
+      "type": "text",
+      "text": "### [[pipelines/add-item|Add an item to stock]]\n\nSame file only · steps 2, 4, 5, 6\n\n• `packages/api-client/src/profile.ts`\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 825,
+      "width": 500,
+      "height": 290,
+      "color": "1"
+    },
+    {
+      "id": "configure-zones",
+      "type": "text",
+      "text": "### [[pipelines/configure-zones|Set up storage zones]]\n\nSame file only · steps 2, 4, 5\n\n• `packages/api-client/src/profile.ts`",
+      "x": 900,
+      "y": 1160,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "capture-receipt",
+      "type": "text",
+      "text": "### [[pipelines/capture-receipt|Capture a receipt]]\n\nSame file only · steps 2, 4, 5\n\n• `packages/api-client/src/profile.ts`",
+      "x": 900,
+      "y": 1435,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "load-sample",
+      "type": "text",
+      "text": "### [[pipelines/load-sample|Load the development sample receipt]]\n\nSame file only · steps 2, 4, 5\n\n• `packages/api-client/src/profile.ts`",
+      "x": 900,
+      "y": 1710,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "place-receipt",
+      "type": "text",
+      "text": "### [[pipelines/place-receipt|Place reviewed items into storage]]\n\nSame file only · steps 6\n\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 1985,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "track-expiry",
+      "type": "text",
+      "text": "### [[pipelines/track-expiry|Track and snooze expiring items]]\n\nSame file only · steps 6\n\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 2290,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "confirm-expiry",
+      "type": "text",
+      "text": "### [[pipelines/confirm-expiry|Confirm an expiry date]]\n\nSame file only · steps 6\n\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 2595,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "cook-recipe",
+      "type": "text",
+      "text": "### [[pipelines/cook-recipe|Cook a suggested recipe]]\n\nSame file only · steps 8\n\n• `packages/api-client/src/recipes.ts`",
+      "x": 900,
+      "y": 2900,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--load-home",
+      "fromNode": "s2",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s2--ensure-household",
+      "fromNode": "s2",
+      "toNode": "ensure-household",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s8--score-recipes",
+      "fromNode": "s8",
+      "toNode": "score-recipes",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s2--add-item",
+      "fromNode": "s2",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s4--add-item",
+      "fromNode": "s4",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--add-item",
+      "fromNode": "s5",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--add-item",
+      "fromNode": "s6",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s2--configure-zones",
+      "fromNode": "s2",
+      "toNode": "configure-zones",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s4--configure-zones",
+      "fromNode": "s4",
+      "toNode": "configure-zones",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--configure-zones",
+      "fromNode": "s5",
+      "toNode": "configure-zones",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s2--capture-receipt",
+      "fromNode": "s2",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s4--capture-receipt",
+      "fromNode": "s4",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--capture-receipt",
+      "fromNode": "s5",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s2--load-sample",
+      "fromNode": "s2",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s4--load-sample",
+      "fromNode": "s4",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--load-sample",
+      "fromNode": "s5",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--place-receipt",
+      "fromNode": "s6",
+      "toNode": "place-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--track-expiry",
+      "fromNode": "s6",
+      "toNode": "track-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--confirm-expiry",
+      "fromNode": "s6",
+      "toNode": "confirm-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s8--cook-recipe",
+      "fromNode": "s8",
+      "toNode": "cook-recipe",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}

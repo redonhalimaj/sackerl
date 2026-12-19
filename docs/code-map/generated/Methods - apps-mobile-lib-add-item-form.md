@@ -16,6 +16,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-add-item#^s-35db5f40795f|AddItemRoute.handleSubmit]] (call)
 
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 54
+
 ## buildEditExpiryIntent
 
 TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-item-form.ts>), line 110. ^s-f47a2356864c
@@ -23,6 +25,8 @@ TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-ite
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-lib-add-item-form#^s-3cd74582538d|buildEditItemMutation]] (call)
+
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 96
 
 ## buildEditItemMutation
 
@@ -32,6 +36,8 @@ Calls / references: [[Methods - apps-mobile-lib-add-item-form#^s-f47a2356864c|bu
 
 Used by: [[Methods - apps-mobile-app-tabs-stock#^s-32ad3c9a6139|StockRoute.handleSaveItem]] (call)
 
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 128
+
 ## estimateExpiryForHousehold
 
 TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-item-form.ts>), line 60. ^s-02e2e23c7256
@@ -39,6 +45,8 @@ TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-ite
 Calls / references: [[Methods - packages-api-client-src-items#^s-f4e0ec0602f7|estimateExpiryDate]] (call), [[Methods - packages-api-client-src-recipes#^s-6274f2c7afa0|calendarDateInTimeZone]] (call)
 
 Used by: [[Methods - apps-mobile-app-add-item#^s-ae59f2c29648|AddItemRoute]] (call), [[Methods - apps-mobile-app-add-item#^s-18f275cebce1|AddItemRoute.validateForm]] (call)
+
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 44
 
 ## firstParamValue
 
@@ -56,6 +64,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-tabs-stock#^s-b0224354f251|StockRoute.validateEditFields]] (call), [[Methods - apps-mobile-app-add-item#^s-18f275cebce1|AddItemRoute.validateForm]] (call)
 
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 34
+
 ## normalizeZoneParam
 
 TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-item-form.ts>), line 20. ^s-5be0fb42c03e
@@ -64,6 +74,8 @@ Calls / references: [[Methods - apps-mobile-lib-add-item-form#^s-ae2bda330cf8|fi
 
 Used by: [[Methods - apps-mobile-app-add-item#^s-31503364cfd5|AddItemRoute.requestedZoneKey]] (call)
 
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 27
+
 ## parseQuantity
 
 TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-item-form.ts>), line 28. ^s-67e0d808e2ed
@@ -71,3 +83,5 @@ TypeScript. [apps/mobile/lib/add-item-form.ts](<../../../apps/mobile/lib/add-ite
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-app-add-item#^s-ae59f2c29648|AddItemRoute]] (call), [[Methods - apps-mobile-app-add-item#^s-18f275cebce1|AddItemRoute.validateForm]] (call)
+
+Test references: [apps/mobile/lib/add-item-form.test.ts](<../../../apps/mobile/lib/add-item-form.test.ts>), line 15

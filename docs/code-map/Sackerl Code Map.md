@@ -4,9 +4,10 @@ tags: [code-map, home]
 
 # Sackerl Code Map
 
-Start here when you want to understand a change without reading the whole repository.
-This map describes the checked-out implementation, including local SCKRL-310 receipt review
-contracts. It is an explanation of code, not a claim that every feature is deployed or complete.
+Open [[Receipt methods.canvas]] to trace review, placement and recovery in this vault.
+For per-workflow diagrams, open `docs/brain` as a separate vault and choose
+[the pipeline gallery](../brain/canvas/01-pipelines.canvas) or the [reverse index](../brain/Sackerl/CODEMAP.md). This map follows the local
+checkout. Check deployment and acceptance separately.
 
 ## Follow a user action
 
@@ -32,16 +33,16 @@ flowchart TD
   Web[Next route handlers] -->|Validate request and household| Clients
   Web -->|Receipt parsing orchestration| Parser[Deterministic parser]
   Parser --> Clients
-  Clients -->|Receipt review RPCs| Commands[Postgres transaction functions]
+  Clients -->|Household, review and placement RPCs| Commands[Postgres transaction functions]
   Supabase --> Tables[Household-scoped tables and RLS]
   Commands --> Tables
 ```
 
 The mobile app currently calls shared Supabase clients directly for most data actions. The Next
 API provides another authenticated entry point; it is **not** an obligatory hop for every mobile
-request. Receipt review uses new database transactions. The mobile review/placement screens and
-real media/OCR pipeline are still pending, so the diagram does not imply a complete mobile
-receipt-to-stock journey. See [[Receipt Pipeline]] for the exact stopping point.
+request. Mobile review and placement share the receipt client with web routes.
+Scan uses a mock capture URL or a development sample. See [[Receipt Pipeline]] for the boundary
+between simulated input, saving a review and writing stock.
 
 ## Find the right file before making a change
 

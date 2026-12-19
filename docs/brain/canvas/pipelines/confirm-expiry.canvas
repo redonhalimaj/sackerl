@@ -1,0 +1,359 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/confirm-expiry.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Confirm an expiry date\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Require the expected active fact and write a user confirmation declaration**\n\nClient  ·  [[Sackerl/CODEMAP#^s-d42de2214726|SackerlItemsClient.confirmItemExpiry]]\n\n`packages/api-client/src/items.ts:1157`\n\n**Related steps**  Uses 2, 3",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Read the active fact and its identity before confirmation**\n\nClient  ·  [[Sackerl/CODEMAP#^s-e87d77aad52d|SackerlItemsClient.getActiveItemExpiryFact]]\n\n`packages/api-client/src/items.ts:1247`\n\n**Related steps**  Used by 1",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Submit the confirmation declaration with its expected fact ID without moving the date.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-fd644ae033c3|SackerlItemsClient.updateItem]]\n\n`packages/api-client/src/items.ts:1046`\n\n**Related steps**  Used by 1",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Append confirmation evidence and refresh the active fact projection**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-437954bb1d64|sync_item_expiry_fact]]\n\n`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql:309`\n\n**Related steps**  Uses 5",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Append the new fact with its source and confirmation metadata.**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-d0eaef7f8f80|append_item_expiry_fact]]\n\n`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql:202`\n\n**Related steps**  Used by 4",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "track-expiry",
+      "type": "text",
+      "text": "### [[pipelines/track-expiry|Track and snooze expiring items]]\n\nSame method · steps 3, 4\n\n• `SackerlItemsClient.updateItem`\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "add-item",
+      "type": "text",
+      "text": "### [[pipelines/add-item|Add an item to stock]]\n\nSame method · steps 4\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 305,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "place-receipt",
+      "type": "text",
+      "text": "### [[pipelines/place-receipt|Place reviewed items into storage]]\n\nSame method · steps 4\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 580,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "edit-stock",
+      "type": "text",
+      "text": "### [[pipelines/edit-stock|Edit a stock item]]\n\nSame method · steps 3\n\n• `SackerlItemsClient.updateItem`",
+      "x": 900,
+      "y": 855,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "remove-item",
+      "type": "text",
+      "text": "### [[pipelines/remove-item|Remove an item from stock]]\n\nSame method · steps 3\n\n• `SackerlItemsClient.updateItem`",
+      "x": 900,
+      "y": 1130,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "cook-recipe",
+      "type": "text",
+      "text": "### [[pipelines/cook-recipe|Cook a suggested recipe]]\n\nSame method · steps 3\n\n• `SackerlItemsClient.updateItem`",
+      "x": 900,
+      "y": 1405,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "set-calendar",
+      "type": "text",
+      "text": "### [[pipelines/set-calendar|Set the household calendar]]\n\nSame file only · steps 4, 5\n\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 1680,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "load-home",
+      "type": "text",
+      "text": "### [[pipelines/load-home|Load Home and storage summaries]]\n\nSame file only · steps 1, 2, 3\n\n• `packages/api-client/src/items.ts`",
+      "x": 900,
+      "y": 1985,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--track-expiry",
+      "fromNode": "s3",
+      "toNode": "track-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--track-expiry",
+      "fromNode": "s4",
+      "toNode": "track-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--add-item",
+      "fromNode": "s4",
+      "toNode": "add-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--place-receipt",
+      "fromNode": "s4",
+      "toNode": "place-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s3--edit-stock",
+      "fromNode": "s3",
+      "toNode": "edit-stock",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s3--remove-item",
+      "fromNode": "s3",
+      "toNode": "remove-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s3--cook-recipe",
+      "fromNode": "s3",
+      "toNode": "cook-recipe",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--set-calendar",
+      "fromNode": "s4",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--set-calendar",
+      "fromNode": "s5",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s1--load-home",
+      "fromNode": "s1",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s2--load-home",
+      "fromNode": "s2",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s3--load-home",
+      "fromNode": "s3",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}
