@@ -1,1684 +1,197 @@
 {
-  "nodes": [
-    {
-      "id": "legend",
-      "type": "text",
-      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
-      "x": -560,
-      "y": 490,
-      "width": 480,
-      "height": 150
-    },
-    {
-      "id": "layer-Mobile",
-      "type": "text",
-      "text": "Mobile",
-      "x": -560,
-      "y": 670,
-      "width": 480,
-      "height": 55,
-      "color": "5"
-    },
-    {
-      "id": "layer-Web",
-      "type": "text",
-      "text": "Web",
-      "x": -560,
-      "y": 740,
-      "width": 480,
-      "height": 55,
-      "color": "4"
-    },
-    {
-      "id": "layer-Client",
-      "type": "text",
-      "text": "Client",
-      "x": -560,
-      "y": 810,
-      "width": 480,
-      "height": 55,
-      "color": "6"
-    },
-    {
-      "id": "layer-Postgres",
-      "type": "text",
-      "text": "Postgres",
-      "x": -560,
-      "y": 880,
-      "width": 480,
-      "height": 55,
-      "color": "3"
-    },
-    {
-      "id": "layer-UI",
-      "type": "text",
-      "text": "UI",
-      "x": -560,
-      "y": 950,
-      "width": 480,
-      "height": 55,
-      "color": "2"
-    },
-    {
-      "id": "title",
-      "type": "text",
-      "text": "## Sackerl · pipelines and source files\n\nEach line connects a pipeline to a file used in its steps. Open a pipeline for precise methods and branches.",
-      "x": -560,
-      "y": 0,
-      "width": 480,
-      "height": 260
-    },
-    {
-      "id": "authenticate",
-      "type": "file",
-      "file": "pipelines/authenticate.md",
-      "x": 0,
-      "y": 0,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "ensure-household",
-      "type": "file",
-      "file": "pipelines/ensure-household.md",
-      "x": 0,
-      "y": 265,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "configure-zones",
-      "type": "file",
-      "file": "pipelines/configure-zones.md",
-      "x": 0,
-      "y": 530,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "set-calendar",
-      "type": "file",
-      "file": "pipelines/set-calendar.md",
-      "x": 0,
-      "y": 795,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "load-home",
-      "type": "file",
-      "file": "pipelines/load-home.md",
-      "x": 0,
-      "y": 1060,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "label-expiry",
-      "type": "file",
-      "file": "pipelines/label-expiry.md",
-      "x": 0,
-      "y": 1325,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "capture-receipt",
-      "type": "file",
-      "file": "pipelines/capture-receipt.md",
-      "x": 0,
-      "y": 1590,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "load-sample",
-      "type": "file",
-      "file": "pipelines/load-sample.md",
-      "x": 0,
-      "y": 1855,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "parse-receipt",
-      "type": "file",
-      "file": "pipelines/parse-receipt.md",
-      "x": 0,
-      "y": 2120,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "review-receipt",
-      "type": "file",
-      "file": "pipelines/review-receipt.md",
-      "x": 0,
-      "y": 2385,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "resume-review",
-      "type": "file",
-      "file": "pipelines/resume-review.md",
-      "x": 0,
-      "y": 2650,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "place-receipt",
-      "type": "file",
-      "file": "pipelines/place-receipt.md",
-      "x": 0,
-      "y": 2915,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "recover-placement",
-      "type": "file",
-      "file": "pipelines/recover-placement.md",
-      "x": 0,
-      "y": 3180,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "add-item",
-      "type": "file",
-      "file": "pipelines/add-item.md",
-      "x": 0,
-      "y": 3445,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "edit-stock",
-      "type": "file",
-      "file": "pipelines/edit-stock.md",
-      "x": 0,
-      "y": 3710,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "remove-item",
-      "type": "file",
-      "file": "pipelines/remove-item.md",
-      "x": 0,
-      "y": 3975,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "track-expiry",
-      "type": "file",
-      "file": "pipelines/track-expiry.md",
-      "x": 0,
-      "y": 4240,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "confirm-expiry",
-      "type": "file",
-      "file": "pipelines/confirm-expiry.md",
-      "x": 0,
-      "y": 4505,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "score-recipes",
-      "type": "file",
-      "file": "pipelines/score-recipes.md",
-      "x": 0,
-      "y": 4770,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "cook-recipe",
-      "type": "file",
-      "file": "pipelines/cook-recipe.md",
-      "x": 0,
-      "y": 5035,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "manage-shopping-list",
-      "type": "file",
-      "file": "pipelines/manage-shopping-list.md",
-      "x": 0,
-      "y": 5300,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "add-missing-ingredients",
-      "type": "file",
-      "file": "pipelines/add-missing-ingredients.md",
-      "x": 0,
-      "y": 5565,
-      "width": 380,
-      "height": 220
-    },
-    {
-      "id": "heading-Mobile",
-      "type": "text",
-      "text": "## Mobile",
-      "x": 710,
-      "y": -130,
-      "width": 490,
-      "height": 90,
-      "color": "5"
-    },
-    {
-      "id": "file-30",
-      "type": "text",
-      "text": "**`apps/mobile/app/_layout.tsx`**\n\n1 pipeline(s)\n\n• RootLayout",
-      "x": 710,
-      "y": 0,
-      "width": 490,
-      "height": 188,
-      "color": "5"
-    },
-    {
-      "id": "file-31",
-      "type": "text",
-      "text": "**`apps/mobile/lib/auth-session.tsx`**\n\n1 pipeline(s)\n\n• AuthSessionProvider\n• AuthRouteGate\n• AuthSessionProvider.value.signOut",
-      "x": 710,
-      "y": 228,
-      "width": 490,
-      "height": 244,
-      "color": "5"
-    },
-    {
-      "id": "file-32",
-      "type": "text",
-      "text": "**`apps/mobile/lib/auth.ts`**\n\n1 pipeline(s)\n\n• getMobileAuthClient\n• signInWithApple",
-      "x": 710,
-      "y": 512,
-      "width": 490,
-      "height": 216,
-      "color": "5"
-    },
-    {
-      "id": "heading-Client",
-      "type": "text",
-      "text": "## Client",
-      "x": 1790,
-      "y": -130,
-      "width": 490,
-      "height": 90,
-      "color": "6"
-    },
-    {
-      "id": "file-34",
-      "type": "text",
-      "text": "**`packages/api-client/src/auth.ts`**\n\n1 pipeline(s)\n\n• SackerlAuthClient.getSession\n• SackerlAuthClient.signInWithEmail\n• SackerlAuthClient.signInWithAppleIdentityToken",
-      "x": 1790,
-      "y": 0,
-      "width": 490,
-      "height": 244,
-      "color": "6"
-    },
-    {
-      "id": "file-35",
-      "type": "text",
-      "text": "**`apps/mobile/app/auth.tsx`**\n\n1 pipeline(s)\n\n• AuthRoute.handleEmailSubmit",
-      "x": 710,
-      "y": 768,
-      "width": 490,
-      "height": 188,
-      "color": "5"
-    },
-    {
-      "id": "heading-Web",
-      "type": "text",
-      "text": "## Web",
-      "x": 1250,
-      "y": -130,
-      "width": 490,
-      "height": 90,
-      "color": "4"
-    },
-    {
-      "id": "file-37",
-      "type": "text",
-      "text": "**`apps/web/app/household/route.ts`**\n\n1 pipeline(s)\n\n• GET\n• PATCH",
-      "x": 1250,
-      "y": 0,
-      "width": 490,
-      "height": 216,
-      "color": "4"
-    },
-    {
-      "id": "file-38",
-      "type": "text",
-      "text": "**`apps/web/lib/api-auth.ts`**\n\n1 pipeline(s)\n\n• getRequestAuthContext",
-      "x": 1250,
-      "y": 256,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-39",
-      "type": "text",
-      "text": "**`packages/api-client/src/profile.ts`**\n\n7 pipeline(s)\n\n• SackerlProfileClient.getHousehold\n• SackerlProfileClient.ensureHousehold\n• mapHouseholdForUser\n• SackerlProfileClient.updateHousehold\n• SackerlProfileClient.updateHouseholdZones\n• normaliseHouseholdZones\n• SackerlProfileClient.updateHouseholdCalendar\n• normaliseCalendarTimeZone",
-      "x": 1790,
-      "y": 284,
-      "width": 490,
-      "height": 384,
-      "color": "6"
-    },
-    {
-      "id": "heading-Postgres",
-      "type": "text",
-      "text": "## Postgres",
-      "x": 2330,
-      "y": -130,
-      "width": 490,
-      "height": 90,
-      "color": "3"
-    },
-    {
-      "id": "file-41",
-      "type": "text",
-      "text": "**`supabase/migrations/20261216100000_f3_ensure_household.sql`**\n\n2 pipeline(s)\n\n• ensure_household",
-      "x": 2330,
-      "y": 0,
-      "width": 490,
-      "height": 188,
-      "color": "3"
-    },
-    {
-      "id": "file-42",
-      "type": "text",
-      "text": "**`apps/mobile/app/storage-zones.tsx`**\n\n1 pipeline(s)\n\n• StorageZonesRoute.toggleZone\n• StorageZonesRoute.handleSaveCustomZone\n• StorageZonesRoute.handleContinue",
-      "x": 710,
-      "y": 996,
-      "width": 490,
-      "height": 244,
-      "color": "5"
-    },
-    {
-      "id": "file-43",
-      "type": "text",
-      "text": "**`supabase/migrations/20260531203000_sckrl_201_item_data_model.sql`**\n\n1 pipeline(s)\n\n• sync_household_zones\n• zone_label_from_key",
-      "x": 2330,
-      "y": 228,
-      "width": 490,
-      "height": 216,
-      "color": "3"
-    },
-    {
-      "id": "file-44",
-      "type": "text",
-      "text": "**`apps/mobile/app/(tabs)/settings.tsx`**\n\n1 pipeline(s)\n\n• SettingsRoute.loadHousehold\n• SettingsRoute.saveCalendar",
-      "x": 710,
-      "y": 1280,
-      "width": 490,
-      "height": 216,
-      "color": "5"
-    },
-    {
-      "id": "file-45",
-      "type": "text",
-      "text": "**`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`**\n\n5 pipeline(s)\n\n• validate_household_calendar_time_zone\n• sync_item_expiry_fact\n• append_item_expiry_fact",
-      "x": 2330,
-      "y": 484,
-      "width": 490,
-      "height": 244,
-      "color": "3"
-    },
-    {
-      "id": "file-46",
-      "type": "text",
-      "text": "**`apps/mobile/lib/recipes.ts`**\n\n1 pipeline(s)\n\n• getMobileRecipesClient",
-      "x": 710,
-      "y": 1536,
-      "width": 490,
-      "height": 188,
-      "color": "5"
-    },
-    {
-      "id": "file-47",
-      "type": "text",
-      "text": "**`packages/api-client/src/recipes.ts`**\n\n4 pipeline(s)\n\n• SackerlRecipesClient.today\n• SackerlRecipesClient.listSuggestions\n• scoreRecipeAgainstStock\n• SackerlRecipesClient.getSuggestion\n• recipeStockItemIsEligibleForScoring",
-      "x": 1790,
-      "y": 708,
-      "width": 490,
-      "height": 300,
-      "color": "6"
-    },
-    {
-      "id": "file-48",
-      "type": "text",
-      "text": "**`apps/mobile/app/(tabs)/index.tsx`**\n\n3 pipeline(s)\n\n• HomeRoute.loadDashboardHero\n• HomeRoute.refreshPendingReviews\n• loadStorageCards\n• mapExpiringItem\n• HomeRoute.resumeReceiptReview\n• HomeRoute.loadMorePendingReviews",
-      "x": 710,
-      "y": 1764,
-      "width": 490,
-      "height": 328,
-      "color": "5"
-    },
-    {
-      "id": "file-49",
-      "type": "text",
-      "text": "**`packages/api-client/src/items.ts`**\n\n7 pipeline(s)\n\n• SackerlItemsClient.listItems\n• SackerlItemsClient.listZones\n• SackerlItemsClient.createItem\n• SackerlItemsClient.createItemRows\n• SackerlItemsClient.clearItemExpiry\n• SackerlItemsClient.updateItem\n• SackerlItemsClient.deleteItem\n• SackerlItemsClient.confirmItemExpiry\n• SackerlItemsClient.getActiveItemExpiryFact",
-      "x": 1790,
-      "y": 1048,
-      "width": 490,
-      "height": 412,
-      "color": "6"
-    },
-    {
-      "id": "file-50",
-      "type": "text",
-      "text": "**`apps/mobile/app/(tabs)/stock.tsx`**\n\n3 pipeline(s)\n\n• LocationRow\n• StockRoute.handleSaveItem\n• StockRoute.removeSelectedItem",
-      "x": 710,
-      "y": 2132,
-      "width": 490,
-      "height": 244,
-      "color": "5"
-    },
-    {
-      "id": "file-51",
-      "type": "text",
-      "text": "**`apps/mobile/app/(tabs)/expiring.tsx`**\n\n3 pipeline(s)\n\n• ExpiringRow\n• ExpiringRoute.removeItem\n• ExpiringRoute.loadExpiringItems\n• loadAllExpiringItems\n• ExpiringRoute.groupedItems\n• ExpiringRoute.snoozeItem",
-      "x": 710,
-      "y": 2416,
-      "width": 490,
-      "height": 328,
-      "color": "5"
-    },
-    {
-      "id": "file-52",
-      "type": "text",
-      "text": "**`apps/mobile/lib/expiry-provenance.ts`**\n\n1 pipeline(s)\n\n• expiryProvenanceSpoken\n• isEstimatedExpiry\n• expiryProvenanceKind",
-      "x": 710,
-      "y": 2784,
-      "width": 490,
-      "height": 244,
-      "color": "5"
-    },
-    {
-      "id": "heading-UI",
-      "type": "text",
-      "text": "## UI",
-      "x": 2870,
-      "y": -130,
-      "width": 490,
-      "height": 90,
-      "color": "2"
-    },
-    {
-      "id": "file-54",
-      "type": "text",
-      "text": "**`packages/ui/src/provenance.native.tsx`**\n\n1 pipeline(s)\n\n• ProvenanceBadge",
-      "x": 2870,
-      "y": 0,
-      "width": 490,
-      "height": 188,
-      "color": "2"
-    },
-    {
-      "id": "file-55",
-      "type": "text",
-      "text": "**`packages/ui/src/provenance.tsx`**\n\n1 pipeline(s)\n\n• ProvenanceBadge",
-      "x": 2870,
-      "y": 228,
-      "width": 490,
-      "height": 188,
-      "color": "2"
-    },
-    {
-      "id": "file-56",
-      "type": "text",
-      "text": "**`packages/ui/src/provenance-data.ts`**\n\n1 pipeline(s)\n\n• resolveProvenanceLabel",
-      "x": 2870,
-      "y": 456,
-      "width": 490,
-      "height": 188,
-      "color": "2"
-    },
-    {
-      "id": "file-57",
-      "type": "text",
-      "text": "**`apps/mobile/app/(tabs)/scan.tsx`**\n\n2 pipeline(s)\n\n• ScanRoute.handleCapture\n• ScanRoute.createUploadedReceipt\n• receiptMockUrl\n• ScanRoute.handleImport\n• ScanRoute.handleLoadSample",
-      "x": 710,
-      "y": 3068,
-      "width": 490,
-      "height": 300,
-      "color": "5"
-    },
-    {
-      "id": "file-58",
-      "type": "text",
-      "text": "**`packages/api-client/src/receipts.ts`**\n\n7 pipeline(s)\n\n• SackerlReceiptsClient.createReceipt\n• SackerlReceiptsClient.listReceipts\n• SackerlReceiptsClient.getReceiptReview\n• SackerlReceiptsClient.promoteReceiptParse\n• SackerlReceiptsClient.markReceiptParseFailed\n• SackerlReceiptsClient.saveReceiptReview\n• SackerlReceiptsClient.listUnplacedReceiptReviews\n• SackerlReceiptsClient.finalizeReceiptPlacement\n• SackerlReceiptsClient.getReceiptPlacement",
-      "x": 1790,
-      "y": 1500,
-      "width": 490,
-      "height": 440,
-      "color": "6"
-    },
-    {
-      "id": "file-59",
-      "type": "text",
-      "text": "**`apps/mobile/app/receipt-review/[id].tsx`**\n\n5 pipeline(s)\n\n• ReceiptReviewRoute.loadReview\n• ReceiptReviewRoute.updateLine\n• ReceiptReviewRoute.handleSaveReview\n• ReceiptReviewRoute.handleContinueToPlacement",
-      "x": 710,
-      "y": 3408,
-      "width": 490,
-      "height": 272,
-      "color": "5"
-    },
-    {
-      "id": "file-60",
-      "type": "text",
-      "text": "**`apps/web/app/receipts/route.ts`**\n\n1 pipeline(s)\n\n• POST",
-      "x": 1250,
-      "y": 484,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-61",
-      "type": "text",
-      "text": "**`apps/mobile/lib/sample-receipt.ts`**\n\n1 pipeline(s)\n\n• createSampleReceiptAttempt\n• loadSampleReceipt",
-      "x": 710,
-      "y": 3720,
-      "width": 490,
-      "height": 216,
-      "color": "5"
-    },
-    {
-      "id": "file-62",
-      "type": "text",
-      "text": "**`supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql`**\n\n5 pipeline(s)\n\n• promote_receipt_parse\n• save_receipt_review\n• list_unplaced_receipt_reviews\n• get_receipt_placement",
-      "x": 2330,
-      "y": 768,
-      "width": 490,
-      "height": 272,
-      "color": "3"
-    },
-    {
-      "id": "file-63",
-      "type": "text",
-      "text": "**`supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql`**\n\n2 pipeline(s)\n\n• promote_receipt_parse_before_311",
-      "x": 2330,
-      "y": 1080,
-      "width": 490,
-      "height": 188,
-      "color": "3"
-    },
-    {
-      "id": "file-64",
-      "type": "text",
-      "text": "**`apps/web/app/receipts/[id]/parse/route.ts`**\n\n1 pipeline(s)\n\n• POST",
-      "x": 1250,
-      "y": 712,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-65",
-      "type": "text",
-      "text": "**`apps/web/lib/receipt-parsing.ts`**\n\n1 pipeline(s)\n\n• runReceiptParseJob\n• resolveReceiptTextProvider\n• markReceiptFailed",
-      "x": 1250,
-      "y": 940,
-      "width": 490,
-      "height": 244,
-      "color": "4"
-    },
-    {
-      "id": "file-66",
-      "type": "text",
-      "text": "**`packages/api-client/src/receipt-parsing.ts`**\n\n1 pipeline(s)\n\n• parseReceiptText",
-      "x": 1790,
-      "y": 1980,
-      "width": 490,
-      "height": 188,
-      "color": "6"
-    },
-    {
-      "id": "file-67",
-      "type": "text",
-      "text": "**`apps/mobile/lib/receipt-review.ts`**\n\n1 pipeline(s)\n\n• createReceiptReviewDraft\n• validateReceiptReviewDraft\n• buildSaveReceiptReviewInput",
-      "x": 710,
-      "y": 3976,
-      "width": 490,
-      "height": 244,
-      "color": "5"
-    },
-    {
-      "id": "file-68",
-      "type": "text",
-      "text": "**`supabase/migrations/20260930100000_sckrl_312_receipt_expiry.sql`**\n\n1 pipeline(s)\n\n• save_receipt_review_before_311",
-      "x": 2330,
-      "y": 1308,
-      "width": 490,
-      "height": 188,
-      "color": "3"
-    },
-    {
-      "id": "file-69",
-      "type": "text",
-      "text": "**`apps/web/app/receipts/[id]/items/route.ts`**\n\n1 pipeline(s)\n\n• PUT",
-      "x": 1250,
-      "y": 1224,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-70",
-      "type": "text",
-      "text": "**`apps/web/app/receipts/pending-placement/route.ts`**\n\n1 pipeline(s)\n\n• GET",
-      "x": 1250,
-      "y": 1452,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-71",
-      "type": "text",
-      "text": "**`apps/mobile/app/receipt-placement/[id].tsx`**\n\n2 pipeline(s)\n\n• ReceiptPlacementRoute.load\n• ReceiptPlacementRoute.submit\n• ReceiptPlacementRoute\n• ReceiptPlacementRoute.checkStatus\n• ReceiptPlacementRoute.loadCommitted",
-      "x": 710,
-      "y": 4260,
-      "width": 490,
-      "height": 300,
-      "color": "5"
-    },
-    {
-      "id": "file-72",
-      "type": "text",
-      "text": "**`apps/mobile/lib/receipt-placement.ts`**\n\n2 pipeline(s)\n\n• placementLinesFromReview\n• canSubmit\n• placementReducer\n• buildPlacementCommand",
-      "x": 710,
-      "y": 4600,
-      "width": 490,
-      "height": 272,
-      "color": "5"
-    },
-    {
-      "id": "file-73",
-      "type": "text",
-      "text": "**`supabase/migrations/20261102225020_sckrl_912_placement_error_codes.sql`**\n\n2 pipeline(s)\n\n• finalize_receipt_placement",
-      "x": 2330,
-      "y": 1536,
-      "width": 490,
-      "height": 188,
-      "color": "3"
-    },
-    {
-      "id": "file-74",
-      "type": "text",
-      "text": "**`apps/web/app/receipts/[id]/placement/route.ts`**\n\n1 pipeline(s)\n\n• POST",
-      "x": 1250,
-      "y": 1680,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-75",
-      "type": "text",
-      "text": "**`apps/mobile/app/add-item.tsx`**\n\n1 pipeline(s)\n\n• AddItemRoute.loadZones\n• AddItemRoute.validateForm\n• AddItemRoute.handleSubmit",
-      "x": 710,
-      "y": 4912,
-      "width": 490,
-      "height": 244,
-      "color": "5"
-    },
-    {
-      "id": "file-76",
-      "type": "text",
-      "text": "**`apps/mobile/lib/add-item-form.ts`**\n\n2 pipeline(s)\n\n• buildAddExpiryDeclaration\n• buildEditItemMutation",
-      "x": 710,
-      "y": 5196,
-      "width": 490,
-      "height": 216,
-      "color": "5"
-    },
-    {
-      "id": "file-77",
-      "type": "text",
-      "text": "**`apps/web/app/items/route.ts`**\n\n2 pipeline(s)\n\n• POST\n• GET",
-      "x": 1250,
-      "y": 1908,
-      "width": 490,
-      "height": 216,
-      "color": "4"
-    },
-    {
-      "id": "file-78",
-      "type": "text",
-      "text": "**`apps/web/app/items/[id]/route.ts`**\n\n2 pipeline(s)\n\n• PATCH\n• DELETE",
-      "x": 1250,
-      "y": 2164,
-      "width": 490,
-      "height": 216,
-      "color": "4"
-    },
-    {
-      "id": "file-79",
-      "type": "text",
-      "text": "**`apps/mobile/app/suggestions.tsx`**\n\n1 pipeline(s)\n\n• SuggestionsRoute.loadSuggestions",
-      "x": 710,
-      "y": 5452,
-      "width": 490,
-      "height": 188,
-      "color": "5"
-    },
-    {
-      "id": "file-80",
-      "type": "text",
-      "text": "**`apps/web/app/suggestions/route.ts`**\n\n1 pipeline(s)\n\n• GET",
-      "x": 1250,
-      "y": 2420,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-81",
-      "type": "text",
-      "text": "**`apps/mobile/app/recipe/[id].tsx`**\n\n3 pipeline(s)\n\n• RecipeDetailRoute.loadRecipeDetail\n• matchedItemIds\n• RecipeDetailRoute.handleCookedIt\n• RecipeDetailRoute.handleAddMissingToShoppingList",
-      "x": 710,
-      "y": 5680,
-      "width": 490,
-      "height": 300,
-      "color": "5"
-    },
-    {
-      "id": "file-82",
-      "type": "text",
-      "text": "**`apps/mobile/app/shopping-list.tsx`**\n\n1 pipeline(s)\n\n• ShoppingListRoute.loadShoppingList\n• ShoppingListRoute.handleToggleItem\n• ShoppingListRoute.handleAddManual\n• ShoppingListRoute.handleAddSuggestion",
-      "x": 710,
-      "y": 6020,
-      "width": 490,
-      "height": 272,
-      "color": "5"
-    },
-    {
-      "id": "file-83",
-      "type": "text",
-      "text": "**`packages/api-client/src/shopping-list.ts`**\n\n2 pipeline(s)\n\n• SackerlShoppingListClient.listItems\n• SackerlShoppingListClient.createItem\n• SackerlShoppingListClient.listSuggestions\n• SackerlShoppingListClient.updateItem\n• SackerlShoppingListClient.deleteItem\n• SackerlShoppingListClient.createItemsBatch\n• SackerlShoppingListClient.createItemRows\n• SackerlShoppingListClient.filterExistingRecipeRows\n• recipeDedupeKey",
-      "x": 1790,
-      "y": 2208,
-      "width": 490,
-      "height": 440,
-      "color": "6"
-    },
-    {
-      "id": "file-84",
-      "type": "text",
-      "text": "**`apps/web/app/shopping-list/route.ts`**\n\n1 pipeline(s)\n\n• POST",
-      "x": 1250,
-      "y": 2648,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-85",
-      "type": "text",
-      "text": "**`apps/web/app/shopping-list/[id]/route.ts`**\n\n1 pipeline(s)\n\n• PATCH",
-      "x": 1250,
-      "y": 2876,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    },
-    {
-      "id": "file-86",
-      "type": "text",
-      "text": "**`apps/web/app/shopping-list/batch/route.ts`**\n\n1 pipeline(s)\n\n• POST",
-      "x": 1250,
-      "y": 3104,
-      "width": 490,
-      "height": 188,
-      "color": "4"
-    }
-  ],
-  "edges": [
-    {
-      "id": "authenticate--file-30",
-      "fromNode": "authenticate",
-      "toNode": "file-30",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "authenticate--file-31",
-      "fromNode": "authenticate",
-      "toNode": "file-31",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "authenticate--file-32",
-      "fromNode": "authenticate",
-      "toNode": "file-32",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "authenticate--file-34",
-      "fromNode": "authenticate",
-      "toNode": "file-34",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "6"
-    },
-    {
-      "id": "authenticate--file-35",
-      "fromNode": "authenticate",
-      "toNode": "file-35",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "ensure-household--file-37",
-      "fromNode": "ensure-household",
-      "toNode": "file-37",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "ensure-household--file-38",
-      "fromNode": "ensure-household",
-      "toNode": "file-38",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "ensure-household--file-39",
-      "fromNode": "ensure-household",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "configure-zones--file-39",
-      "fromNode": "configure-zones",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "set-calendar--file-39",
-      "fromNode": "set-calendar",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-home--file-39",
-      "fromNode": "load-home",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "capture-receipt--file-39",
-      "fromNode": "capture-receipt",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-sample--file-39",
-      "fromNode": "load-sample",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "add-item--file-39",
-      "fromNode": "add-item",
-      "toNode": "file-39",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "ensure-household--file-41",
-      "fromNode": "ensure-household",
-      "toNode": "file-41",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "configure-zones--file-41",
-      "fromNode": "configure-zones",
-      "toNode": "file-41",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "configure-zones--file-42",
-      "fromNode": "configure-zones",
-      "toNode": "file-42",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "configure-zones--file-43",
-      "fromNode": "configure-zones",
-      "toNode": "file-43",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "3"
-    },
-    {
-      "id": "set-calendar--file-44",
-      "fromNode": "set-calendar",
-      "toNode": "file-44",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "set-calendar--file-45",
-      "fromNode": "set-calendar",
-      "toNode": "file-45",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "place-receipt--file-45",
-      "fromNode": "place-receipt",
-      "toNode": "file-45",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "add-item--file-45",
-      "fromNode": "add-item",
-      "toNode": "file-45",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "track-expiry--file-45",
-      "fromNode": "track-expiry",
-      "toNode": "file-45",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "confirm-expiry--file-45",
-      "fromNode": "confirm-expiry",
-      "toNode": "file-45",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "set-calendar--file-46",
-      "fromNode": "set-calendar",
-      "toNode": "file-46",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "set-calendar--file-47",
-      "fromNode": "set-calendar",
-      "toNode": "file-47",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-home--file-47",
-      "fromNode": "load-home",
-      "toNode": "file-47",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "score-recipes--file-47",
-      "fromNode": "score-recipes",
-      "toNode": "file-47",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "cook-recipe--file-47",
-      "fromNode": "cook-recipe",
-      "toNode": "file-47",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-home--file-48",
-      "fromNode": "load-home",
-      "toNode": "file-48",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "label-expiry--file-48",
-      "fromNode": "label-expiry",
-      "toNode": "file-48",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "resume-review--file-48",
-      "fromNode": "resume-review",
-      "toNode": "file-48",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-home--file-49",
-      "fromNode": "load-home",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "add-item--file-49",
-      "fromNode": "add-item",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "edit-stock--file-49",
-      "fromNode": "edit-stock",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "remove-item--file-49",
-      "fromNode": "remove-item",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "track-expiry--file-49",
-      "fromNode": "track-expiry",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "confirm-expiry--file-49",
-      "fromNode": "confirm-expiry",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "cook-recipe--file-49",
-      "fromNode": "cook-recipe",
-      "toNode": "file-49",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "label-expiry--file-50",
-      "fromNode": "label-expiry",
-      "toNode": "file-50",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "edit-stock--file-50",
-      "fromNode": "edit-stock",
-      "toNode": "file-50",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "remove-item--file-50",
-      "fromNode": "remove-item",
-      "toNode": "file-50",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "label-expiry--file-51",
-      "fromNode": "label-expiry",
-      "toNode": "file-51",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "remove-item--file-51",
-      "fromNode": "remove-item",
-      "toNode": "file-51",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "track-expiry--file-51",
-      "fromNode": "track-expiry",
-      "toNode": "file-51",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "label-expiry--file-52",
-      "fromNode": "label-expiry",
-      "toNode": "file-52",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "label-expiry--file-54",
-      "fromNode": "label-expiry",
-      "toNode": "file-54",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "2"
-    },
-    {
-      "id": "label-expiry--file-55",
-      "fromNode": "label-expiry",
-      "toNode": "file-55",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "2"
-    },
-    {
-      "id": "label-expiry--file-56",
-      "fromNode": "label-expiry",
-      "toNode": "file-56",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "2"
-    },
-    {
-      "id": "capture-receipt--file-57",
-      "fromNode": "capture-receipt",
-      "toNode": "file-57",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-sample--file-57",
-      "fromNode": "load-sample",
-      "toNode": "file-57",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "capture-receipt--file-58",
-      "fromNode": "capture-receipt",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-sample--file-58",
-      "fromNode": "load-sample",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "parse-receipt--file-58",
-      "fromNode": "parse-receipt",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "review-receipt--file-58",
-      "fromNode": "review-receipt",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "resume-review--file-58",
-      "fromNode": "resume-review",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "place-receipt--file-58",
-      "fromNode": "place-receipt",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "recover-placement--file-58",
-      "fromNode": "recover-placement",
-      "toNode": "file-58",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "capture-receipt--file-59",
-      "fromNode": "capture-receipt",
-      "toNode": "file-59",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-sample--file-59",
-      "fromNode": "load-sample",
-      "toNode": "file-59",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "review-receipt--file-59",
-      "fromNode": "review-receipt",
-      "toNode": "file-59",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "resume-review--file-59",
-      "fromNode": "resume-review",
-      "toNode": "file-59",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "place-receipt--file-59",
-      "fromNode": "place-receipt",
-      "toNode": "file-59",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "capture-receipt--file-60",
-      "fromNode": "capture-receipt",
-      "toNode": "file-60",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "load-sample--file-61",
-      "fromNode": "load-sample",
-      "toNode": "file-61",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "load-sample--file-62",
-      "fromNode": "load-sample",
-      "toNode": "file-62",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "parse-receipt--file-62",
-      "fromNode": "parse-receipt",
-      "toNode": "file-62",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "review-receipt--file-62",
-      "fromNode": "review-receipt",
-      "toNode": "file-62",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "resume-review--file-62",
-      "fromNode": "resume-review",
-      "toNode": "file-62",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "recover-placement--file-62",
-      "fromNode": "recover-placement",
-      "toNode": "file-62",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "load-sample--file-63",
-      "fromNode": "load-sample",
-      "toNode": "file-63",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "parse-receipt--file-63",
-      "fromNode": "parse-receipt",
-      "toNode": "file-63",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "parse-receipt--file-64",
-      "fromNode": "parse-receipt",
-      "toNode": "file-64",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "parse-receipt--file-65",
-      "fromNode": "parse-receipt",
-      "toNode": "file-65",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "parse-receipt--file-66",
-      "fromNode": "parse-receipt",
-      "toNode": "file-66",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "6"
-    },
-    {
-      "id": "review-receipt--file-67",
-      "fromNode": "review-receipt",
-      "toNode": "file-67",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "review-receipt--file-68",
-      "fromNode": "review-receipt",
-      "toNode": "file-68",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "3"
-    },
-    {
-      "id": "review-receipt--file-69",
-      "fromNode": "review-receipt",
-      "toNode": "file-69",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "resume-review--file-70",
-      "fromNode": "resume-review",
-      "toNode": "file-70",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "place-receipt--file-71",
-      "fromNode": "place-receipt",
-      "toNode": "file-71",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "recover-placement--file-71",
-      "fromNode": "recover-placement",
-      "toNode": "file-71",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "place-receipt--file-72",
-      "fromNode": "place-receipt",
-      "toNode": "file-72",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "recover-placement--file-72",
-      "fromNode": "recover-placement",
-      "toNode": "file-72",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "place-receipt--file-73",
-      "fromNode": "place-receipt",
-      "toNode": "file-73",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "recover-placement--file-73",
-      "fromNode": "recover-placement",
-      "toNode": "file-73",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "place-receipt--file-74",
-      "fromNode": "place-receipt",
-      "toNode": "file-74",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "add-item--file-75",
-      "fromNode": "add-item",
-      "toNode": "file-75",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "add-item--file-76",
-      "fromNode": "add-item",
-      "toNode": "file-76",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "edit-stock--file-76",
-      "fromNode": "edit-stock",
-      "toNode": "file-76",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "add-item--file-77",
-      "fromNode": "add-item",
-      "toNode": "file-77",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "track-expiry--file-77",
-      "fromNode": "track-expiry",
-      "toNode": "file-77",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "edit-stock--file-78",
-      "fromNode": "edit-stock",
-      "toNode": "file-78",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "remove-item--file-78",
-      "fromNode": "remove-item",
-      "toNode": "file-78",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "score-recipes--file-79",
-      "fromNode": "score-recipes",
-      "toNode": "file-79",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "score-recipes--file-80",
-      "fromNode": "score-recipes",
-      "toNode": "file-80",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "score-recipes--file-81",
-      "fromNode": "score-recipes",
-      "toNode": "file-81",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "cook-recipe--file-81",
-      "fromNode": "cook-recipe",
-      "toNode": "file-81",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "add-missing-ingredients--file-81",
-      "fromNode": "add-missing-ingredients",
-      "toNode": "file-81",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "manage-shopping-list--file-82",
-      "fromNode": "manage-shopping-list",
-      "toNode": "file-82",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "5"
-    },
-    {
-      "id": "manage-shopping-list--file-83",
-      "fromNode": "manage-shopping-list",
-      "toNode": "file-83",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "add-missing-ingredients--file-83",
-      "fromNode": "add-missing-ingredients",
-      "toNode": "file-83",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "1"
-    },
-    {
-      "id": "manage-shopping-list--file-84",
-      "fromNode": "manage-shopping-list",
-      "toNode": "file-84",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "manage-shopping-list--file-85",
-      "fromNode": "manage-shopping-list",
-      "toNode": "file-85",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    },
-    {
-      "id": "add-missing-ingredients--file-86",
-      "fromNode": "add-missing-ingredients",
-      "toNode": "file-86",
-      "fromSide": "right",
-      "toSide": "left",
-      "color": "4"
-    }
-  ]
+	"nodes":[
+		{"id":"legend","type":"text","text":"### Layers\n\nColors identify where code runs. Red links point to other workflows.","x":-560,"y":490,"width":480,"height":150},
+		{"id":"layer-Mobile","type":"text","text":"Mobile","x":-560,"y":670,"width":480,"height":55,"color":"5"},
+		{"id":"layer-Web","type":"text","text":"Web","x":-560,"y":740,"width":480,"height":55,"color":"4"},
+		{"id":"layer-Client","type":"text","text":"Client","x":-560,"y":810,"width":480,"height":55,"color":"6"},
+		{"id":"layer-Postgres","type":"text","text":"Postgres","x":-560,"y":880,"width":480,"height":55,"color":"3"},
+		{"id":"layer-UI","type":"text","text":"UI","x":-560,"y":950,"width":480,"height":55,"color":"2"},
+		{"id":"title","type":"text","text":"## Sackerl · pipelines and source files\n\nEach line connects a pipeline to a file used in its steps. Open a pipeline for precise methods and branches.","x":-560,"y":0,"width":480,"height":260},
+		{"id":"authenticate","type":"file","file":"pipelines/authenticate.md","x":0,"y":0,"width":380,"height":220},
+		{"id":"ensure-household","type":"file","file":"pipelines/ensure-household.md","x":0,"y":265,"width":380,"height":220},
+		{"id":"configure-zones","type":"file","file":"pipelines/configure-zones.md","x":0,"y":530,"width":380,"height":220},
+		{"id":"set-calendar","type":"file","file":"pipelines/set-calendar.md","x":0,"y":795,"width":380,"height":220},
+		{"id":"load-home","type":"file","file":"pipelines/load-home.md","x":0,"y":1060,"width":380,"height":220},
+		{"id":"label-expiry","type":"file","file":"pipelines/label-expiry.md","x":0,"y":1325,"width":380,"height":220},
+		{"id":"capture-receipt","type":"file","file":"pipelines/capture-receipt.md","x":0,"y":1590,"width":380,"height":220},
+		{"id":"load-sample","type":"file","file":"pipelines/load-sample.md","x":0,"y":1855,"width":380,"height":220},
+		{"id":"parse-receipt","type":"file","file":"pipelines/parse-receipt.md","x":0,"y":2120,"width":380,"height":220},
+		{"id":"review-receipt","type":"file","file":"pipelines/review-receipt.md","x":0,"y":2385,"width":380,"height":220},
+		{"id":"resume-review","type":"file","file":"pipelines/resume-review.md","x":0,"y":2650,"width":380,"height":220},
+		{"id":"place-receipt","type":"file","file":"pipelines/place-receipt.md","x":0,"y":2915,"width":380,"height":220},
+		{"id":"recover-placement","type":"file","file":"pipelines/recover-placement.md","x":0,"y":3180,"width":380,"height":220},
+		{"id":"add-item","type":"file","file":"pipelines/add-item.md","x":0,"y":3445,"width":380,"height":220},
+		{"id":"edit-stock","type":"file","file":"pipelines/edit-stock.md","x":0,"y":3710,"width":380,"height":220},
+		{"id":"remove-item","type":"file","file":"pipelines/remove-item.md","x":0,"y":3975,"width":380,"height":220},
+		{"id":"track-expiry","type":"file","file":"pipelines/track-expiry.md","x":0,"y":4240,"width":380,"height":220},
+		{"id":"confirm-expiry","type":"file","file":"pipelines/confirm-expiry.md","x":0,"y":4505,"width":380,"height":220},
+		{"id":"score-recipes","type":"file","file":"pipelines/score-recipes.md","x":0,"y":4770,"width":380,"height":220},
+		{"id":"cook-recipe","type":"file","file":"pipelines/cook-recipe.md","x":0,"y":5035,"width":380,"height":220},
+		{"id":"manage-shopping-list","type":"file","file":"pipelines/manage-shopping-list.md","x":0,"y":5300,"width":380,"height":220},
+		{"id":"add-missing-ingredients","type":"file","file":"pipelines/add-missing-ingredients.md","x":0,"y":5565,"width":380,"height":220},
+		{"id":"heading-Mobile","type":"text","text":"## Mobile","x":710,"y":-130,"width":490,"height":90,"color":"5"},
+		{"id":"file-30","type":"text","text":"**`apps/mobile/app/_layout.tsx`**\n\n1 pipeline(s)\n\n• RootLayout","x":710,"y":0,"width":490,"height":188,"color":"5"},
+		{"id":"file-31","type":"text","text":"**`apps/mobile/lib/auth-session.tsx`**\n\n1 pipeline(s)\n\n• AuthSessionProvider\n• AuthRouteGate\n• AuthSessionProvider.value.signOut","x":710,"y":228,"width":490,"height":244,"color":"5"},
+		{"id":"file-32","type":"text","text":"**`apps/mobile/lib/auth.ts`**\n\n1 pipeline(s)\n\n• getMobileAuthClient\n• signInWithApple","x":710,"y":512,"width":490,"height":216,"color":"5"},
+		{"id":"heading-Client","type":"text","text":"## Client","x":1790,"y":-130,"width":490,"height":90,"color":"6"},
+		{"id":"file-34","type":"text","text":"**`packages/api-client/src/auth.ts`**\n\n1 pipeline(s)\n\n• SackerlAuthClient.getSession\n• SackerlAuthClient.signInWithEmail\n• SackerlAuthClient.signInWithAppleIdentityToken","x":1790,"y":0,"width":490,"height":244,"color":"6"},
+		{"id":"file-35","type":"text","text":"**`apps/mobile/app/auth.tsx`**\n\n1 pipeline(s)\n\n• AuthRoute.handleEmailSubmit","x":710,"y":768,"width":490,"height":188,"color":"5"},
+		{"id":"heading-Web","type":"text","text":"## Web","x":1250,"y":-130,"width":490,"height":90,"color":"4"},
+		{"id":"file-37","type":"text","text":"**`apps/web/app/household/route.ts`**\n\n1 pipeline(s)\n\n• GET\n• PATCH","x":1250,"y":0,"width":490,"height":216,"color":"4"},
+		{"id":"file-38","type":"text","text":"**`apps/web/lib/api-auth.ts`**\n\n1 pipeline(s)\n\n• getRequestAuthContext","x":1250,"y":256,"width":490,"height":188,"color":"4"},
+		{"id":"file-39","type":"text","text":"**`packages/api-client/src/profile.ts`**\n\n7 pipeline(s)\n\n• SackerlProfileClient.getHousehold\n• SackerlProfileClient.ensureHousehold\n• mapHouseholdForUser\n• SackerlProfileClient.updateHousehold\n• SackerlProfileClient.updateHouseholdZones\n• normaliseHouseholdZones\n• SackerlProfileClient.updateHouseholdCalendar\n• normaliseCalendarTimeZone","x":1790,"y":284,"width":490,"height":384,"color":"6"},
+		{"id":"heading-Postgres","type":"text","text":"## Postgres","x":2330,"y":-130,"width":490,"height":90,"color":"3"},
+		{"id":"file-41","type":"text","text":"**`supabase/migrations/20261216100000_f3_ensure_household.sql`**\n\n2 pipeline(s)\n\n• ensure_household","x":2330,"y":0,"width":490,"height":188,"color":"3"},
+		{"id":"file-42","type":"text","text":"**`apps/mobile/app/storage-zones.tsx`**\n\n1 pipeline(s)\n\n• StorageZonesRoute.toggleZone\n• StorageZonesRoute.handleSaveCustomZone\n• StorageZonesRoute.handleContinue","x":710,"y":996,"width":490,"height":244,"color":"5"},
+		{"id":"file-43","type":"text","text":"**`supabase/migrations/20260531203000_sckrl_201_item_data_model.sql`**\n\n1 pipeline(s)\n\n• sync_household_zones\n• zone_label_from_key","x":2330,"y":228,"width":490,"height":216,"color":"3"},
+		{"id":"file-44","type":"text","text":"**`apps/mobile/app/(tabs)/settings.tsx`**\n\n1 pipeline(s)\n\n• SettingsRoute.loadHousehold\n• SettingsRoute.saveCalendar","x":710,"y":1280,"width":490,"height":216,"color":"5"},
+		{"id":"file-45","type":"text","text":"**`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`**\n\n5 pipeline(s)\n\n• validate_household_calendar_time_zone\n• sync_item_expiry_fact\n• append_item_expiry_fact","x":2330,"y":484,"width":490,"height":244,"color":"3"},
+		{"id":"file-46","type":"text","text":"**`apps/mobile/lib/recipes.ts`**\n\n1 pipeline(s)\n\n• getMobileRecipesClient","x":710,"y":1536,"width":490,"height":188,"color":"5"},
+		{"id":"file-47","type":"text","text":"**`packages/api-client/src/recipes.ts`**\n\n4 pipeline(s)\n\n• SackerlRecipesClient.today\n• SackerlRecipesClient.listSuggestions\n• scoreRecipeAgainstStock\n• SackerlRecipesClient.getSuggestion\n• recipeStockItemIsEligibleForScoring","x":1790,"y":708,"width":490,"height":300,"color":"6"},
+		{"id":"file-48","type":"text","text":"**`apps/mobile/app/(tabs)/index.tsx`**\n\n3 pipeline(s)\n\n• HomeRoute.loadDashboardHero\n• HomeRoute.refreshPendingReviews\n• loadStorageCards\n• mapExpiringItem\n• HomeRoute.resumeReceiptReview\n• HomeRoute.loadMorePendingReviews","x":710,"y":1764,"width":490,"height":328,"color":"5"},
+		{"id":"file-49","type":"text","text":"**`packages/api-client/src/items.ts`**\n\n7 pipeline(s)\n\n• SackerlItemsClient.listItems\n• SackerlItemsClient.listZones\n• SackerlItemsClient.createItem\n• SackerlItemsClient.createItemRows\n• SackerlItemsClient.clearItemExpiry\n• SackerlItemsClient.updateItem\n• SackerlItemsClient.deleteItem\n• SackerlItemsClient.confirmItemExpiry\n• SackerlItemsClient.getActiveItemExpiryFact","x":1790,"y":1048,"width":490,"height":412,"color":"6"},
+		{"id":"file-50","type":"text","text":"**`apps/mobile/app/(tabs)/stock.tsx`**\n\n3 pipeline(s)\n\n• LocationRow\n• StockRoute.handleSaveItem\n• StockRoute.removeSelectedItem","x":710,"y":2132,"width":490,"height":244,"color":"5"},
+		{"id":"file-51","type":"text","text":"**`apps/mobile/app/(tabs)/expiring.tsx`**\n\n3 pipeline(s)\n\n• ExpiringRow\n• ExpiringRoute.removeItem\n• ExpiringRoute.loadExpiringItems\n• loadAllExpiringItems\n• ExpiringRoute.groupedItems\n• ExpiringRoute.snoozeItem","x":710,"y":2416,"width":490,"height":328,"color":"5"},
+		{"id":"file-52","type":"text","text":"**`apps/mobile/lib/expiry-provenance.ts`**\n\n1 pipeline(s)\n\n• expiryProvenanceSpoken\n• isEstimatedExpiry\n• expiryProvenanceKind","x":710,"y":2784,"width":490,"height":244,"color":"5"},
+		{"id":"heading-UI","type":"text","text":"## UI","x":2870,"y":-130,"width":490,"height":90,"color":"2"},
+		{"id":"file-54","type":"text","text":"**`packages/ui/src/provenance.native.tsx`**\n\n1 pipeline(s)\n\n• ProvenanceBadge","x":2870,"y":0,"width":490,"height":188,"color":"2"},
+		{"id":"file-55","type":"text","text":"**`packages/ui/src/provenance.tsx`**\n\n1 pipeline(s)\n\n• ProvenanceBadge","x":2870,"y":228,"width":490,"height":188,"color":"2"},
+		{"id":"file-56","type":"text","text":"**`packages/ui/src/provenance-data.ts`**\n\n1 pipeline(s)\n\n• resolveProvenanceLabel","x":2870,"y":456,"width":490,"height":188,"color":"2"},
+		{"id":"file-57","type":"text","text":"**`apps/mobile/app/(tabs)/scan.tsx`**\n\n2 pipeline(s)\n\n• ScanRoute.handleCapture\n• ScanRoute.createUploadedReceipt\n• receiptMockUrl\n• ScanRoute.handleImport\n• ScanRoute.handleLoadSample","x":710,"y":3068,"width":490,"height":300,"color":"5"},
+		{"id":"file-58","type":"text","text":"**`packages/api-client/src/receipts.ts`**\n\n7 pipeline(s)\n\n• SackerlReceiptsClient.createReceipt\n• SackerlReceiptsClient.listReceipts\n• SackerlReceiptsClient.getReceiptReview\n• SackerlReceiptsClient.promoteReceiptParse\n• SackerlReceiptsClient.markReceiptParseFailed\n• SackerlReceiptsClient.saveReceiptReview\n• SackerlReceiptsClient.listUnplacedReceiptReviews\n• SackerlReceiptsClient.finalizeReceiptPlacement\n• SackerlReceiptsClient.getReceiptPlacement","x":1790,"y":1500,"width":490,"height":440,"color":"6"},
+		{"id":"file-59","type":"text","text":"**`apps/mobile/app/receipt-review/[id].tsx`**\n\n5 pipeline(s)\n\n• ReceiptReviewRoute.loadReview\n• ReceiptReviewRoute.updateLine\n• ReceiptReviewRoute.handleSaveReview\n• ReceiptReviewRoute.handleContinueToPlacement","x":710,"y":3408,"width":490,"height":272,"color":"5"},
+		{"id":"file-60","type":"text","text":"**`apps/web/app/receipts/route.ts`**\n\n1 pipeline(s)\n\n• POST","x":1250,"y":484,"width":490,"height":188,"color":"4"},
+		{"id":"file-61","type":"text","text":"**`apps/mobile/lib/sample-receipt.ts`**\n\n1 pipeline(s)\n\n• createSampleReceiptAttempt\n• loadSampleReceipt","x":710,"y":3720,"width":490,"height":216,"color":"5"},
+		{"id":"file-62","type":"text","text":"**`supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql`**\n\n5 pipeline(s)\n\n• promote_receipt_parse\n• save_receipt_review\n• list_unplaced_receipt_reviews\n• get_receipt_placement","x":2330,"y":768,"width":490,"height":272,"color":"3"},
+		{"id":"file-63","type":"text","text":"**`supabase/migrations/20260911110000_sckrl_310_receipt_review_data.sql`**\n\n2 pipeline(s)\n\n• promote_receipt_parse_before_311","x":2330,"y":1080,"width":490,"height":188,"color":"3"},
+		{"id":"file-64","type":"text","text":"**`apps/web/app/receipts/[id]/parse/route.ts`**\n\n1 pipeline(s)\n\n• POST","x":1250,"y":712,"width":490,"height":188,"color":"4"},
+		{"id":"file-65","type":"text","text":"**`apps/web/lib/receipt-parsing.ts`**\n\n1 pipeline(s)\n\n• runReceiptParseJob\n• resolveReceiptTextProvider\n• markReceiptFailed","x":1250,"y":940,"width":490,"height":244,"color":"4"},
+		{"id":"file-66","type":"text","text":"**`packages/api-client/src/receipt-parsing.ts`**\n\n1 pipeline(s)\n\n• parseReceiptText","x":1790,"y":1980,"width":490,"height":188,"color":"6"},
+		{"id":"file-67","type":"text","text":"**`apps/mobile/lib/receipt-review.ts`**\n\n1 pipeline(s)\n\n• createReceiptReviewDraft\n• validateReceiptReviewDraft\n• buildSaveReceiptReviewInput","x":710,"y":3976,"width":490,"height":244,"color":"5"},
+		{"id":"file-68","type":"text","text":"**`supabase/migrations/20260930100000_sckrl_312_receipt_expiry.sql`**\n\n1 pipeline(s)\n\n• save_receipt_review_before_311","x":2330,"y":1308,"width":490,"height":188,"color":"3"},
+		{"id":"file-69","type":"text","text":"**`apps/web/app/receipts/[id]/items/route.ts`**\n\n1 pipeline(s)\n\n• PUT","x":1250,"y":1224,"width":490,"height":188,"color":"4"},
+		{"id":"file-70","type":"text","text":"**`apps/web/app/receipts/pending-placement/route.ts`**\n\n1 pipeline(s)\n\n• GET","x":1250,"y":1452,"width":490,"height":188,"color":"4"},
+		{"id":"file-71","type":"text","text":"**`apps/mobile/app/receipt-placement/[id].tsx`**\n\n2 pipeline(s)\n\n• ReceiptPlacementRoute.load\n• ReceiptPlacementRoute.submit\n• ReceiptPlacementRoute\n• ReceiptPlacementRoute.checkStatus\n• ReceiptPlacementRoute.loadCommitted","x":710,"y":4260,"width":490,"height":300,"color":"5"},
+		{"id":"file-72","type":"text","text":"**`apps/mobile/lib/receipt-placement.ts`**\n\n2 pipeline(s)\n\n• placementLinesFromReview\n• canSubmit\n• placementReducer\n• buildPlacementCommand","x":710,"y":4600,"width":490,"height":272,"color":"5"},
+		{"id":"file-73","type":"text","text":"**`supabase/migrations/20261102225020_sckrl_912_placement_error_codes.sql`**\n\n2 pipeline(s)\n\n• finalize_receipt_placement","x":2330,"y":1536,"width":490,"height":188,"color":"3"},
+		{"id":"file-74","type":"text","text":"**`apps/web/app/receipts/[id]/placement/route.ts`**\n\n1 pipeline(s)\n\n• POST","x":1250,"y":1680,"width":490,"height":188,"color":"4"},
+		{"id":"file-75","type":"text","text":"**`apps/mobile/app/add-item.tsx`**\n\n1 pipeline(s)\n\n• AddItemRoute.loadZones\n• AddItemRoute.validateForm\n• AddItemRoute.handleSubmit","x":710,"y":4912,"width":490,"height":244,"color":"5"},
+		{"id":"file-76","type":"text","text":"**`apps/mobile/lib/add-item-form.ts`**\n\n2 pipeline(s)\n\n• buildAddExpiryDeclaration\n• buildEditItemMutation","x":710,"y":5196,"width":490,"height":216,"color":"5"},
+		{"id":"file-77","type":"text","text":"**`apps/web/app/items/route.ts`**\n\n2 pipeline(s)\n\n• POST\n• GET","x":1250,"y":1908,"width":490,"height":216,"color":"4"},
+		{"id":"file-78","type":"text","text":"**`apps/web/app/items/[id]/route.ts`**\n\n2 pipeline(s)\n\n• PATCH\n• DELETE","x":1250,"y":2164,"width":490,"height":216,"color":"4"},
+		{"id":"file-79","type":"text","text":"**`apps/mobile/app/suggestions.tsx`**\n\n1 pipeline(s)\n\n• SuggestionsRoute.loadSuggestions","x":710,"y":5452,"width":490,"height":188,"color":"5"},
+		{"id":"file-80","type":"text","text":"**`apps/web/app/suggestions/route.ts`**\n\n1 pipeline(s)\n\n• GET","x":1250,"y":2420,"width":490,"height":188,"color":"4"},
+		{"id":"file-81","type":"text","text":"**`apps/mobile/app/recipe/[id].tsx`**\n\n3 pipeline(s)\n\n• RecipeDetailRoute.loadRecipeDetail\n• matchedItemIds\n• RecipeDetailRoute.handleCookedIt\n• RecipeDetailRoute.handleAddMissingToShoppingList","x":710,"y":5680,"width":490,"height":300,"color":"5"},
+		{"id":"file-82","type":"text","text":"**`apps/mobile/app/shopping-list.tsx`**\n\n1 pipeline(s)\n\n• ShoppingListRoute.loadShoppingList\n• ShoppingListRoute.handleToggleItem\n• ShoppingListRoute.handleAddManual\n• ShoppingListRoute.handleAddSuggestion","x":710,"y":6020,"width":490,"height":272,"color":"5"},
+		{"id":"file-83","type":"text","text":"**`packages/api-client/src/shopping-list.ts`**\n\n2 pipeline(s)\n\n• SackerlShoppingListClient.listItems\n• SackerlShoppingListClient.createItem\n• SackerlShoppingListClient.listSuggestions\n• SackerlShoppingListClient.updateItem\n• SackerlShoppingListClient.deleteItem\n• SackerlShoppingListClient.createItemsBatch\n• SackerlShoppingListClient.createItemRows\n• SackerlShoppingListClient.filterExistingRecipeRows\n• recipeDedupeKey","x":1790,"y":2208,"width":490,"height":440,"color":"6"},
+		{"id":"file-84","type":"text","text":"**`apps/web/app/shopping-list/route.ts`**\n\n1 pipeline(s)\n\n• POST","x":1250,"y":2648,"width":490,"height":188,"color":"4"},
+		{"id":"file-85","type":"text","text":"**`apps/web/app/shopping-list/[id]/route.ts`**\n\n1 pipeline(s)\n\n• PATCH","x":1250,"y":2876,"width":490,"height":188,"color":"4"},
+		{"id":"file-86","type":"text","text":"**`apps/web/app/shopping-list/batch/route.ts`**\n\n1 pipeline(s)\n\n• POST","x":1250,"y":3104,"width":490,"height":188,"color":"4"}
+	],
+	"edges":[
+		{"id":"authenticate--file-30","fromNode":"authenticate","toNode":"file-30","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"authenticate--file-31","fromNode":"authenticate","toNode":"file-31","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"authenticate--file-32","fromNode":"authenticate","toNode":"file-32","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"authenticate--file-34","fromNode":"authenticate","toNode":"file-34","fromSide":"right","toSide":"left","color":"6"},
+		{"id":"authenticate--file-35","fromNode":"authenticate","toNode":"file-35","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"ensure-household--file-37","fromNode":"ensure-household","toNode":"file-37","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"ensure-household--file-38","fromNode":"ensure-household","toNode":"file-38","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"ensure-household--file-39","fromNode":"ensure-household","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"configure-zones--file-39","fromNode":"configure-zones","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"set-calendar--file-39","fromNode":"set-calendar","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-home--file-39","fromNode":"load-home","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"capture-receipt--file-39","fromNode":"capture-receipt","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-sample--file-39","fromNode":"load-sample","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"add-item--file-39","fromNode":"add-item","toNode":"file-39","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"ensure-household--file-41","fromNode":"ensure-household","toNode":"file-41","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"configure-zones--file-41","fromNode":"configure-zones","toNode":"file-41","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"configure-zones--file-42","fromNode":"configure-zones","toNode":"file-42","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"configure-zones--file-43","fromNode":"configure-zones","toNode":"file-43","fromSide":"right","toSide":"left","color":"3"},
+		{"id":"set-calendar--file-44","fromNode":"set-calendar","toNode":"file-44","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"set-calendar--file-45","fromNode":"set-calendar","toNode":"file-45","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"place-receipt--file-45","fromNode":"place-receipt","toNode":"file-45","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"add-item--file-45","fromNode":"add-item","toNode":"file-45","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"track-expiry--file-45","fromNode":"track-expiry","toNode":"file-45","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"confirm-expiry--file-45","fromNode":"confirm-expiry","toNode":"file-45","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"set-calendar--file-46","fromNode":"set-calendar","toNode":"file-46","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"set-calendar--file-47","fromNode":"set-calendar","toNode":"file-47","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-home--file-47","fromNode":"load-home","toNode":"file-47","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"score-recipes--file-47","fromNode":"score-recipes","toNode":"file-47","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"cook-recipe--file-47","fromNode":"cook-recipe","toNode":"file-47","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-home--file-48","fromNode":"load-home","toNode":"file-48","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"label-expiry--file-48","fromNode":"label-expiry","toNode":"file-48","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"resume-review--file-48","fromNode":"resume-review","toNode":"file-48","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-home--file-49","fromNode":"load-home","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"add-item--file-49","fromNode":"add-item","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"edit-stock--file-49","fromNode":"edit-stock","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"remove-item--file-49","fromNode":"remove-item","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"track-expiry--file-49","fromNode":"track-expiry","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"confirm-expiry--file-49","fromNode":"confirm-expiry","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"cook-recipe--file-49","fromNode":"cook-recipe","toNode":"file-49","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"label-expiry--file-50","fromNode":"label-expiry","toNode":"file-50","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"edit-stock--file-50","fromNode":"edit-stock","toNode":"file-50","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"remove-item--file-50","fromNode":"remove-item","toNode":"file-50","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"label-expiry--file-51","fromNode":"label-expiry","toNode":"file-51","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"remove-item--file-51","fromNode":"remove-item","toNode":"file-51","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"track-expiry--file-51","fromNode":"track-expiry","toNode":"file-51","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"label-expiry--file-52","fromNode":"label-expiry","toNode":"file-52","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"label-expiry--file-54","fromNode":"label-expiry","toNode":"file-54","fromSide":"right","toSide":"left","color":"2"},
+		{"id":"label-expiry--file-55","fromNode":"label-expiry","toNode":"file-55","fromSide":"right","toSide":"left","color":"2"},
+		{"id":"label-expiry--file-56","fromNode":"label-expiry","toNode":"file-56","fromSide":"right","toSide":"left","color":"2"},
+		{"id":"capture-receipt--file-57","fromNode":"capture-receipt","toNode":"file-57","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-sample--file-57","fromNode":"load-sample","toNode":"file-57","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"capture-receipt--file-58","fromNode":"capture-receipt","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-sample--file-58","fromNode":"load-sample","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"parse-receipt--file-58","fromNode":"parse-receipt","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"review-receipt--file-58","fromNode":"review-receipt","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"resume-review--file-58","fromNode":"resume-review","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"place-receipt--file-58","fromNode":"place-receipt","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"recover-placement--file-58","fromNode":"recover-placement","toNode":"file-58","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"capture-receipt--file-59","fromNode":"capture-receipt","toNode":"file-59","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-sample--file-59","fromNode":"load-sample","toNode":"file-59","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"review-receipt--file-59","fromNode":"review-receipt","toNode":"file-59","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"resume-review--file-59","fromNode":"resume-review","toNode":"file-59","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"place-receipt--file-59","fromNode":"place-receipt","toNode":"file-59","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"capture-receipt--file-60","fromNode":"capture-receipt","toNode":"file-60","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"load-sample--file-61","fromNode":"load-sample","toNode":"file-61","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"load-sample--file-62","fromNode":"load-sample","toNode":"file-62","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"parse-receipt--file-62","fromNode":"parse-receipt","toNode":"file-62","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"review-receipt--file-62","fromNode":"review-receipt","toNode":"file-62","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"resume-review--file-62","fromNode":"resume-review","toNode":"file-62","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"recover-placement--file-62","fromNode":"recover-placement","toNode":"file-62","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"load-sample--file-63","fromNode":"load-sample","toNode":"file-63","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"parse-receipt--file-63","fromNode":"parse-receipt","toNode":"file-63","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"parse-receipt--file-64","fromNode":"parse-receipt","toNode":"file-64","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"parse-receipt--file-65","fromNode":"parse-receipt","toNode":"file-65","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"parse-receipt--file-66","fromNode":"parse-receipt","toNode":"file-66","fromSide":"right","toSide":"left","color":"6"},
+		{"id":"review-receipt--file-67","fromNode":"review-receipt","toNode":"file-67","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"review-receipt--file-68","fromNode":"review-receipt","toNode":"file-68","fromSide":"right","toSide":"left","color":"3"},
+		{"id":"review-receipt--file-69","fromNode":"review-receipt","toNode":"file-69","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"resume-review--file-70","fromNode":"resume-review","toNode":"file-70","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"place-receipt--file-71","fromNode":"place-receipt","toNode":"file-71","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"recover-placement--file-71","fromNode":"recover-placement","toNode":"file-71","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"place-receipt--file-72","fromNode":"place-receipt","toNode":"file-72","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"recover-placement--file-72","fromNode":"recover-placement","toNode":"file-72","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"place-receipt--file-73","fromNode":"place-receipt","toNode":"file-73","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"recover-placement--file-73","fromNode":"recover-placement","toNode":"file-73","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"place-receipt--file-74","fromNode":"place-receipt","toNode":"file-74","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"add-item--file-75","fromNode":"add-item","toNode":"file-75","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"add-item--file-76","fromNode":"add-item","toNode":"file-76","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"edit-stock--file-76","fromNode":"edit-stock","toNode":"file-76","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"add-item--file-77","fromNode":"add-item","toNode":"file-77","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"track-expiry--file-77","fromNode":"track-expiry","toNode":"file-77","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"edit-stock--file-78","fromNode":"edit-stock","toNode":"file-78","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"remove-item--file-78","fromNode":"remove-item","toNode":"file-78","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"score-recipes--file-79","fromNode":"score-recipes","toNode":"file-79","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"score-recipes--file-80","fromNode":"score-recipes","toNode":"file-80","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"score-recipes--file-81","fromNode":"score-recipes","toNode":"file-81","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"cook-recipe--file-81","fromNode":"cook-recipe","toNode":"file-81","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"add-missing-ingredients--file-81","fromNode":"add-missing-ingredients","toNode":"file-81","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"manage-shopping-list--file-82","fromNode":"manage-shopping-list","toNode":"file-82","fromSide":"right","toSide":"left","color":"5"},
+		{"id":"manage-shopping-list--file-83","fromNode":"manage-shopping-list","toNode":"file-83","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"add-missing-ingredients--file-83","fromNode":"add-missing-ingredients","toNode":"file-83","fromSide":"right","toSide":"left","color":"1"},
+		{"id":"manage-shopping-list--file-84","fromNode":"manage-shopping-list","toNode":"file-84","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"manage-shopping-list--file-85","fromNode":"manage-shopping-list","toNode":"file-85","fromSide":"right","toSide":"left","color":"4"},
+		{"id":"add-missing-ingredients--file-86","fromNode":"add-missing-ingredients","toNode":"file-86","fromSide":"right","toSide":"left","color":"4"}
+	]
 }

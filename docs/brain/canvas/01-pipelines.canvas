@@ -1,432 +1,50 @@
 {
-  "nodes": [
-    {
-      "id": "start",
-      "type": "file",
-      "file": "SACKERL_BRAIN.md",
-      "x": -630,
-      "y": 0,
-      "width": 580,
-      "height": 1050
-    },
-    {
-      "id": "title-authenticate",
-      "type": "text",
-      "text": "### [[canvas/pipelines/authenticate.canvas|Sign in and restore a session]]\n\n[[pipelines/authenticate|Read notes]] · 10 steps",
-      "x": 0,
-      "y": 0,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "authenticate",
-      "type": "file",
-      "file": "canvas/pipelines/authenticate.canvas",
-      "x": 0,
-      "y": 155,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-ensure-household",
-      "type": "text",
-      "text": "### [[canvas/pipelines/ensure-household.canvas|Find or repair a household]]\n\n[[pipelines/ensure-household|Read notes]] · 8 steps",
-      "x": 575,
-      "y": 0,
-      "width": 535,
-      "height": 145,
-      "color": "4"
-    },
-    {
-      "id": "ensure-household",
-      "type": "file",
-      "file": "canvas/pipelines/ensure-household.canvas",
-      "x": 575,
-      "y": 155,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-configure-zones",
-      "type": "text",
-      "text": "### [[canvas/pipelines/configure-zones.canvas|Set up storage zones]]\n\n[[pipelines/configure-zones|Read notes]] · 9 steps",
-      "x": 1150,
-      "y": 0,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "configure-zones",
-      "type": "file",
-      "file": "canvas/pipelines/configure-zones.canvas",
-      "x": 1150,
-      "y": 155,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-set-calendar",
-      "type": "text",
-      "text": "### [[canvas/pipelines/set-calendar.canvas|Set the household calendar]]\n\n[[pipelines/set-calendar|Read notes]] · 8 steps",
-      "x": 1725,
-      "y": 0,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "set-calendar",
-      "type": "file",
-      "file": "canvas/pipelines/set-calendar.canvas",
-      "x": 1725,
-      "y": 155,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-load-home",
-      "type": "text",
-      "text": "### [[canvas/pipelines/load-home.canvas|Load Home and storage summaries]]\n\n[[pipelines/load-home|Read notes]] · 8 steps",
-      "x": 0,
-      "y": 630,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "load-home",
-      "type": "file",
-      "file": "canvas/pipelines/load-home.canvas",
-      "x": 0,
-      "y": 785,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-label-expiry",
-      "type": "text",
-      "text": "### [[canvas/pipelines/label-expiry.canvas|Display and announce expiry evidence]]\n\n[[pipelines/label-expiry|Read notes]] · 9 steps",
-      "x": 575,
-      "y": 630,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "label-expiry",
-      "type": "file",
-      "file": "canvas/pipelines/label-expiry.canvas",
-      "x": 575,
-      "y": 785,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-capture-receipt",
-      "type": "text",
-      "text": "### [[canvas/pipelines/capture-receipt.canvas|Capture a receipt]]\n\n[[pipelines/capture-receipt|Read notes]] · 8 steps",
-      "x": 1150,
-      "y": 630,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "capture-receipt",
-      "type": "file",
-      "file": "canvas/pipelines/capture-receipt.canvas",
-      "x": 1150,
-      "y": 785,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-load-sample",
-      "type": "text",
-      "text": "### [[canvas/pipelines/load-sample.canvas|Load the development sample receipt]]\n\n[[pipelines/load-sample|Read notes]] · 11 steps",
-      "x": 1725,
-      "y": 630,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "load-sample",
-      "type": "file",
-      "file": "canvas/pipelines/load-sample.canvas",
-      "x": 1725,
-      "y": 785,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-parse-receipt",
-      "type": "text",
-      "text": "### [[canvas/pipelines/parse-receipt.canvas|Parse a receipt]]\n\n[[pipelines/parse-receipt|Read notes]] · 9 steps",
-      "x": 0,
-      "y": 1260,
-      "width": 535,
-      "height": 145,
-      "color": "4"
-    },
-    {
-      "id": "parse-receipt",
-      "type": "file",
-      "file": "canvas/pipelines/parse-receipt.canvas",
-      "x": 0,
-      "y": 1415,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-review-receipt",
-      "type": "text",
-      "text": "### [[canvas/pipelines/review-receipt.canvas|Review and save a receipt]]\n\n[[pipelines/review-receipt|Read notes]] · 11 steps",
-      "x": 575,
-      "y": 1260,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "review-receipt",
-      "type": "file",
-      "file": "canvas/pipelines/review-receipt.canvas",
-      "x": 575,
-      "y": 1415,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-resume-review",
-      "type": "text",
-      "text": "### [[canvas/pipelines/resume-review.canvas|Resume a saved review from Home]]\n\n[[pipelines/resume-review|Read notes]] · 8 steps",
-      "x": 1150,
-      "y": 1260,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "resume-review",
-      "type": "file",
-      "file": "canvas/pipelines/resume-review.canvas",
-      "x": 1150,
-      "y": 1415,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-place-receipt",
-      "type": "text",
-      "text": "### [[canvas/pipelines/place-receipt.canvas|Place reviewed items into storage]]\n\n[[pipelines/place-receipt|Read notes]] · 12 steps",
-      "x": 1725,
-      "y": 1260,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "place-receipt",
-      "type": "file",
-      "file": "canvas/pipelines/place-receipt.canvas",
-      "x": 1725,
-      "y": 1415,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-recover-placement",
-      "type": "text",
-      "text": "### [[canvas/pipelines/recover-placement.canvas|Recover an uncertain placement]]\n\n[[pipelines/recover-placement|Read notes]] · 8 steps",
-      "x": 0,
-      "y": 1890,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "recover-placement",
-      "type": "file",
-      "file": "canvas/pipelines/recover-placement.canvas",
-      "x": 0,
-      "y": 2045,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-add-item",
-      "type": "text",
-      "text": "### [[canvas/pipelines/add-item.canvas|Add an item to stock]]\n\n[[pipelines/add-item|Read notes]] · 9 steps",
-      "x": 575,
-      "y": 1890,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "add-item",
-      "type": "file",
-      "file": "canvas/pipelines/add-item.canvas",
-      "x": 575,
-      "y": 2045,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-edit-stock",
-      "type": "text",
-      "text": "### [[canvas/pipelines/edit-stock.canvas|Edit a stock item]]\n\n[[pipelines/edit-stock|Read notes]] · 5 steps",
-      "x": 1150,
-      "y": 1890,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "edit-stock",
-      "type": "file",
-      "file": "canvas/pipelines/edit-stock.canvas",
-      "x": 1150,
-      "y": 2045,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-remove-item",
-      "type": "text",
-      "text": "### [[canvas/pipelines/remove-item.canvas|Remove an item from stock]]\n\n[[pipelines/remove-item|Read notes]] · 5 steps",
-      "x": 1725,
-      "y": 1890,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "remove-item",
-      "type": "file",
-      "file": "canvas/pipelines/remove-item.canvas",
-      "x": 1725,
-      "y": 2045,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-track-expiry",
-      "type": "text",
-      "text": "### [[canvas/pipelines/track-expiry.canvas|Track and snooze expiring items]]\n\n[[pipelines/track-expiry|Read notes]] · 8 steps",
-      "x": 0,
-      "y": 2520,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "track-expiry",
-      "type": "file",
-      "file": "canvas/pipelines/track-expiry.canvas",
-      "x": 0,
-      "y": 2675,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-confirm-expiry",
-      "type": "text",
-      "text": "### [[canvas/pipelines/confirm-expiry.canvas|Confirm an expiry date]]\n\n[[pipelines/confirm-expiry|Read notes]] · 5 steps",
-      "x": 575,
-      "y": 2520,
-      "width": 535,
-      "height": 145,
-      "color": "6"
-    },
-    {
-      "id": "confirm-expiry",
-      "type": "file",
-      "file": "canvas/pipelines/confirm-expiry.canvas",
-      "x": 575,
-      "y": 2675,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-score-recipes",
-      "type": "text",
-      "text": "### [[canvas/pipelines/score-recipes.canvas|Score recipes against household stock]]\n\n[[pipelines/score-recipes|Read notes]] · 8 steps",
-      "x": 1150,
-      "y": 2520,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "score-recipes",
-      "type": "file",
-      "file": "canvas/pipelines/score-recipes.canvas",
-      "x": 1150,
-      "y": 2675,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-cook-recipe",
-      "type": "text",
-      "text": "### [[canvas/pipelines/cook-recipe.canvas|Cook a suggested recipe]]\n\n[[pipelines/cook-recipe|Read notes]] · 6 steps",
-      "x": 1725,
-      "y": 2520,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "cook-recipe",
-      "type": "file",
-      "file": "canvas/pipelines/cook-recipe.canvas",
-      "x": 1725,
-      "y": 2675,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-manage-shopping-list",
-      "type": "text",
-      "text": "### [[canvas/pipelines/manage-shopping-list.canvas|Manage the shopping list]]\n\n[[pipelines/manage-shopping-list|Read notes]] · 11 steps",
-      "x": 0,
-      "y": 3150,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "manage-shopping-list",
-      "type": "file",
-      "file": "canvas/pipelines/manage-shopping-list.canvas",
-      "x": 0,
-      "y": 3305,
-      "width": 535,
-      "height": 420
-    },
-    {
-      "id": "title-add-missing-ingredients",
-      "type": "text",
-      "text": "### [[canvas/pipelines/add-missing-ingredients.canvas|Add missing ingredients]]\n\n[[pipelines/add-missing-ingredients|Read notes]] · 6 steps",
-      "x": 575,
-      "y": 3150,
-      "width": 535,
-      "height": 145,
-      "color": "5"
-    },
-    {
-      "id": "add-missing-ingredients",
-      "type": "file",
-      "file": "canvas/pipelines/add-missing-ingredients.canvas",
-      "x": 575,
-      "y": 3305,
-      "width": 535,
-      "height": 420
-    }
-  ],
-  "edges": []
+	"nodes":[
+		{"id":"start","type":"file","file":"SACKERL_BRAIN.md","x":-630,"y":0,"width":580,"height":1050},
+		{"id":"title-authenticate","type":"text","text":"### [[canvas/pipelines/authenticate.canvas|Sign in and restore a session]]\n\n[[pipelines/authenticate|Read notes]] · 10 steps","x":0,"y":0,"width":535,"height":145,"color":"5"},
+		{"id":"authenticate","type":"file","file":"canvas/pipelines/authenticate.canvas","x":0,"y":155,"width":535,"height":420},
+		{"id":"title-ensure-household","type":"text","text":"### [[canvas/pipelines/ensure-household.canvas|Find or repair a household]]\n\n[[pipelines/ensure-household|Read notes]] · 8 steps","x":575,"y":0,"width":535,"height":145,"color":"4"},
+		{"id":"ensure-household","type":"file","file":"canvas/pipelines/ensure-household.canvas","x":575,"y":155,"width":535,"height":420},
+		{"id":"title-configure-zones","type":"text","text":"### [[canvas/pipelines/configure-zones.canvas|Set up storage zones]]\n\n[[pipelines/configure-zones|Read notes]] · 9 steps","x":1150,"y":0,"width":535,"height":145,"color":"5"},
+		{"id":"configure-zones","type":"file","file":"canvas/pipelines/configure-zones.canvas","x":1150,"y":155,"width":535,"height":420},
+		{"id":"title-set-calendar","type":"text","text":"### [[canvas/pipelines/set-calendar.canvas|Set the household calendar]]\n\n[[pipelines/set-calendar|Read notes]] · 8 steps","x":1725,"y":0,"width":535,"height":145,"color":"5"},
+		{"id":"set-calendar","type":"file","file":"canvas/pipelines/set-calendar.canvas","x":1725,"y":155,"width":535,"height":420},
+		{"id":"title-load-home","type":"text","text":"### [[canvas/pipelines/load-home.canvas|Load Home and storage summaries]]\n\n[[pipelines/load-home|Read notes]] · 8 steps","x":0,"y":630,"width":535,"height":145,"color":"5"},
+		{"id":"load-home","type":"file","file":"canvas/pipelines/load-home.canvas","x":0,"y":785,"width":535,"height":420},
+		{"id":"title-label-expiry","type":"text","text":"### [[canvas/pipelines/label-expiry.canvas|Display and announce expiry evidence]]\n\n[[pipelines/label-expiry|Read notes]] · 9 steps","x":575,"y":630,"width":535,"height":145,"color":"5"},
+		{"id":"label-expiry","type":"file","file":"canvas/pipelines/label-expiry.canvas","x":575,"y":785,"width":535,"height":420},
+		{"id":"title-capture-receipt","type":"text","text":"### [[canvas/pipelines/capture-receipt.canvas|Capture a receipt]]\n\n[[pipelines/capture-receipt|Read notes]] · 8 steps","x":1150,"y":630,"width":535,"height":145,"color":"5"},
+		{"id":"capture-receipt","type":"file","file":"canvas/pipelines/capture-receipt.canvas","x":1150,"y":785,"width":535,"height":420},
+		{"id":"title-load-sample","type":"text","text":"### [[canvas/pipelines/load-sample.canvas|Load the development sample receipt]]\n\n[[pipelines/load-sample|Read notes]] · 11 steps","x":1725,"y":630,"width":535,"height":145,"color":"5"},
+		{"id":"load-sample","type":"file","file":"canvas/pipelines/load-sample.canvas","x":1725,"y":785,"width":535,"height":420},
+		{"id":"title-parse-receipt","type":"text","text":"### [[canvas/pipelines/parse-receipt.canvas|Parse a receipt]]\n\n[[pipelines/parse-receipt|Read notes]] · 9 steps","x":0,"y":1260,"width":535,"height":145,"color":"4"},
+		{"id":"parse-receipt","type":"file","file":"canvas/pipelines/parse-receipt.canvas","x":0,"y":1415,"width":535,"height":420},
+		{"id":"title-review-receipt","type":"text","text":"### [[canvas/pipelines/review-receipt.canvas|Review and save a receipt]]\n\n[[pipelines/review-receipt|Read notes]] · 11 steps","x":575,"y":1260,"width":535,"height":145,"color":"5"},
+		{"id":"review-receipt","type":"file","file":"canvas/pipelines/review-receipt.canvas","x":575,"y":1415,"width":535,"height":420},
+		{"id":"title-resume-review","type":"text","text":"### [[canvas/pipelines/resume-review.canvas|Resume a saved review from Home]]\n\n[[pipelines/resume-review|Read notes]] · 8 steps","x":1150,"y":1260,"width":535,"height":145,"color":"5"},
+		{"id":"resume-review","type":"file","file":"canvas/pipelines/resume-review.canvas","x":1150,"y":1415,"width":535,"height":420},
+		{"id":"title-place-receipt","type":"text","text":"### [[canvas/pipelines/place-receipt.canvas|Place reviewed items into storage]]\n\n[[pipelines/place-receipt|Read notes]] · 12 steps","x":1725,"y":1260,"width":535,"height":145,"color":"5"},
+		{"id":"place-receipt","type":"file","file":"canvas/pipelines/place-receipt.canvas","x":1725,"y":1415,"width":535,"height":420},
+		{"id":"title-recover-placement","type":"text","text":"### [[canvas/pipelines/recover-placement.canvas|Recover an uncertain placement]]\n\n[[pipelines/recover-placement|Read notes]] · 8 steps","x":0,"y":1890,"width":535,"height":145,"color":"5"},
+		{"id":"recover-placement","type":"file","file":"canvas/pipelines/recover-placement.canvas","x":0,"y":2045,"width":535,"height":420},
+		{"id":"title-add-item","type":"text","text":"### [[canvas/pipelines/add-item.canvas|Add an item to stock]]\n\n[[pipelines/add-item|Read notes]] · 9 steps","x":575,"y":1890,"width":535,"height":145,"color":"5"},
+		{"id":"add-item","type":"file","file":"canvas/pipelines/add-item.canvas","x":575,"y":2045,"width":535,"height":420},
+		{"id":"title-edit-stock","type":"text","text":"### [[canvas/pipelines/edit-stock.canvas|Edit a stock item]]\n\n[[pipelines/edit-stock|Read notes]] · 5 steps","x":1150,"y":1890,"width":535,"height":145,"color":"5"},
+		{"id":"edit-stock","type":"file","file":"canvas/pipelines/edit-stock.canvas","x":1150,"y":2045,"width":535,"height":420},
+		{"id":"title-remove-item","type":"text","text":"### [[canvas/pipelines/remove-item.canvas|Remove an item from stock]]\n\n[[pipelines/remove-item|Read notes]] · 5 steps","x":1725,"y":1890,"width":535,"height":145,"color":"5"},
+		{"id":"remove-item","type":"file","file":"canvas/pipelines/remove-item.canvas","x":1725,"y":2045,"width":535,"height":420},
+		{"id":"title-track-expiry","type":"text","text":"### [[canvas/pipelines/track-expiry.canvas|Track and snooze expiring items]]\n\n[[pipelines/track-expiry|Read notes]] · 8 steps","x":0,"y":2520,"width":535,"height":145,"color":"5"},
+		{"id":"track-expiry","type":"file","file":"canvas/pipelines/track-expiry.canvas","x":0,"y":2675,"width":535,"height":420},
+		{"id":"title-confirm-expiry","type":"text","text":"### [[canvas/pipelines/confirm-expiry.canvas|Confirm an expiry date]]\n\n[[pipelines/confirm-expiry|Read notes]] · 5 steps","x":575,"y":2520,"width":535,"height":145,"color":"6"},
+		{"id":"confirm-expiry","type":"file","file":"canvas/pipelines/confirm-expiry.canvas","x":575,"y":2675,"width":535,"height":420},
+		{"id":"title-score-recipes","type":"text","text":"### [[canvas/pipelines/score-recipes.canvas|Score recipes against household stock]]\n\n[[pipelines/score-recipes|Read notes]] · 8 steps","x":1150,"y":2520,"width":535,"height":145,"color":"5"},
+		{"id":"score-recipes","type":"file","file":"canvas/pipelines/score-recipes.canvas","x":1150,"y":2675,"width":535,"height":420},
+		{"id":"title-cook-recipe","type":"text","text":"### [[canvas/pipelines/cook-recipe.canvas|Cook a suggested recipe]]\n\n[[pipelines/cook-recipe|Read notes]] · 6 steps","x":1725,"y":2520,"width":535,"height":145,"color":"5"},
+		{"id":"cook-recipe","type":"file","file":"canvas/pipelines/cook-recipe.canvas","x":1725,"y":2675,"width":535,"height":420},
+		{"id":"title-manage-shopping-list","type":"text","text":"### [[canvas/pipelines/manage-shopping-list.canvas|Manage the shopping list]]\n\n[[pipelines/manage-shopping-list|Read notes]] · 11 steps","x":0,"y":3150,"width":535,"height":145,"color":"5"},
+		{"id":"manage-shopping-list","type":"file","file":"canvas/pipelines/manage-shopping-list.canvas","x":0,"y":3305,"width":535,"height":420},
+		{"id":"title-add-missing-ingredients","type":"text","text":"### [[canvas/pipelines/add-missing-ingredients.canvas|Add missing ingredients]]\n\n[[pipelines/add-missing-ingredients|Read notes]] · 6 steps","x":575,"y":3150,"width":535,"height":145,"color":"5"},
+		{"id":"add-missing-ingredients","type":"file","file":"canvas/pipelines/add-missing-ingredients.canvas","x":575,"y":3305,"width":535,"height":420}
+	],
+	"edges":[]
 }
