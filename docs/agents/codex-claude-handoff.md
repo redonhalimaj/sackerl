@@ -491,6 +491,18 @@ R2 follows ATK's per-workflow format and links methods back to numbered steps.
 (SHA-256 `ed1bb491…ccaa8`). The brain checks and 343 focused tests passed. Obsidian rendering
 remains unverified. Writers released for owner review. The product checkpoint is unchanged.
 
+### 2026-12-19 Owner decisions and SCKRL-952 owner pass
+
+2026-12-19 Europe/Vienna · Owner → Claude · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **SCKRL-952 owner pass:** the owner gave their okay to close it on 2026-12-19 ("you have my okay"). It was already merged into `dev` (`05e341d`). Obsidian rendering was not separately reported. State Done.
+- **933 B1/B3 resolved (read-only `gh` check):** queued runs `49821215425` and `49921776597` were cancelled. Runs `50399112295` (`eb7d511`) and `50494793772` (`9320952`) passed `checks` and `migrations-dev`. The dry run and apply both logged "Remote database is up to date", so F3 `20261216100000` is in the hosted history. B2 (environment protection) stays with the owner. B4 is folded into SCKRL-934.
+- **Household rename:** any member may rename the household, like a group chat. Membership is required, and only renaming is widened. This goes to SCKRL-935.
+- **Branches:** branches outside the program are dropped. `feature/ebon-parser` and `feature/household-category` were deleted locally along with their clean worktrees. Archive tags were kept. Merged local `ai/second_brain` and the `qa/SCKRL-932/933` branches were deleted. Remote branches are untouched.
+- **Release:** `dev` merges into `main` after Stage 1 completes.
+- **New ticket:** SCKRL-953 (placement-fault suite) was added to 1B.
+- **Next:** Claude claims SCKRL-934 (In Progress) on `fix/SCKRL-934-dependency-alerts`.
+
 ## Historical Stage 1 merge review
 
 Entries through the former provider preferences below are archival. Current replies go in [Exchange](#exchange).

@@ -2,16 +2,16 @@
 
 ## Current work checkpoint
 
-**Next up for Claude** · [SCKRL-934 — Triage dependency alerts against this branch](docs/product/delivery.md#sckrl-934)
-· Ready · Stage 1A · No active writer · Start in a fresh Claude session from local `dev`
+**Active** · [SCKRL-934 — Triage dependency alerts against this branch](docs/product/delivery.md#sckrl-934)
+· In Progress · Stage 1A · Writer: Claude Opus 5.5 (`claude-opus-5-5`), claimed 2026-12-19 from `dev` @ `9320952`
 
 | What you need to know | Latest |
 | --- | --- |
-| What landed | SCKRL-931, 932 and 933 accepted (Codex QA) and integrated into `dev`. The owner pushed `09e7934` to `origin/dev` on 2026-12-16. Its CI run `49921776597` timed out in the queue: checks were cancelled and migrations skipped. The runner `sackerl-macbook` was online again on 2026-12-18, so every later `dev` push runs checks and then applies migrations to hosted dev (see [933 B1](docs/qa/sckrl-933-ci-boundaries.md), and B3 for the dry run that hasn't been done yet). The relay tooling was committed and pushed with owner permission on 2026-12-18. |
-| What happens next | A new Claude session claims SCKRL-934, and Codex validates it. **Standing owner direction (2026-12-16):** Claude implements and records edge cases, Codex validates, a validated ticket is integrated into local `dev`, then Claude stops. The owner gets short progress notes and validates at Stage 1 completion. |
-| Your next check | Deferred to Stage 1 completion: regression and smoke suite you run yourself. |
-| Still open | Placement-fault suite setup, F3 decision, alert triage, real media and OCR, physical reminder tests and the pilot. |
-| Last handoff | [Claude → next session (933 closeout)](docs/agents/codex-claude-handoff.md#sckrl-933-closeout-claude-to-next-claude-session) · 2026-12-16 |
+| What landed | SCKRL-931, 932 and 933 accepted and integrated into `dev`. SCKRL-952 Done (owner pass 2026-12-19). **933 B1 and B3 resolved:** the stale queued runs were cancelled, and CI runs `50399112295` (`eb7d511`) and `50494793772` (`9320952`) passed checks and ran `migrations-dev`, which reported "Remote database is up to date", so F3 `20261216100000` is recorded in the hosted history. |
+| What happens next | Claude implements 934 on `fix/SCKRL-934-dependency-alerts` (including the 933 B4 Supabase CLI pin), then hands it to Codex. **Standing owner direction (2026-12-16):** Claude implements and records edge cases, Codex validates, a validated ticket is integrated into local `dev`, then Claude stops. The owner gets short progress notes and validates at Stage 1 completion. |
+| Your next check | Deferred to Stage 1 completion: regression and smoke suite you run yourself. Then `dev` merges into `main` (owner decision 2026-12-19). |
+| Still open | 933 B2 (`dev` environment protection, owner-only GitHub setting), F3 Council vote (folded into 935), matcher scope (SCKRL-921), placement-fault suite (SCKRL-953), real media and OCR, physical reminder tests and the pilot. |
+| Last handoff | [2026-12-19 owner decisions](docs/agents/codex-claude-handoff.md#2026-12-19-owner-decisions-and-sckrl-952-owner-pass) |
 
 [Roadmap](epic.md) · [Queue](#delivery-queue) · [Your review steps](docs/agents/codex-claude-handoff.md#owner-review) · [Start prompts](docs/agents/codex-claude-handoff.md#start-prompts) · [Open items](#open-items)
 
@@ -21,11 +21,11 @@ scheduling the next eligible task. It does not merge or publish anything.
 
 ## Engineering documentation
 
-Separate owner request on `ai/second_brain`. The product checkpoint and queue are unchanged.
+Separate owner request, merged into `dev` (`05e341d`). The product checkpoint and queue are unchanged.
 
 | Ticket | Task | State | Review |
 | --- | --- | --- | --- |
-| [SCKRL-952](docs/brain/README.md) | Second brain, pipeline canvases and method usage across workflows | QA | [Owner review · R2](docs/brain/handoffs/SCKRL-952/r2.md) |
+| [SCKRL-952](docs/brain/README.md) | Second brain, pipeline canvases and method usage across workflows | Done | [Owner pass · 2026-12-19](docs/agents/codex-claude-handoff.md#2026-12-19-owner-decisions-and-sckrl-952-owner-pass) |
 
 ## Delivery queue
 
@@ -41,7 +41,7 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 | [SCKRL-931](docs/product/delivery.md#sckrl-931) | Pin the Save & Savour baseline | Done | [Owner Pass · R2](docs/agents/codex-claude-handoff.md#sckrl-931-r2-owner-pass) |
 | [SCKRL-932](docs/product/delivery.md#sckrl-932) | Prove fresh Scan and placement on Expo 58 | Done | [Owner pass](docs/agents/codex-claude-handoff.md#sckrl-932-r2-owner-pass-and-standing-direction) |
 | [SCKRL-933](docs/product/delivery.md#sckrl-933) | Check CI and database deployment boundaries | Done | [Codex Pass · R3](docs/agents/codex-claude-handoff.md#sckrl-933-r3-codex-to-claude) |
-| [SCKRL-934](docs/product/delivery.md#sckrl-934) | Triage dependency alerts against this branch | Ready | — |
+| [SCKRL-934](docs/product/delivery.md#sckrl-934) | Triage dependency alerts against this branch | In Progress | — |
 | [SCKRL-935](docs/product/delivery.md#sckrl-935) | Settle household creation and isolation | Todo | — |
 | [SCKRL-936](docs/product/delivery.md#sckrl-936) | Verify the restyled shell | Todo | — |
 | [SCKRL-922](docs/product/delivery.md#sckrl-922) | Keep long sign-in emails readable | Todo | — |
@@ -68,6 +68,7 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 | [SCKRL-944](docs/product/delivery.md#sckrl-944) | Check hosted placement access | Todo | — |
 | [SCKRL-315](docs/product/delivery.md#sckrl-315) | Recover a lost save response | Todo | — |
 | [SCKRL-945](docs/product/delivery.md#sckrl-945) | Reconcile placed stock and review | Todo | — |
+| [SCKRL-953](docs/product/delivery.md#sckrl-953) | Repair the placement-fault suite on Expo 58 | Todo | — |
 
 ### 1C · Turn real receipts into stock
 
@@ -206,22 +207,27 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 >
 >    Disposable PG 126/126 and independent review SUPPORT. [Brief](docs/council/F3-household-membership.md)
 >    - **Still open:** the Council has not voted on the provisional answers in §6 of the brief.
->    - **Follow-up (nit):** `updateHousehold*` still filter on `owner_id`, so a non-owner member
->      gets 404 on rename.
+>    - **Rename (owner decision 2026-12-19):** any household member may rename the household, like
+>      a group chat; non-members never can. Today `updateHousehold*` filter on `owner_id`, so a
+>      non-owner member gets 404. Implement in SCKRL-935 (membership-scoped update policy and client).
+>      This widens only renaming, not other owner rights.
 >    - **Older installed app builds** keep the two-step path until they update.
 >
 > 2. **F4/F5 live evidence.** Maestro Flow 15 (fresh-user household) and Flow 55 (pending-review
 >    count) were pending on Expo 58 at this checkpoint. Both subsequently passed on Expo 58 in
 >    [SCKRL-932 R2 independent QA](docs/agents/codex-claude-handoff.md#sckrl-932-r2-codex-to-owner).
-> 3. **Unmerged branches (Codex recommendation: keep).** `feature/household-category` needs its
->    database category migration reviewed. `feature/ebon-parser` is a spike that needs an integration
->    contract and representative receipts.
+> 3. **Unmerged branches: dropped (owner direction 2026-12-19).** `feature/ebon-parser` and
+>    `feature/household-category` were not part of the program. Their worktrees and local branches
+>    were removed; tags `archive/feature/ebon-parser` (`78b4a1f`) and
+>    `archive/feature/household-category` (`3d25851`) keep them recoverable. Merged local branches
+>    `ai/second_brain`, `qa/SCKRL-932-expo58-flows` and `qa/SCKRL-933-ci-boundaries` were deleted.
 > 4. **SCKRL-921 matcher:** the real-receipt measurement was **NO-GO**. Excluding exact matches,
 >    precision is 74% and coverage 52%. It needs more receipts (including LIDL), or the owner
 >    accepts suggest-only or drops it.
-> 5. **Branch policy:** Design merged into `dev` at `5284345`. Any additional branch integration still needs owner direction.
+> 5. **Branch policy:** `dev` merges into `main` once Stage 1 completes (owner decision 2026-12-19).
 > 6. **Dependencies:** GitHub reports 151 Dependabot alerts on the default branch, 7 of them
->    critical. Triage is pending.
+>    critical. Those alerts scan `main`, which lacks the SCKRL-911 fixes; local `dev` audit on
+>    2026-12-19 shows 2 critical and 4 high, all build or dev tooling. Triage in progress under SCKRL-934.
 
 ## Session Handoff
 
@@ -231,7 +237,7 @@ conditional result. The Stage 1 integration on dev does not certify the full rea
 
 - **SCKRL-921 (2026-11-05):** the spike is merged into stage1 with a conditional GO. It is blocked on the owner's real receipts. To resume, see [the SCKRL-921 resume note](docs/agents/sckrl-921-resume-2026-11-05.md).
 
-Last updated: 2026-12-16
+Last updated: 2026-12-19
 
 ### Historical independent Stage 1 QA checkpoint — 2026-11-05
 
@@ -1582,6 +1588,7 @@ Use the [delivery queue](#delivery-queue) for scheduling. These earlier disposit
 | 2026-11-04 | [SCKRL-305](docs/council/SCKRL-305.md) placement screen merged into stage1 (68699b2) after independent QA AGREE and Chair AGREE. Maestro default suite 10/10 (`20261104132316-moao`) and fault suite 3/3. It switches Home to `listUnplacedReceiptReviews` (placed receipts no longer appear as pending) and adds flow 51 (same receipt resumes after restart). **Owner decision A:** remaining SCKRL-304/312 items accepted on unit and connected evidence plus the one-time [manual checklist](docs/qa/stage1-manual-checklist.md). **SCKRL-304, 312, 305 Done.** Follow-up SCKRL-924 (Stage 1 blocker): Scan shows 'Household not found' for a fresh user.                                   | Chair              |
 | 2026-11-04 | Owner direction: Codex/GPT takes the independent QA seat for Stage 1, using [codex-qa-handover-2026-11-04](docs/agents/codex-qa-handover-2026-11-04.md). Codex is QA only and writes no product code; its results go in `docs/qa/codex-stage1-qa-2026-11.md`. Claude sessions resume implementation afterwards. SCKRL-924 is in progress in Claude w2 (`fix/SCKRL-924-household-on-scan`, not merged).                                                                                                                                                                                                                                                                                          | Chair              |
 | 2026-11-05 | Independent Codex Stage 1 QA: **OBJECT** to dev merge; [report](docs/qa/codex-stage1-qa-2026-11.md). Fresh checks: 471 unit tests + 1 skipped, 82 dev API, Maestro default 10/10, fault 3/3 and forced direct replay 3/3; synthetic cleanup confirmed. Reproduced failed attempt persistence and stale placement-status copy. Known household-membership race documented; candidate 924 focused tests pass 38/38, native startup remains pending. Ten actual manual boxes remain unverified; historical Done/owner decision A preserved. QA-only council revisions and votes are recorded in the report; no product edits, migration, deployment or merge.                                      | Codex QA / Council |
+| 2026-12-19 | Owner decisions: any household member may rename the household (membership required; only renaming is widened), implemented in SCKRL-935. Branches outside the program are dropped (archive tags kept). `dev` merges into `main` after Stage 1 completes. SCKRL-952 owner pass. Placement-fault suite repair opened as SCKRL-953. |
 
 ## Open Decisions
 

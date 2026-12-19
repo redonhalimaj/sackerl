@@ -342,6 +342,16 @@ SS-14 · §7 · Scan, Stock · Related SCKRL-311
 - **Codex** — Test canonical result, unknown outcome recovery, one item per included line, zone races and rollback. Check that opt-in reads remain gated. Evidence — T02 and the placement portion of T01. Full T01 needs 909.
 - **Your check** — Open the same placement twice and count items. Excluded lines never appear.
 
+### SCKRL-953
+
+**Repair the placement-fault suite on Expo 58** · QA · Needs SCKRL-932
+
+Related SCKRL-942, SCKRL-943 · From the SCKRL-932 follow-up
+
+- **Claude** — `apps/mobile/e2e/placement-fault.config.yaml` chains 10 → 15 → 56 and stops at Flow 15's fresh-user precondition. Re-chain it so each run starts from a valid fresh-user state. Keep the fault gate (`EXPO_PUBLIC_APP_ENV=dev`, `drop-first-response`) dev-only.
+- **Codex** — Run the fault suite on a dev build on Expo 58 3/3 times. Confirm a dropped first response ends in exactly one placement. Evidence — Maestro run IDs.
+- **Your check** — None. Codex's run evidence is enough.
+
 ## 1C · Turn real receipts into stock
 
 ### SCKRL-946
