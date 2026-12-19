@@ -480,6 +480,16 @@ SS-12 · §6 · Scan · Related SCKRL-303, SCKRL-310
 - **Codex** — Verify deterministic parsing remains available for local development and tests. Confirm failed production capture never substitutes synthetic input. Deterministic normalization of real OCR remains allowed. Validate decimals, discounts, duplicates, unknown prices and atomic promotion. Evidence — Golden receipts.
 - **Your check** — Compare two identical milk lines and a discount to the receipt. No invented price or lost line.
 
+### SCKRL-954
+
+**Improve receipt category suggestions** · Backend · Needs SCKRL-921 spike, owner holdout receipts
+
+Owner direction 2026-12-19 · Related SCKRL-327, SCKRL-224, SCKRL-321, SCKRL-323
+
+- **Claude** — Fix the misses from the 921 real-receipt run (`receipt-aliases.ts`): the main noun decides (Kefirdrink → dairy), BILLA and HOFER prefixes and truncated words. Add an Open Food Facts brand-to-category list. It is ODbL, needs attribution, and the Council confirms licence use before shipping. Suggestions only: the user confirms every category. Learning from corrections stays with SCKRL-224.
+- **Codex** — Rerun the measurement on a fresh holdout of the owner's receipts, including LIDL, that was not used for tuning. Apply the 921 gates: precision ≥ 85%, coverage ≥ 45%, no auto-accept below 0.85. Evidence — Measurement report without private receipt text.
+- **Your check** — Scan a new receipt, read the suggested categories and correct one.
+
 ### SCKRL-328
 
 **Sort and place corrected groceries** · Frontend · Needs SCKRL-314, SCKRL-327, SCKRL-945, SCKRL-940, SCKRL-313
