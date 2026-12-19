@@ -14,7 +14,7 @@ TypeScript. [packages/ui/src/paper-bag.tsx](<../../../packages/ui/src/paper-bag.
 
 Calls / references: [[Methods - packages-ui-src-paper-bag-data#^s-63321eeaf2f2|resolvePaperBagItem]] (call), [[Methods - packages-ui-src-paper-bag#^s-ce73d5dbe886|svgId]] (call)
 
-Used by: [[Methods - apps-mobile-app-tabs-index#^s-12f015ec3ac2|HomeRoute]] (JSX), [[Methods - apps-mobile-app-onboarding#^s-d2d07d55606e|OnboardingRoute]] (JSX), [[Methods - apps-mobile-app-storage-zones#^s-367a47104308|StorageZonesRoute]] (JSX), [[Methods - apps-mobile-components-ScreenScaffold#^s-8e832f775763|ScreenScaffold]] (JSX), [[Methods - apps-web-app-design-paper-bag-page#^s-cc531ffa9be0|DesignPaperBagPage]] (JSX)
+Used by: [[Methods - apps-mobile-app-onboarding#^s-d2d07d55606e|OnboardingRoute]] (JSX), [[Methods - apps-mobile-app-storage-zones#^s-367a47104308|StorageZonesRoute]] (JSX), [[Methods - apps-mobile-components-ScreenScaffold#^s-8e832f775763|ScreenScaffold]] (JSX), [[Methods - apps-web-app-design-paper-bag-page#^s-cc531ffa9be0|DesignPaperBagPage]] (JSX)
 
 ## svgId
 

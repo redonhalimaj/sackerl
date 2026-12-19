@@ -15,6 +15,7 @@
 > - [docs/environment.md](docs/environment.md) - environment variable setup
 > - [docs/design](docs/design) - active design handoff pointers
 > - [docs/agents](docs/agents) - detailed agent role briefs
+> - [Second brain](docs/brain/README.md) - [pipeline gallery](docs/brain/canvas/01-pipelines.canvas), [workflows](docs/brain/SACKERL_BRAIN.md) and [reverse code map](docs/brain/Sackerl/CODEMAP.md)
 > - [Code map](docs/code-map/Sackerl%20Code%20Map.md) - Obsidian-friendly flows, methods, callers, and database relationships
 
 ## Quick Start
@@ -68,6 +69,9 @@ pnpm test
 pnpm format:check
 pnpm code:map
 pnpm code:map:check
+pnpm brain:map
+pnpm brain:check
+pnpm brain:trace finalizeReceiptPlacement
 
 pnpm typecheck:web
 pnpm typecheck:mobile

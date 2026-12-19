@@ -471,6 +471,26 @@ Writer released by Codex.
 
 Writer released by Claude.
 
+### SCKRL-952 R1 Codex to owner
+
+2026-12-18 Europe/Vienna · Separate engineering request on `ai/second_brain` · QA, owner review
+
+The SCKRL-933 closeout and SCKRL-934 product checkpoint remain unchanged. The owner requested
+a project second brain with canvases and method correlations. [R1 evidence and votes](../brain/handoffs/SCKRL-952/summary.md)
+cover the local candidate on `eb7d511` (SHA-256 `0d69da4d…1f4e2`). The brain check, formatting,
+targeted lint and 304 focused tests passed. Obsidian rendering remains unverified. Writer released
+for owner review. No product task was claimed, and no deployment or handoff dispatch was made.
+
+### SCKRL-952 R2 Codex to owner
+
+2026-12-18 Europe/Vienna · Separate engineering request on `ai/second_brain` · QA, owner review
+
+Open `docs/brain` as the vault and start with [the pipeline gallery](../brain/canvas/01-pipelines.canvas).
+R2 follows ATK's per-workflow format and links methods back to numbered steps.
+[Evidence and votes](../brain/handoffs/SCKRL-952/r2.md) cover the local candidate on `eb7d511`
+(SHA-256 `ed1bb491…ccaa8`). The brain checks and 343 focused tests passed. Obsidian rendering
+remains unverified. Writers released for owner review. The product checkpoint is unchanged.
+
 ## Historical Stage 1 merge review
 
 Entries through the former provider preferences below are archival. Current replies go in [Exchange](#exchange).

@@ -24,6 +24,8 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - packages-ui-src-paper-bag-native#^s-229d51596417|NativePaperBagItem]] (call)
 
+Test references: [packages/ui/src/primitives.test.ts](<../../../packages/ui/src/primitives.test.ts>), line 63
+
 ## resolvePaperBagItem
 
 TypeScript. [packages/ui/src/paper-bag-data.ts](<../../../packages/ui/src/paper-bag-data.ts>), line 91. ^s-63321eeaf2f2
@@ -31,3 +33,5 @@ TypeScript. [packages/ui/src/paper-bag-data.ts](<../../../packages/ui/src/paper-
 Calls / references: [[Methods - packages-ui-src-paper-bag-data#^s-7b7ae33dbf87|degreeFromTilt]] (call)
 
 Used by: [[Methods - packages-ui-src-paper-bag-native#^s-229d51596417|NativePaperBagItem]] (call), [[Methods - packages-ui-src-paper-bag#^s-49e3a864c2b1|PaperBag]] (call)
+
+Test references: [packages/ui/src/primitives.test.ts](<../../../packages/ui/src/primitives.test.ts>), line 57

@@ -65,7 +65,6 @@ Migration: [supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql](
 
 No value in this model asserts that food is safe. Mobile Add/Edit now declares expiry intent.
 Edit sends the rendered fact ID, including null for no prior fact, and preserves the draft on
-conflict. Unrelated edits omit expiry. The migration remains unapplied; this describes local code,
-not verified hosted behavior. Warning UI remains SCKRL-407.
+conflict. Unrelated edits omit expiry. Verify migration state separately. The [date label evidence](../brain/components/presentation/KNOWLEDGE.md) traces visual and spoken labels.
 
 Current behavior gap: snoozing changes the stored `expires_on` date itself, so the original date and the fact that the user snoozed it are not retained by this flow. SCKRL-406 now makes that visible in history rather than fixing it; SCKRL-408 owns separating snooze from expiry, and a snooze must never write an expiry fact. Removal is a soft update with `removed_on` and an optional `removal_reason`, and leaves provenance untouched. Follow [[Authentication and Household]], [[Receipt Pipeline]], [[API and Database]], [[Sackerl Code Map]], [[Method Index]], and [[Maintenance]].

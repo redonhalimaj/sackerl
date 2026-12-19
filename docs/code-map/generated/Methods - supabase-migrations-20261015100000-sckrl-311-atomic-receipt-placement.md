@@ -16,33 +16,17 @@ Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-dcf82caf18c2|mark_receipt_parse_failed]] (SQL call), [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-1202d8e191d7|promote_receipt_parse]] (SQL call), [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-940dc229ae6b|save_receipt_review]] (SQL call)
 
-## finalize_receipt_placement
-
-SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 337. ^s-db0885929524
-
-Calls / references: No resolved internal relationship.
-
-Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
-
 ## get_receipt_placement
 
 SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 603. ^s-eacfdd800780
 
 Calls / references: No resolved internal relationship.
 
-Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+Used by: [[Methods - packages-api-client-src-receipts#^s-3edc7e9b5a66|SackerlReceiptsClient.getReceiptPlacement]] (RPC)
 
 ## guard_acquisition_event_immutable
 
 SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 294. ^s-5a04149e6d92
-
-Calls / references: No resolved internal relationship.
-
-Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
-
-## guard_item_receipt_lineage
-
-SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 104. ^s-5de909f33a2a
 
 Calls / references: No resolved internal relationship.
 
@@ -86,13 +70,13 @@ SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_place
 
 Calls / references: No resolved internal relationship.
 
-Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+Used by: [[Methods - packages-api-client-src-receipts#^s-1c4109910df0|SackerlReceiptsClient.listUnplacedReceiptReviews]] (RPC)
 
 ## mark_receipt_parse_failed
 
 SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 260. ^s-dcf82caf18c2
 
-Calls / references: [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-f799984c9645|assert_receipt_unplaced]] (SQL call)
+Calls / references: [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-3dccb76c00f6|mark_receipt_parse_failed_before_311]] (SQL call), [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-f799984c9645|assert_receipt_unplaced]] (SQL call)
 
 Used by: [[Methods - packages-api-client-src-receipts#^s-dc907bbcc416|SackerlReceiptsClient.markReceiptParseFailed]] (RPC)
 
@@ -100,7 +84,7 @@ Used by: [[Methods - packages-api-client-src-receipts#^s-dc907bbcc416|SackerlRec
 
 SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 253. ^s-1202d8e191d7
 
-Calls / references: [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-f799984c9645|assert_receipt_unplaced]] (SQL call)
+Calls / references: [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-6875a8b9c220|promote_receipt_parse_before_311]] (SQL call), [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-f799984c9645|assert_receipt_unplaced]] (SQL call)
 
 Used by: [[Methods - packages-api-client-src-receipts#^s-81753287320b|SackerlReceiptsClient.promoteReceiptParse]] (RPC)
 
@@ -108,6 +92,6 @@ Used by: [[Methods - packages-api-client-src-receipts#^s-81753287320b|SackerlRec
 
 SQL function. [supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql](<../../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql>), line 246. ^s-940dc229ae6b
 
-Calls / references: [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-f799984c9645|assert_receipt_unplaced]] (SQL call)
+Calls / references: [[Methods - supabase-migrations-20260930100000-sckrl-312-receipt-expiry#^s-4b4b2261782d|save_receipt_review_before_311]] (SQL call), [[Methods - supabase-migrations-20261015100000-sckrl-311-atomic-receipt-placement#^s-f799984c9645|assert_receipt_unplaced]] (SQL call)
 
 Used by: [[Methods - packages-api-client-src-receipts#^s-b0c76619a982|SackerlReceiptsClient.saveReceiptReview]] (RPC)

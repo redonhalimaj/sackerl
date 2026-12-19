@@ -24,6 +24,8 @@ Calls / references: [[Methods - packages-api-client-src-receipt-placement#^s-4e0
 
 Used by: [[Methods - apps-web-app-receipts-id-placement-route#^s-7db3d1cc3650|POST]] (call)
 
+Test references: [apps/web/lib/receipt-placement-payload.test.ts](<../../../apps/web/lib/receipt-placement-payload.test.ts>), line 20
+
 ## readReceiptPlacementPageParams
 
 TypeScript. [apps/web/lib/receipt-placement-payload.ts](<../../../apps/web/lib/receipt-placement-payload.ts>), line 38. ^s-4e71dbefab14
@@ -31,6 +33,8 @@ TypeScript. [apps/web/lib/receipt-placement-payload.ts](<../../../apps/web/lib/r
 Calls / references: [[Methods - apps-web-lib-receipt-placement-payload#^s-1662fa1a4ef5|readPositiveQueryInteger]] (call), [[Methods - packages-api-client-src-receipt-placement#^s-794d0ba7cca3|ReceiptPlacementApiError.constructor]] (call)
 
 Used by: [[Methods - apps-web-app-receipts-pending-placement-route#^s-63e40950abd8|GET]] (call)
+
+Test references: [apps/web/lib/receipt-placement-payload.test.ts](<../../../apps/web/lib/receipt-placement-payload.test.ts>), line 62
 
 ## readReceiptPlacementStatusKey
 
@@ -47,3 +51,5 @@ TypeScript. [apps/web/lib/receipt-placement-payload.ts](<../../../apps/web/lib/r
 Calls / references: [[Methods - apps-web-lib-receipt-placement-payload#^s-f16e088c559e|readReceiptPlacementStatusKey]] (call), [[Methods - packages-api-client-src-receipt-placement#^s-794d0ba7cca3|ReceiptPlacementApiError.constructor]] (call)
 
 Used by: [[Methods - apps-web-app-receipts-id-placement-route#^s-6f2a2f157ce9|GET]] (call)
+
+Test references: [apps/web/lib/receipt-placement-payload.test.ts](<../../../apps/web/lib/receipt-placement-payload.test.ts>), line 59

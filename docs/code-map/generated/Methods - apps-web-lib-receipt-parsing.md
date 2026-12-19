@@ -48,6 +48,8 @@ Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|
 
 Used by: [[Methods - apps-web-app-receipts-id-parse-route#^s-6aa73fca7faa|POST]] (call)
 
+Test references: [apps/web/lib/receipt-parsing.test.ts](<../../../apps/web/lib/receipt-parsing.test.ts>), line 76
+
 ## resolveReceiptTextProvider
 
 TypeScript. [apps/web/lib/receipt-parsing.ts](<../../../apps/web/lib/receipt-parsing.ts>), line 146. ^s-0d6f0c5e738b
@@ -63,3 +65,5 @@ TypeScript. [apps/web/lib/receipt-parsing.ts](<../../../apps/web/lib/receipt-par
 Calls / references: [[Methods - apps-web-lib-receipt-parsing#^s-69c4f15aaa46|assertParsedItems]] (call), [[Methods - apps-web-lib-receipt-parsing#^s-61ffaa34136c|markReceiptFailed]] (call), [[Methods - apps-web-lib-receipt-parsing#^s-0d6f0c5e738b|resolveReceiptTextProvider]] (call), [[Methods - apps-web-lib-receipts#^s-a9102adb1a8c|getWebReceiptsClient]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-386c2f7035ca|parseReceiptText]] (call), [[Methods - packages-api-client-src-receipts#^s-760f3836446b|SackerlReceiptsClient.getReceipt]] (call), [[Methods - packages-api-client-src-receipts#^s-81753287320b|SackerlReceiptsClient.promoteReceiptParse]] (call)
 
 Used by: [[Methods - apps-web-app-receipts-id-parse-route#^s-6aa73fca7faa|POST]] (call)
+
+Test references: [apps/web/lib/receipt-parsing.test.ts](<../../../apps/web/lib/receipt-parsing.test.ts>), line 83

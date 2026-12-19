@@ -14,7 +14,7 @@ SQL function. [supabase/migrations/20260531203000_sckrl_201_item_data_model.sql]
 
 Calls / references: No resolved internal relationship.
 
-Used by: [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-e61d34f22abd|get_receipt_review]] (SQL call)
+Used by: [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-e61d34f22abd|get_receipt_review]] (SQL call), [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-3dccb76c00f6|mark_receipt_parse_failed_before_311]] (SQL call), [[Methods - supabase-migrations-20260911110000-sckrl-310-receipt-review-data#^s-6875a8b9c220|promote_receipt_parse_before_311]] (SQL call), [[Methods - supabase-migrations-20260930100000-sckrl-312-receipt-expiry#^s-4b4b2261782d|save_receipt_review_before_311]] (SQL call)
 
 ## is_household_owner
 

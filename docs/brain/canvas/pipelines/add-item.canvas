@@ -1,0 +1,530 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/add-item.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Add an item to stock\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Load writable household zones and select the requested or first valid zone**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-351f49afe038|AddItemRoute.loadZones]]\n\n`apps/mobile/app/add-item.tsx:237`",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Require a non-empty name, positive quantity, valid zone, and optional YYYY-MM-DD date**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-18f275cebce1|AddItemRoute.validateForm]]\n\n`apps/mobile/app/add-item.tsx:286`\n\n**Related steps**  Used by 3",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Ensure household context and choose confirmed typed date or declared estimate for blank date**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-35db5f40795f|AddItemRoute.handleSubmit]]\n\n`apps/mobile/app/add-item.tsx:329`\n\n**Related steps**  Uses 2, 4, 5, 6",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Ensure membership before creating the item.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-b1449ad2a4d9|SackerlProfileClient.ensureHousehold]]\n\n`packages/api-client/src/profile.ts:336`\n\n**Related steps**  Used by 3",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Mark an untouched estimate unconfirmed and a typed date user-confirmed.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-3cfdd0a59f0e|buildAddExpiryDeclaration]]\n\n`apps/mobile/lib/add-item-form.ts:73`\n\n**Related steps**  Used by 3",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Validate payload and insert item with expiry_declaration provenance**\n\nClient  ·  [[Sackerl/CODEMAP#^s-a827aac2e28e|SackerlItemsClient.createItem]]\n\n`packages/api-client/src/items.ts:1012`\n\n**Related steps**  Used by 3, 9 · Uses 7",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · Map the declaration to the database command field and insert the row.**\n\nClient  ·  [[Sackerl/CODEMAP#^s-ee571f763422|SackerlItemsClient.createItemRows]]\n\n`packages/api-client/src/items.ts:1285`\n\n**Related steps**  Used by 6",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "6"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · Record the declared expiry evidence and update active projections**\n\nPostgres  ·  [[Sackerl/CODEMAP#^s-437954bb1d64|sync_item_expiry_fact]]\n\n`supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql:309`",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "3"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**9 · Web alternative validates request and creates an item through the shared item client**\n\nWeb  ·  [[Sackerl/CODEMAP#^s-27f2e1242cf4|POST]]\n\n`apps/web/app/items/route.ts:45`\n\n**Related steps**  Uses 6",
+      "x": 0,
+      "y": 2800,
+      "width": 660,
+      "height": 307,
+      "color": "4"
+    },
+    {
+      "id": "track-expiry",
+      "type": "text",
+      "text": "### [[pipelines/track-expiry|Track and snooze expiring items]]\n\nSame method · steps 8\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "confirm-expiry",
+      "type": "text",
+      "text": "### [[pipelines/confirm-expiry|Confirm an expiry date]]\n\nSame method · steps 8\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 275,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "ensure-household",
+      "type": "text",
+      "text": "### [[pipelines/ensure-household|Find or repair a household]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 550,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "configure-zones",
+      "type": "text",
+      "text": "### [[pipelines/configure-zones|Set up storage zones]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 825,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "capture-receipt",
+      "type": "text",
+      "text": "### [[pipelines/capture-receipt|Capture a receipt]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 1100,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "load-sample",
+      "type": "text",
+      "text": "### [[pipelines/load-sample|Load the development sample receipt]]\n\nSame method · steps 4\n\n• `SackerlProfileClient.ensureHousehold`",
+      "x": 900,
+      "y": 1375,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "place-receipt",
+      "type": "text",
+      "text": "### [[pipelines/place-receipt|Place reviewed items into storage]]\n\nSame method · steps 8\n\n• `sync_item_expiry_fact`",
+      "x": 900,
+      "y": 1650,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "set-calendar",
+      "type": "text",
+      "text": "### [[pipelines/set-calendar|Set the household calendar]]\n\nSame file only · steps 4, 8\n\n• `packages/api-client/src/profile.ts`\n• `supabase/migrations/20260916100000_sckrl_406_expiry_provenance.sql`",
+      "x": 900,
+      "y": 1925,
+      "width": 500,
+      "height": 290,
+      "color": "1"
+    },
+    {
+      "id": "load-home",
+      "type": "text",
+      "text": "### [[pipelines/load-home|Load Home and storage summaries]]\n\nSame file only · steps 4, 6, 7\n\n• `packages/api-client/src/profile.ts`\n• `packages/api-client/src/items.ts`",
+      "x": 900,
+      "y": 2260,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "edit-stock",
+      "type": "text",
+      "text": "### [[pipelines/edit-stock|Edit a stock item]]\n\nSame file only · steps 5, 6, 7\n\n• `apps/mobile/lib/add-item-form.ts`\n• `packages/api-client/src/items.ts`",
+      "x": 900,
+      "y": 2565,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "remove-item",
+      "type": "text",
+      "text": "### [[pipelines/remove-item|Remove an item from stock]]\n\nSame file only · steps 6, 7\n\n• `packages/api-client/src/items.ts`",
+      "x": 900,
+      "y": 2870,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "cook-recipe",
+      "type": "text",
+      "text": "### [[pipelines/cook-recipe|Cook a suggested recipe]]\n\nSame file only · steps 6, 7\n\n• `packages/api-client/src/items.ts`",
+      "x": 900,
+      "y": 3145,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--s9",
+      "fromNode": "s8",
+      "toNode": "s9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--track-expiry",
+      "fromNode": "s8",
+      "toNode": "track-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s8--confirm-expiry",
+      "fromNode": "s8",
+      "toNode": "confirm-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--ensure-household",
+      "fromNode": "s4",
+      "toNode": "ensure-household",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--configure-zones",
+      "fromNode": "s4",
+      "toNode": "configure-zones",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--capture-receipt",
+      "fromNode": "s4",
+      "toNode": "capture-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--load-sample",
+      "fromNode": "s4",
+      "toNode": "load-sample",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s8--place-receipt",
+      "fromNode": "s8",
+      "toNode": "place-receipt",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s4--set-calendar",
+      "fromNode": "s4",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s8--set-calendar",
+      "fromNode": "s8",
+      "toNode": "set-calendar",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s4--load-home",
+      "fromNode": "s4",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--load-home",
+      "fromNode": "s6",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s7--load-home",
+      "fromNode": "s7",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s5--edit-stock",
+      "fromNode": "s5",
+      "toNode": "edit-stock",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--edit-stock",
+      "fromNode": "s6",
+      "toNode": "edit-stock",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s7--edit-stock",
+      "fromNode": "s7",
+      "toNode": "edit-stock",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--remove-item",
+      "fromNode": "s6",
+      "toNode": "remove-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s7--remove-item",
+      "fromNode": "s7",
+      "toNode": "remove-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s6--cook-recipe",
+      "fromNode": "s6",
+      "toNode": "cook-recipe",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s7--cook-recipe",
+      "fromNode": "s7",
+      "toNode": "cook-recipe",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}

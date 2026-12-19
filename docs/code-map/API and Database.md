@@ -42,8 +42,7 @@ The SCKRL-311 source adds authenticated `GET/POST /receipts/:id/placement` and
 `GET /receipts/pending-placement`. They use `finalize_receipt_placement`,
 `get_receipt_placement` and `list_unplaced_receipt_reviews` through the shared client.
 The command accepts assignments and revision/idempotency tokens only; the database reads all item
-and expiry values. New routes use `Cache-Control: no-store`. Current Home discovery stays on its
-existing contract until placement activation. See the [311 contract](../features/sckrl-311-atomic-receipt-placement.md).
+and expiry values. New routes use `Cache-Control: no-store`. Home uses the same unplaced-review listing RPC through the shared client. See the [311 contract](../features/sckrl-311-atomic-receipt-placement.md).
 
 ## Persistence map
 
@@ -63,6 +62,10 @@ existing contract until placement activation. See the [311 contract](../features
 | [SCKRL-312 receipt expiry](../../supabase/migrations/20260930100000_sckrl_312_receipt_expiry.sql)                                | Persists receipt-line unknown/dated/no-date choices and separate expiry-editor attribution.                                                                                          |
 | [SCKRL-311 placement](../../supabase/migrations/20261015100000_sckrl_311_atomic_receipt_placement.sql)                           | Protected stock lineage, immutable placement/results, acquisition events, locked command/status/list RPCs and placed-source freeze.                                                  |
 
+The [912 migration](../../supabase/migrations/20261102225020_sckrl_912_placement_error_codes.sql)
+replaces the finalize function and lineage guard. The [F3 migration](../../supabase/migrations/20261216100000_f3_ensure_household.sql)
+defines the household creation and repair RPC used by the profile client.
+
 Stock, receipt, zone, and shopping-list rows carry `household_id` and use household-membership checks where their migrations define them. `users`, `households`, and `household_members` use user/owner policies, with member household SELECT added by SCKRL-406; categories and recipes are not universally household-scoped. The SCKRL-310 migration revokes authenticated direct insert/update/delete access for review-owned rows and exposes authenticated reads plus bounded receipt header writes. Its schema is required before using the new review RPCs. Codex has not applied it; hosted migration state must be verified separately.
 
 SCKRL-406 adds `item_expiry_facts`: household scoped, select-only for `authenticated`, protected by
@@ -79,7 +82,7 @@ Codex return corrections preserve explicit null expectations (expect no active f
 confirmation of unknown-origin dates a new user assertion, normalize confidence before retry
 comparison, and order history by database-owned `fact_sequence`. A parent hard delete can cascade
 history; ordinary Used/Compost actions retain it. Mobile Settings updates the household calendar,
-and [[Recipes and Shopping]] describes its consumers. The pending migration also permits members
+and [[Recipes and Shopping]] describes its consumers. The 406 migration also permits members
 to SELECT their household through `is_household_member`, while UPDATE remains owner-only.
 
 The database is the source of truth for atomicity and conflict handling. TypeScript maps snake_case rows to camelCase models and computes UI-ready effective values in [`mapReceiptItemRow`](../../packages/api-client/src/receipts.ts), while SQL functions return one receipt-plus-items snapshot.

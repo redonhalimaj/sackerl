@@ -32,6 +32,8 @@ Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|
 
 Used by: [[Methods - packages-api-client-src-receipt-parsing#^s-2c7f161beb6f|parseLineItem]] (call), [[Methods - packages-api-client-src-receipts#^s-08c1624d4134|prepareParsedReceiptItemRow]] (call)
 
+Test references: [packages/api-client/src/receipt-parsing.test.ts](<../../../packages/api-client/src/receipt-parsing.test.ts>), line 13
+
 ## inferCategoryId
 
 TypeScript. [packages/api-client/src/receipt-parsing.ts](<../../../packages/api-client/src/receipt-parsing.ts>), line 395. ^s-1886506209e1
@@ -151,6 +153,8 @@ TypeScript. [packages/api-client/src/receipt-parsing.ts](<../../../packages/api-
 Calls / references: [[Methods - packages-api-client-src-receipt-parsing#^s-3a817d10cb41|inferCurrency]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-44e0ef0db462|inferPurchasedOn]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-ee49815770a9|inferStoreName]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-0cc928ede309|inferTotalCents]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-543ee58718e3|normaliseReceiptLines]] (call), [[Methods - packages-api-client-src-receipt-parsing#^s-2c7f161beb6f|parseLineItem]] (argument reference)
 
 Used by: [[Methods - apps-web-lib-receipt-parsing#^s-74590945c56c|runReceiptParseJob]] (call)
+
+Test references: [packages/api-client/src/receipt-parsing.test.ts](<../../../packages/api-client/src/receipt-parsing.test.ts>), line 19 · [packages/api-client/src/sckrl-921-measure.test.ts](<../../../packages/api-client/src/sckrl-921-measure.test.ts>), line 32
 
 ## parseTrailingMoney
 

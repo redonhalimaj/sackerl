@@ -15,11 +15,11 @@ the index automatically, while a changed business rule needs a sentence explaini
 Run from the repository root:
 
 ```sh
-pnpm code:map
-pnpm code:map:check
+pnpm brain:map
+pnpm brain:check
 ```
 
-The generator reads the checked-out TypeScript source and SQL migrations. It does not start the
+The brain command also rebuilds pipeline canvases and the reverse index. The generator reads the checked-out TypeScript source and SQL migrations. It does not start the
 app, contact Supabase, read `.env` files or use an AI provider. It uses the existing TypeScript
 dependency and requires the repository's normal Node/pnpm installation.
 
@@ -42,9 +42,15 @@ line numbers change, regenerate. Do not edit generated method entries by hand.
 [update-code-map.mjs](../../scripts/update-code-map.mjs) uses the TypeScript compiler to resolve
 calls, constructors, JSX components, JSX handlers and named function arguments (such as
 `items.map(mapRow)`). Argument references show where a function is passed, not a guarantee that
-it is called. Literal receipt RPC names link to SQL functions; schema-qualified function references
-inside SQL bodies link to their definitions. The latest
-checked-in definition is used for a SQL function replaced by later migrations.
+it is called. Literal RPC helper arguments, the household RPC path and the placement fetch URL link
+to SQL functions. Migration order determines the current definition. For simple public function
+renames, follow the new name to the original body. The SQL scan assumes unquoted, non-overloaded
+public functions with double-dollar bodies. It cannot resolve arbitrary SQL, drops or dynamic names.
+
+Run `pnpm brain:trace saveReceiptReview` for direct callers, dependencies and the first resolved
+test use per file. A mock may exercise a flow without directly referencing the implementation.
+The [second brain](../brain/README.md) connects [[Method Correlations]] to pinned claims and
+assertions. Its check verifies each curated arrow against the generated outgoing relationships.
 
 Named functions, class/object methods, assigned arrow functions and named React hook wrappers are
 included. Anonymous callbacks are attributed to their nearest named owner. This describes a
@@ -59,7 +65,7 @@ There are deliberate limits:
   they are not fully reconstructed by the method index.
 - Native/web variants are both indexed; the compiler's default resolution is not a Metro platform
   resolver. Use [[Shared UI]] for platform behavior.
-- Third-party library internals, tests, data objects, types and build output are omitted. A method
+- The runtime graph excludes test callers, third-party library internals, data objects, types and build output. A method
   with no internal calls may still contact a remote service through `fetch`.
 - The graph does not establish security, atomicity, test coverage, deployment status or dead code.
 

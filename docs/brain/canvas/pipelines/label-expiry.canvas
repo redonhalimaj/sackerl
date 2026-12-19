@@ -1,0 +1,343 @@
+{
+  "nodes": [
+    {
+      "id": "note",
+      "type": "file",
+      "file": "pipelines/label-expiry.md",
+      "x": -560,
+      "y": 0,
+      "width": 480,
+      "height": 460
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "### Layers\n\nColors identify where code runs. Red links point to other workflows.",
+      "x": -560,
+      "y": 490,
+      "width": 480,
+      "height": 150
+    },
+    {
+      "id": "layer-Mobile",
+      "type": "text",
+      "text": "Mobile",
+      "x": -560,
+      "y": 670,
+      "width": 480,
+      "height": 55,
+      "color": "5"
+    },
+    {
+      "id": "layer-Web",
+      "type": "text",
+      "text": "Web",
+      "x": -560,
+      "y": 740,
+      "width": 480,
+      "height": 55,
+      "color": "4"
+    },
+    {
+      "id": "layer-Client",
+      "type": "text",
+      "text": "Client",
+      "x": -560,
+      "y": 810,
+      "width": 480,
+      "height": 55,
+      "color": "6"
+    },
+    {
+      "id": "layer-Postgres",
+      "type": "text",
+      "text": "Postgres",
+      "x": -560,
+      "y": 880,
+      "width": 480,
+      "height": 55,
+      "color": "3"
+    },
+    {
+      "id": "layer-UI",
+      "type": "text",
+      "text": "UI",
+      "x": -560,
+      "y": 950,
+      "width": 480,
+      "height": 55,
+      "color": "2"
+    },
+    {
+      "id": "guide",
+      "type": "text",
+      "text": "### Display and announce expiry evidence\n\nRead down for numbered steps, including alternatives. Open any method for its callers and uses. Follow red links for shared methods or files.",
+      "x": 0,
+      "y": -240,
+      "width": 660,
+      "height": 205
+    },
+    {
+      "id": "peers",
+      "type": "text",
+      "text": "### Related pipelines\n\nShared methods first. File overlap alone is weaker evidence.",
+      "x": 900,
+      "y": -200,
+      "width": 500,
+      "height": 165,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**1 · Home records whether a displayed date is estimated.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-753b9972e9a3|mapExpiringItem]]\n\n`apps/mobile/app/(tabs)/index.tsx:177`\n\n**Related steps**  Uses 5",
+      "x": 0,
+      "y": 0,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**2 · Stock adds the estimate cue to the row and its spoken description.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-52edff8c6fad|LocationRow]]\n\n`apps/mobile/app/(tabs)/stock.tsx:366`\n\n**Related steps**  Uses 4, 5",
+      "x": 0,
+      "y": 350,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**3 · Expiring includes the date and the estimate suffix in its accessible label.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-478515aef4b6|ExpiringRow]]\n\n`apps/mobile/app/(tabs)/expiring.tsx:261`\n\n**Related steps**  Uses 4, 5",
+      "x": 0,
+      "y": 700,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**4 · Append a request to check a date only when it is an estimate.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-84a9d4830c75|expiryProvenanceSpoken]]\n\n`apps/mobile/lib/expiry-provenance.ts:38`\n\n**Related steps**  Used by 2, 3 · Uses 5",
+      "x": 0,
+      "y": 1050,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**5 · Check the classification for the estimate kind.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-096087e1c37a|isEstimatedExpiry]]\n\n`apps/mobile/lib/expiry-provenance.ts:31`\n\n**Related steps**  Used by 1, 2, 3, 4 · Uses 6",
+      "x": 0,
+      "y": 1400,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**6 · Map the fact to estimate, confirmed or no label.**\n\nMobile  ·  [[Sackerl/CODEMAP#^s-5ac843c803cf|expiryProvenanceKind]]\n\n`apps/mobile/lib/expiry-provenance.ts:11`\n\n**Related steps**  Used by 5",
+      "x": 0,
+      "y": 1750,
+      "width": 660,
+      "height": 307,
+      "color": "5"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**7 · The shared native badge supplies a spoken fallback through accessibilityLabel.**\n\nUI  ·  [[Sackerl/CODEMAP#^s-2441552225a2|ProvenanceBadge]]\n\n`packages/ui/src/provenance.native.tsx:12`\n\n**Related steps**  Uses 9",
+      "x": 0,
+      "y": 2100,
+      "width": 660,
+      "height": 307,
+      "color": "2"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**8 · The shared web badge supplies the spoken fallback through aria-label.**\n\nUI  ·  [[Sackerl/CODEMAP#^s-e3bb9b000e2a|ProvenanceBadge]]\n\n`packages/ui/src/provenance.tsx:11`\n\n**Related steps**  Uses 9",
+      "x": 0,
+      "y": 2450,
+      "width": 660,
+      "height": 307,
+      "color": "2"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**9 · Compose separate symbolic and spoken versions for both badge variants.**\n\nUI  ·  [[Sackerl/CODEMAP#^s-ba95cc9683fd|resolveProvenanceLabel]]\n\n`packages/ui/src/provenance-data.ts:59`\n\n**Related steps**  Used by 7, 8",
+      "x": 0,
+      "y": 2800,
+      "width": 660,
+      "height": 307,
+      "color": "2"
+    },
+    {
+      "id": "load-home",
+      "type": "text",
+      "text": "### [[pipelines/load-home|Load Home and storage summaries]]\n\nSame method · steps 1\n\n• `mapExpiringItem`",
+      "x": 900,
+      "y": 0,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "remove-item",
+      "type": "text",
+      "text": "### [[pipelines/remove-item|Remove an item from stock]]\n\nSame file only · steps 2, 3\n\n• `apps/mobile/app/(tabs)/stock.tsx`\n• `apps/mobile/app/(tabs)/expiring.tsx`",
+      "x": 900,
+      "y": 275,
+      "width": 500,
+      "height": 260,
+      "color": "1"
+    },
+    {
+      "id": "resume-review",
+      "type": "text",
+      "text": "### [[pipelines/resume-review|Resume a saved review from Home]]\n\nSame file only · steps 1\n\n• `apps/mobile/app/(tabs)/index.tsx`",
+      "x": 900,
+      "y": 580,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "edit-stock",
+      "type": "text",
+      "text": "### [[pipelines/edit-stock|Edit a stock item]]\n\nSame file only · steps 2\n\n• `apps/mobile/app/(tabs)/stock.tsx`",
+      "x": 900,
+      "y": 855,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "track-expiry",
+      "type": "text",
+      "text": "### [[pipelines/track-expiry|Track and snooze expiring items]]\n\nSame file only · steps 3\n\n• `apps/mobile/app/(tabs)/expiring.tsx`",
+      "x": 900,
+      "y": 1130,
+      "width": 500,
+      "height": 230,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1--s2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s2--s3",
+      "fromNode": "s2",
+      "toNode": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s3--s4",
+      "fromNode": "s3",
+      "toNode": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s4--s5",
+      "fromNode": "s4",
+      "toNode": "s5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s5--s6",
+      "fromNode": "s5",
+      "toNode": "s6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s6--s7",
+      "fromNode": "s6",
+      "toNode": "s7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7--s8",
+      "fromNode": "s7",
+      "toNode": "s8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s8--s9",
+      "fromNode": "s8",
+      "toNode": "s9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s1--load-home",
+      "fromNode": "s1",
+      "toNode": "load-home",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "method",
+      "color": "1"
+    },
+    {
+      "id": "s2--remove-item",
+      "fromNode": "s2",
+      "toNode": "remove-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s3--remove-item",
+      "fromNode": "s3",
+      "toNode": "remove-item",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s1--resume-review",
+      "fromNode": "s1",
+      "toNode": "resume-review",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s2--edit-stock",
+      "fromNode": "s2",
+      "toNode": "edit-stock",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    },
+    {
+      "id": "s3--track-expiry",
+      "fromNode": "s3",
+      "toNode": "track-expiry",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "file",
+      "color": "1"
+    }
+  ]
+}

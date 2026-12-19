@@ -16,6 +16,8 @@ Calls / references: [[Methods - packages-api-client-src-auth#^s-8875443fe3b0|Sup
 
 Used by: [[Methods - apps-web-lib-api-auth#^s-c171a6391e28|getRequestAuthContext]] (call), [[Methods - packages-api-client-src-auth#^s-9273159e1374|createSackerlSupabaseClient]] (call), [[Methods - packages-api-client-src-items#^s-33b884079e1e|SackerlItemsClient.constructor]] (call), [[Methods - packages-api-client-src-profile#^s-9c880d7a3b86|SackerlProfileClient.constructor]] (call), [[Methods - packages-api-client-src-receipts#^s-ecb8494b4df8|SackerlReceiptsClient.constructor]] (call), [[Methods - packages-api-client-src-recipes#^s-8fbf6b0e6259|SackerlRecipesClient.constructor]] (call), [[Methods - packages-api-client-src-shopping-list#^s-05ed5dbb9e15|SackerlShoppingListClient.constructor]] (call)
 
+Test references: [packages/api-client/src/auth.test.ts](<../../../packages/api-client/src/auth.test.ts>), line 35
+
 ## createSackerlAuthClient
 
 TypeScript. [packages/api-client/src/auth.ts](<../../../packages/api-client/src/auth.ts>), line 182. ^s-51941f3bda5d
@@ -39,6 +41,8 @@ TypeScript. [packages/api-client/src/auth.ts](<../../../packages/api-client/src/
 Calls / references: No resolved internal relationship.
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+
+Test references: [packages/api-client/src/auth.test.ts](<../../../packages/api-client/src/auth.test.ts>), line 43
 
 ## SackerlAuthClient.constructor
 
@@ -127,3 +131,5 @@ TypeScript. [packages/api-client/src/auth.ts](<../../../packages/api-client/src/
 Calls / references: [[Methods - packages-api-client-src-auth#^s-d44e8884a7e5|trimmed]] (call)
 
 Used by: [[Methods - packages-api-client-src-auth#^s-ecbfda5c1a3c|assertSupabaseAuthConfig]] (call)
+
+Test references: [packages/api-client/src/auth.test.ts](<../../../packages/api-client/src/auth.test.ts>), line 12

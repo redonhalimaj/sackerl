@@ -1,0 +1,169 @@
+{
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 760,
+      "height": 160,
+      "color": "5",
+      "text": "# Sackerl  /  Engineering map\n\nFollow a receipt into stock, then see how stock shapes meals and shopping."
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "x": 800,
+      "y": 0,
+      "width": 620,
+      "height": 160,
+      "text": "### Explore the workflows\n\n[[canvas/01-pipelines.canvas|Pipelines]]  ·  [[canvas/00-whole-graph.canvas|Whole graph]]  ·  [[Sackerl/CODEMAP|Code map]]\n\n[[SACKERL_BRAIN|All workflows]]  ·  [[QUESTION_BANK|Questions]]  ·  [[README|Refresh]]"
+    },
+    {
+      "id": "identity",
+      "type": "text",
+      "x": 0,
+      "y": 210,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/identity/KNOWLEDGE|Session and household]]\n\nMembership and session races\n\n[[Sackerl/CODEMAP#^s-b1449ad2a4d9|ensureHousehold]]\n\n[[Method Correlations#Session and household|Trace paths]]  ·  [[canvas/pipelines/ensure-household.canvas|Pipeline canvas]]",
+      "color": "6"
+    },
+    {
+      "id": "presentation",
+      "type": "text",
+      "x": 510,
+      "y": 210,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/presentation/KNOWLEDGE|Date labels and shared UI]]\n\nVisual and spoken estimates\n\n[[Sackerl/CODEMAP#^s-5ac843c803cf|expiryProvenanceKind]]\n\n[[Method Correlations#Date labels and shared UI|Trace paths]]  ·  [[canvas/pipelines/label-expiry.canvas|Pipeline canvas]]",
+      "color": "6"
+    },
+    {
+      "id": "delivery",
+      "type": "text",
+      "x": 1020,
+      "y": 210,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/delivery/KNOWLEDGE|Checks and delivery]]\n\nSQL replay and CI boundaries\n\n[[README|Local check commands]]\n\n[[Method Correlations#Checks and delivery|Trace paths]]  ·  [[canvas/02-mr-impact.canvas|Change impact]]",
+      "color": "6"
+    },
+    {
+      "id": "intake",
+      "type": "text",
+      "x": 0,
+      "y": 535,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/intake/KNOWLEDGE|Scan and parsing]]\n\nMock capture or parsed fixture\n\n[[Sackerl/CODEMAP#^s-f259248e9730|loadSampleReceipt]]\n\n[[Method Correlations#Scan and parsing|Trace paths]]  ·  [[canvas/pipelines/capture-receipt.canvas|Pipeline canvas]]",
+      "color": "5"
+    },
+    {
+      "id": "review",
+      "type": "text",
+      "x": 510,
+      "y": 535,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/review/KNOWLEDGE|Receipt review]]\n\nLine edits and revision conflicts\n\n[[Sackerl/CODEMAP#^s-b0c76619a982|saveReceiptReview]]\n\n[[Method Correlations#Receipt review|Trace paths]]  ·  [[canvas/pipelines/review-receipt.canvas|Pipeline canvas]]",
+      "color": "5"
+    },
+    {
+      "id": "placement",
+      "type": "text",
+      "x": 1020,
+      "y": 535,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/placement/KNOWLEDGE|Placement and recovery]]\n\nLost responses and safe retries\n\n[[Sackerl/CODEMAP#^s-72cb19cb2d2d|finalizeReceiptPlacement]]\n\n[[Method Correlations#Placement and recovery|Trace paths]]  ·  [[canvas/pipelines/place-receipt.canvas|Pipeline canvas]]",
+      "color": "5"
+    },
+    {
+      "id": "shopping",
+      "type": "text",
+      "x": 0,
+      "y": 860,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/shopping/KNOWLEDGE|Shopping list]]\n\nMissing ingredients and duplicates\n\n[[Sackerl/CODEMAP#^s-323d0dcb8ff5|recipeDedupeKey]]\n\n[[Method Correlations#Shopping list|Trace paths]]  ·  [[canvas/pipelines/manage-shopping-list.canvas|Pipeline canvas]]",
+      "color": "4"
+    },
+    {
+      "id": "recipes",
+      "type": "text",
+      "x": 510,
+      "y": 860,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/recipes/KNOWLEDGE|Recipes and consumption]]\n\nEligibility and whole-lot removal\n\n[[Sackerl/CODEMAP#^s-953d4d082ed3|scoreRecipeAgainstStock]]\n\n[[Method Correlations#Recipes and consumption|Trace paths]]  ·  [[canvas/pipelines/score-recipes.canvas|Pipeline canvas]]",
+      "color": "4"
+    },
+    {
+      "id": "stock",
+      "type": "text",
+      "x": 1020,
+      "y": 860,
+      "width": 400,
+      "height": 245,
+      "text": "### [[components/stock/KNOWLEDGE|Stock and expiry]]\n\nManual entry, facts and snooze\n\n[[Sackerl/CODEMAP#^s-d42de2214726|confirmItemExpiry]]\n\n[[Method Correlations#Stock and expiry|Trace paths]]  ·  [[canvas/pipelines/edit-stock.canvas|Pipeline canvas]]",
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "identity-intake",
+      "fromNode": "identity",
+      "fromSide": "bottom",
+      "toNode": "intake",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "household"
+    },
+    {
+      "id": "intake-review",
+      "fromNode": "intake",
+      "fromSide": "right",
+      "toNode": "review",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "receipt"
+    },
+    {
+      "id": "review-placement",
+      "fromNode": "review",
+      "fromSide": "right",
+      "toNode": "placement",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "saved"
+    },
+    {
+      "id": "placement-stock",
+      "fromNode": "placement",
+      "fromSide": "bottom",
+      "toNode": "stock",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "items"
+    },
+    {
+      "id": "stock-recipes",
+      "fromNode": "stock",
+      "fromSide": "left",
+      "toNode": "recipes",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "matches"
+    },
+    {
+      "id": "recipes-shopping",
+      "fromNode": "recipes",
+      "fromSide": "left",
+      "toNode": "shopping",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "missing"
+    }
+  ]
+}

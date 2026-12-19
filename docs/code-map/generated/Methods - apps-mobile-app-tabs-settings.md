@@ -16,6 +16,8 @@ Calls / references: [[Methods - apps-mobile-app-tabs-settings#^s-9d08ef1e51a3|Se
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
 
+Test references: [apps/mobile/lib/settings-screen.test.tsx](<../../../apps/mobile/lib/settings-screen.test.tsx>), line 46
+
 ## SettingsRoute.loadHousehold
 
 TypeScript. [apps/mobile/app/(tabs)/settings.tsx](<../../../apps/mobile/app/(tabs)/settings.tsx>), line 47. ^s-9d08ef1e51a3

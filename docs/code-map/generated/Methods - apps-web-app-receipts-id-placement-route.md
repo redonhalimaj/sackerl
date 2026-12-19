@@ -16,6 +16,8 @@ Calls / references: [[Methods - apps-web-lib-api-auth#^s-dd6bbe65c50a|jsonRespon
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
 
+Test references: [apps/web/app/receipts/[id]/placement/route.test.ts](<../../../apps/web/app/receipts/[id]/placement/route.test.ts>), line 178
+
 ## POST
 
 TypeScript. [apps/web/app/receipts/[id]/placement/route.ts](<../../../apps/web/app/receipts/[id]/placement/route.ts>), line 19. ^s-7db3d1cc3650
@@ -23,6 +25,8 @@ TypeScript. [apps/web/app/receipts/[id]/placement/route.ts](<../../../apps/web/a
 Calls / references: [[Methods - apps-web-app-receipts-id-placement-route#^s-c8f1988e15c8|readJsonBody]] (call), [[Methods - apps-web-lib-api-auth#^s-dd6bbe65c50a|jsonResponse]] (call), [[Methods - apps-web-lib-receipt-placement-payload#^s-8fb48b69ea97|readReceiptPlacementCommandBody]] (call), [[Methods - apps-web-lib-receipt-placement#^s-44e506e4e79d|getPlacementRequestContext]] (call), [[Methods - apps-web-lib-receipt-placement#^s-00fa229c01a8|receiptPlacementApiErrorResponse]] (call), [[Methods - apps-web-lib-receipt-placement#^s-c5bb5acbe677|withNoStore]] (call), [[Methods - apps-web-lib-receipts#^s-a9102adb1a8c|getWebReceiptsClient]] (call), [[Methods - packages-api-client-src-receipt-placement#^s-16019759ea3b|normalizePlacementUuid]] (call), [[Methods - packages-api-client-src-receipts#^s-72cb19cb2d2d|SackerlReceiptsClient.finalizeReceiptPlacement]] (call)
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
+
+Test references: [apps/web/app/receipts/[id]/placement/route.test.ts](<../../../apps/web/app/receipts/[id]/placement/route.test.ts>), line 64
 
 ## readJsonBody
 

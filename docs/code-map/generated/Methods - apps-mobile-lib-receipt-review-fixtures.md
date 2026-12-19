@@ -16,6 +16,8 @@ Calls / references: [[Methods - apps-mobile-lib-receipt-review-fixtures#^s-3af03
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
 
+Test references: [apps/mobile/lib/home-pending-receipts.test.tsx](<../../../apps/mobile/lib/home-pending-receipts.test.tsx>), line 149 · [apps/mobile/lib/receipt-placement-screen.test.tsx](<../../../apps/mobile/lib/receipt-placement-screen.test.tsx>), line 126 · [apps/mobile/lib/receipt-placement.test.ts](<../../../apps/mobile/lib/receipt-placement.test.ts>), line 86 · [apps/mobile/lib/receipt-review-screen.test.tsx](<../../../apps/mobile/lib/receipt-review-screen.test.tsx>), line 172 · [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 27
+
 ## reviewItem
 
 TypeScript. [apps/mobile/lib/receipt-review.fixtures.ts](<../../../apps/mobile/lib/receipt-review.fixtures.ts>), line 3. ^s-3af03411d393
@@ -23,3 +25,5 @@ TypeScript. [apps/mobile/lib/receipt-review.fixtures.ts](<../../../apps/mobile/l
 Calls / references: No resolved internal relationship.
 
 Used by: [[Methods - apps-mobile-lib-receipt-review-fixtures#^s-4085d7948cc6|receiptReview]] (call)
+
+Test references: [apps/mobile/lib/receipt-placement-screen.test.tsx](<../../../apps/mobile/lib/receipt-placement-screen.test.tsx>), line 127 · [apps/mobile/lib/receipt-placement.test.ts](<../../../apps/mobile/lib/receipt-placement.test.ts>), line 86 · [apps/mobile/lib/receipt-review-screen.test.tsx](<../../../apps/mobile/lib/receipt-review-screen.test.tsx>), line 204 · [apps/mobile/lib/receipt-review.test.ts](<../../../apps/mobile/lib/receipt-review.test.ts>), line 60

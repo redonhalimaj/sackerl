@@ -16,6 +16,8 @@ Calls / references: [[Methods - apps-web-app-suggestions-route#^s-66b037555cb2|r
 
 Used by: No resolved internal caller; may be a framework entry point or dynamic callback.
 
+Test references: [apps/web/app/suggestions/route.test.ts](<../../../apps/web/app/suggestions/route.test.ts>), line 50
+
 ## readOptionalIntegerParam
 
 TypeScript. [apps/web/app/suggestions/route.ts](<../../../apps/web/app/suggestions/route.ts>), line 36. ^s-66b037555cb2
