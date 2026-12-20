@@ -32,7 +32,7 @@ Calls / references: [[Methods - packages-api-client-src-profile#^s-c2ace5fd70e5|
 
 Used by: [[Methods - packages-api-client-src-receipt-parsing#^s-2c7f161beb6f|parseLineItem]] (call), [[Methods - packages-api-client-src-receipts#^s-08c1624d4134|prepareParsedReceiptItemRow]] (call)
 
-Test references: [packages/api-client/src/receipt-parsing.test.ts](<../../../packages/api-client/src/receipt-parsing.test.ts>), line 13
+Test references: [packages/api-client/src/receipt-parsing.test.ts](<../../../packages/api-client/src/receipt-parsing.test.ts>), line 14
 
 ## inferCategoryId
 
@@ -154,7 +154,7 @@ Calls / references: [[Methods - packages-api-client-src-receipt-parsing#^s-3a817
 
 Used by: [[Methods - apps-web-lib-receipt-parsing#^s-74590945c56c|runReceiptParseJob]] (call)
 
-Test references: [packages/api-client/src/receipt-parsing.test.ts](<../../../packages/api-client/src/receipt-parsing.test.ts>), line 19 · [packages/api-client/src/sckrl-921-measure.test.ts](<../../../packages/api-client/src/sckrl-921-measure.test.ts>), line 32
+Test references: [packages/api-client/src/receipt-parsing.test.ts](<../../../packages/api-client/src/receipt-parsing.test.ts>), line 20 · [packages/api-client/src/sckrl-921-measure.test.ts](<../../../packages/api-client/src/sckrl-921-measure.test.ts>), line 32
 
 ## parseTrailingMoney
 

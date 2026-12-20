@@ -4800,17 +4800,17 @@ Each block links to its direct neighbors. Test references show the first resolve
 
 ### aliasSeedSize
 
-`packages/api-client/src/receipt-aliases.ts:386` · Client ^s-a20eb70289b9
+`packages/api-client/src/receipt-aliases.ts:483` · Client ^s-a20eb70289b9
 
 - **Pipelines**  No explicit step
 - **Used by**  No resolved caller
 - **Calls / references**  No resolved dependencies
 
-**Test references**  `packages/api-client/src/receipt-parsing.test.ts:219`
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:257`
 
 ### applyBrand
 
-`packages/api-client/src/receipt-aliases.ts:484` · Client ^s-3645f91fdd0f
+`packages/api-client/src/receipt-aliases.ts:620` · Client ^s-3645f91fdd0f
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-9875649f9a18|matchReceiptAlias]] (call)
@@ -4818,23 +4818,31 @@ Each block links to its direct neighbors. Test references show the first resolve
 
 ### applyCategoryOverrides
 
-`packages/api-client/src/receipt-aliases.ts:454` · Client ^s-623a903dad43
+`packages/api-client/src/receipt-aliases.ts:575` · Client ^s-623a903dad43
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-9875649f9a18|matchReceiptAlias]] (call)
-- **Calls / references**  No resolved dependencies
+- **Calls / references**  [[Sackerl/CODEMAP#^s-b1348a5e4084|isPreserved]] (call)
 
 ### c
 
-`packages/api-client/src/receipt-aliases.ts:285` · Client ^s-b42301dc8014
+`packages/api-client/src/receipt-aliases.ts:382` · Client ^s-b42301dc8014
 
 - **Pipelines**  No explicit step
 - **Used by**  No resolved caller
 - **Calls / references**  No resolved dependencies
 
+### candidateScore
+
+`packages/api-client/src/receipt-aliases.ts:695` · Client ^s-dc58308797b1
+
+- **Pipelines**  No explicit step
+- **Used by**  [[Sackerl/CODEMAP#^s-513e9e45b306|matchBaseAlias]] (call)
+- **Calls / references**  No resolved dependencies
+
 ### collectCandidates
 
-`packages/api-client/src/receipt-aliases.ts:509` · Client ^s-8f60fc0f32f3
+`packages/api-client/src/receipt-aliases.ts:647` · Client ^s-8f60fc0f32f3
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-513e9e45b306|matchBaseAlias]] (call)
@@ -4842,15 +4850,15 @@ Each block links to its direct neighbors. Test references show the first resolve
 
 ### collectCandidates.isFlavourSpan
 
-`packages/api-client/src/receipt-aliases.ts:511` · Client ^s-fe773f133b19
+`packages/api-client/src/receipt-aliases.ts:649` · Client ^s-fe773f133b19
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-5c598732c2cb|collectCandidates.push]] (call)
-- **Calls / references**  No resolved dependencies
+- **Calls / references**  [[Sackerl/CODEMAP#^s-c4e0b22d2f5d|isFlavourToken]] (argument reference)
 
 ### collectCandidates.push
 
-`packages/api-client/src/receipt-aliases.ts:513` · Client ^s-5c598732c2cb
+`packages/api-client/src/receipt-aliases.ts:651` · Client ^s-5c598732c2cb
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-8f60fc0f32f3|collectCandidates]] (call)
@@ -4858,15 +4866,23 @@ Each block links to its direct neighbors. Test references show the first resolve
 
 ### compoundHead
 
-`packages/api-client/src/receipt-aliases.ts:424` · Client ^s-0df58eb94a2c
+`packages/api-client/src/receipt-aliases.ts:526` · Client ^s-0df58eb94a2c
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-8f60fc0f32f3|collectCandidates]] (call)
-- **Calls / references**  No resolved dependencies
+- **Calls / references**  [[Sackerl/CODEMAP#^s-6523656bc5a2|compoundHead.known]] (argument reference)
+
+### compoundHead.known
+
+`packages/api-client/src/receipt-aliases.ts:537` · Client ^s-6523656bc5a2
+
+- **Pipelines**  No explicit step
+- **Used by**  [[Sackerl/CODEMAP#^s-0df58eb94a2c|compoundHead]] (argument reference)
+- **Calls / references**  [[Sackerl/CODEMAP#^s-c4e0b22d2f5d|isFlavourToken]] (call)
 
 ### findBrand
 
-`packages/api-client/src/receipt-aliases.ts:438` · Client ^s-f3c5ba439b4c
+`packages/api-client/src/receipt-aliases.ts:559` · Client ^s-f3c5ba439b4c
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-3645f91fdd0f|applyBrand]] (call)
@@ -4874,53 +4890,71 @@ Each block links to its direct neighbors. Test references show the first resolve
 
 ### foldGerman
 
-`packages/api-client/src/receipt-aliases.ts:222` · Client ^s-44294f3db2d6
+`packages/api-client/src/receipt-aliases.ts:319` · Client ^s-44294f3db2d6
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-f4f1236ca3a7|isNonItemLine]] (call), [[Sackerl/CODEMAP#^s-135fbd4bc500|normalizeReceiptToken]] (call)
 - **Calls / references**  No resolved dependencies
 
+### isFlavourToken
+
+`packages/api-client/src/receipt-aliases.ts:176` · Client ^s-c4e0b22d2f5d
+
+- **Pipelines**  No explicit step
+- **Used by**  [[Sackerl/CODEMAP#^s-6523656bc5a2|compoundHead.known]] (call), [[Sackerl/CODEMAP#^s-fe773f133b19|collectCandidates.isFlavourSpan]] (argument reference), [[Sackerl/CODEMAP#^s-513e9e45b306|matchBaseAlias]] (call)
+- **Calls / references**  No resolved dependencies
+
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:249`
+
 ### isNonItemLine
 
-`packages/api-client/src/receipt-aliases.ts:195` · Client ^s-f4f1236ca3a7
+`packages/api-client/src/receipt-aliases.ts:292` · Client ^s-f4f1236ca3a7
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-9875649f9a18|matchReceiptAlias]] (call)
 - **Calls / references**  [[Sackerl/CODEMAP#^s-44294f3db2d6|foldGerman]] (call)
 
-**Test references**  `packages/api-client/src/receipt-parsing.test.ts:145`
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:146`
+
+### isPreserved
+
+`packages/api-client/src/receipt-aliases.ts:595` · Client ^s-b1348a5e4084
+
+- **Pipelines**  No explicit step
+- **Used by**  [[Sackerl/CODEMAP#^s-623a903dad43|applyCategoryOverrides]] (call)
+- **Calls / references**  No resolved dependencies
 
 ### matchBaseAlias
 
-`packages/api-client/src/receipt-aliases.ts:549` · Client ^s-513e9e45b306
+`packages/api-client/src/receipt-aliases.ts:707` · Client ^s-513e9e45b306
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-9875649f9a18|matchReceiptAlias]] (call)
-- **Calls / references**  [[Sackerl/CODEMAP#^s-8f60fc0f32f3|collectCandidates]] (call), [[Sackerl/CODEMAP#^s-a9acd537e552|trigramSimilarity]] (call)
+- **Calls / references**  [[Sackerl/CODEMAP#^s-8f60fc0f32f3|collectCandidates]] (call), [[Sackerl/CODEMAP#^s-dc58308797b1|candidateScore]] (call), [[Sackerl/CODEMAP#^s-a9acd537e552|trigramSimilarity]] (call), [[Sackerl/CODEMAP#^s-c4e0b22d2f5d|isFlavourToken]] (call)
 
 ### matchReceiptAlias
 
-`packages/api-client/src/receipt-aliases.ts:475` · Client ^s-9875649f9a18
+`packages/api-client/src/receipt-aliases.ts:610` · Client ^s-9875649f9a18
 
 - **Pipelines**  No explicit step
 - **Used by**  No resolved caller
 - **Calls / references**  [[Sackerl/CODEMAP#^s-135fbd4bc500|normalizeReceiptToken]] (call), [[Sackerl/CODEMAP#^s-f4f1236ca3a7|isNonItemLine]] (call), [[Sackerl/CODEMAP#^s-623a903dad43|applyCategoryOverrides]] (call), [[Sackerl/CODEMAP#^s-3645f91fdd0f|applyBrand]] (call), [[Sackerl/CODEMAP#^s-513e9e45b306|matchBaseAlias]] (call)
 
-**Test references**  `packages/api-client/src/receipt-parsing.test.ts:122` · `packages/api-client/src/sckrl-921-measure.test.ts:39`
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:123` · `packages/api-client/src/sckrl-921-measure.test.ts:39`
 
 ### normalizeReceiptToken
 
-`packages/api-client/src/receipt-aliases.ts:234` · Client ^s-135fbd4bc500
+`packages/api-client/src/receipt-aliases.ts:331` · Client ^s-135fbd4bc500
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-9875649f9a18|matchReceiptAlias]] (call)
 - **Calls / references**  [[Sackerl/CODEMAP#^s-44294f3db2d6|foldGerman]] (call)
 
-**Test references**  `packages/api-client/src/receipt-parsing.test.ts:105`
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:106`
 
 ### trigrams
 
-`packages/api-client/src/receipt-aliases.ts:390` · Client ^s-7758018bd0fb
+`packages/api-client/src/receipt-aliases.ts:487` · Client ^s-7758018bd0fb
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-a9acd537e552|trigramSimilarity]] (call)
@@ -4928,7 +4962,7 @@ Each block links to its direct neighbors. Test references show the first resolve
 
 ### trigramSimilarity
 
-`packages/api-client/src/receipt-aliases.ts:402` · Client ^s-a9acd537e552
+`packages/api-client/src/receipt-aliases.ts:499` · Client ^s-a9acd537e552
 
 - **Pipelines**  No explicit step
 - **Used by**  [[Sackerl/CODEMAP#^s-513e9e45b306|matchBaseAlias]] (call)
@@ -4958,7 +4992,7 @@ Each block links to its direct neighbors. Test references show the first resolve
 - **Used by**  [[Sackerl/CODEMAP#^s-2c7f161beb6f|parseLineItem]] (call), [[Sackerl/CODEMAP#^s-08c1624d4134|prepareParsedReceiptItemRow]] (call)
 - **Calls / references**  [[Sackerl/CODEMAP#^s-c2ace5fd70e5|ApiRequestError.constructor]] (call)
 
-**Test references**  `packages/api-client/src/receipt-parsing.test.ts:13`
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:14`
 
 ### inferCategoryId
 
@@ -5080,7 +5114,7 @@ Each block links to its direct neighbors. Test references show the first resolve
 - **Used by**  [[Sackerl/CODEMAP#^s-74590945c56c|runReceiptParseJob]] (call)
 - **Calls / references**  [[Sackerl/CODEMAP#^s-543ee58718e3|normaliseReceiptLines]] (call), [[Sackerl/CODEMAP#^s-3a817d10cb41|inferCurrency]] (call), [[Sackerl/CODEMAP#^s-2c7f161beb6f|parseLineItem]] (argument reference), [[Sackerl/CODEMAP#^s-44e0ef0db462|inferPurchasedOn]] (call), [[Sackerl/CODEMAP#^s-ee49815770a9|inferStoreName]] (call), [[Sackerl/CODEMAP#^s-0cc928ede309|inferTotalCents]] (call)
 
-**Test references**  `packages/api-client/src/receipt-parsing.test.ts:19` · `packages/api-client/src/sckrl-921-measure.test.ts:32`
+**Test references**  `packages/api-client/src/receipt-parsing.test.ts:20` · `packages/api-client/src/sckrl-921-measure.test.ts:32`
 
 ### parseTrailingMoney
 

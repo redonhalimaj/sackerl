@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   aliasSeedSize,
+  isFlavourToken,
   isNonItemLine,
   matchReceiptAlias,
   normalizeReceiptToken,
@@ -209,6 +210,43 @@ describe('SCKRL-921 Austrian receipt alias spike (synthetic fixtures)', () => {
       categoryId: 'spices',
       method: 'token',
     });
+  });
+
+  // SCKRL-954 R2: Codex R1 findings Q1–Q4, synthetic probes only.
+  it.each([
+    // Q1: an explicit product word beats any brand; brands still fill gaps.
+    ['Ricola Instant Tee 200g 4,99', 'drinks', 'token', 0.75],
+    ['Ricola 1,99', 'snacks', 'brand', 0.6],
+    ['Iglo Fischstaebchen 450g 4,99', 'frozen', 'token', 0.75],
+    // Q2: chopping or peeling alone does not mean preserved; "frisch" vetoes.
+    ['Gehackte Petersilie frisch 25g 1,99', 'produce', 'token', 0.75],
+    ['Gehackte Petersilie 25g 1,99', 'produce', 'token', 0.75],
+    ['Geschaelte Tomaten 400g 0,99', 'canned', 'token', 0.75],
+    ['Passierte Tomaten frisch 1,99', 'produce', 'token', 0.75],
+    // Q3: confection modifiers make a sweet, unknown modifiers go to review.
+    ['Schokobananen 150g 1,99', 'snacks', 'compound', 0.6],
+    ['Marzipankartoffel 100g 2,99', 'snacks', 'compound', 0.6],
+    ['Sonnenmilch 200ml 9,99', 'dairy', 'compound', 0.6],
+    ['Gesichtswasser 200ml 3,99', 'drinks', 'compound', 0.6],
+    // Q4: inflected flavour words alone go to review; an explicit product noun wins.
+    ['XYZ Erdbeeren 1,99', 'produce', 'token', 0.55],
+    ['XYZ Himbeeren 1,99', 'produce', 'token', 0.55],
+    ['XYZ Orangen 1,99', 'produce', 'token', 0.55],
+    ['Erdbeeren Joghurt 1,99', 'dairy', 'token', 0.75],
+    ['Erdbeeren 1,99', 'produce', 'exact', 0.9],
+  ] as const)('SCKRL-954 R2 matches %s', (raw, categoryId, method, score) => {
+    expect(matchReceiptAlias(raw)).toMatchObject({ categoryId, method, score });
+  });
+
+  it.each([
+    ['erdbeeren', true],
+    ['orangen', true],
+    ['pfirsiche', true],
+    ['aepfel', true],
+    ['joghurt', false],
+    ['salat', false],
+  ] as const)('recognises inflected flavour word %s: %s', (token, expected) => {
+    expect(isFlavourToken(token)).toBe(expected);
   });
 
   it('never treats a short prefix as a compound ("Preis" is not "Reis")', () => {

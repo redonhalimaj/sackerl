@@ -152,13 +152,109 @@ const flavourTokens = new Set([
   'kraeuter',
   'salz',
   'zimt',
+  // Herbs and roots that name a tea or seasoning variety ("Teekanne Rosmarin Ingwer").
+  'rosmarin',
+  'thymian',
+  'salbei',
+  'ingwer',
+  'minze',
+  'pfefferminz',
+  'kamille',
+  'melisse',
+  'holunder',
+  'hibiskus',
+  'zitronengras',
+  'kurkuma',
+  'fenchel',
+  'lavendel',
+  // Irregular plurals that suffix stripping cannot reach.
+  'aepfel',
+  'nuesse',
 ]);
 
-// SCKRL-954: processing words that move fresh produce to canned/jarred goods.
-const cannedMarkers = new Set(['passiert', 'passierte', 'gehackt', 'gehackte', 'geschaelt']);
+// SCKRL-954 R2: flavour words also appear inflected ("Erdbeeren", "Orangen", "Pfirsiche").
+export function isFlavourToken(token: string): boolean {
+  if (flavourTokens.has(token)) {
+    return true;
+  }
+  return ['en', 'n', 'e', 's'].some(
+    (suffix) =>
+      token.length > suffix.length + 3 &&
+      token.endsWith(suffix) &&
+      flavourTokens.has(token.slice(0, -suffix.length)),
+  );
+}
 
-// SCKRL-954: widely sold brands whose products sit in one category. "strong" brands decide the
-// category even when another word matched ("Teekanne Salbei-Thymian" is tea, not a spice);
+// SCKRL-954: processing words that move fresh produce to canned/jarred goods. "Passiert" always
+// means preserved. "Gehackt"/"geschaelt" only do so for tomatoes, which are sold that way in tins
+// and jars; chopped herbs or peeled vegetables are usually fresh. A "frisch" marker always vetoes.
+const preservedMarkers = new Set(['passiert', 'passierte']);
+const processedMarkers = new Set(['gehackt', 'gehackte', 'geschaelt', 'geschaelte']);
+const tomatoAliases = new Set(['paradeiser', 'tomaten', 'cherrytomaten', 'rispenparadeiser']);
+const freshMarkers = new Set(['frisch', 'frische', 'frischer', 'fresh']);
+
+// SCKRL-954 R2: brands sold only frozen in Austria act like a "TK" marker.
+const frozenBrands = new Set(['iglo']);
+
+// SCKRL-954 R2: a compound head only counts at mid confidence when its modifier is a known word.
+// Modifiers that name a confection material ("Schokobananen", "Marzipankartoffel") describe a
+// sweet shaped like the head, so the line becomes a snack suggestion for review instead.
+const confectionModifiers = new Set([
+  'schoko',
+  'schokoladen',
+  'marzipan',
+  'nougat',
+  'karamell',
+  'gummi',
+  'fondant',
+  'praline',
+  'lakritz',
+  'krokant',
+]);
+
+// General German food-compound modifiers (grain, shape, preparation, size); not derived from any
+// receipt corpus. Seed aliases, abbreviations and flavour words are accepted as modifiers too.
+const compoundModifiers = new Set([
+  'vollkorn',
+  'mehrkorn',
+  'dinkel',
+  'roggen',
+  'weizen',
+  'hafer',
+  'kaiser',
+  'laugen',
+  'bauern',
+  'land',
+  'haus',
+  'hausmacher',
+  'rispen',
+  'speise',
+  'baby',
+  'mini',
+  'jung',
+  'brat',
+  'back',
+  'grill',
+  'rauch',
+  'raeucher',
+  'frucht',
+  'obst',
+  'gemuese',
+  'mager',
+  'voll',
+  'halb',
+  'sauer',
+  'suess',
+  'schlag',
+  'natur',
+  'frisch',
+  'tafel',
+  'suppen',
+]);
+
+// SCKRL-954: widely sold brands whose products sit mostly in one category. Brands never beat an
+// explicit product word ("Ricola Instant Tee" is tea). A "strong" brand beats only weak evidence
+// such as a flavour-only, compound or fuzzy match ("Teekanne Salbei Thymian" is tea, not a spice);
 // the rest are used only when nothing else matched. Curated by hand; no catalogue data.
 const brandCategories: Readonly<Record<string, { categoryId: ItemCategoryId; strong: boolean }>> = {
   teekanne: { categoryId: 'drinks', strong: true },
@@ -177,7 +273,8 @@ const brandCategories: Readonly<Record<string, { categoryId: ItemCategoryId; str
   haribo: { categoryId: 'snacks', strong: false },
   milka: { categoryId: 'snacks', strong: false },
   "fisherman's friend": { categoryId: 'snacks', strong: true },
-  ricola: { categoryId: 'snacks', strong: true },
+  // Ricola also sells instant herbal tea, so it only fills a gap (SCKRL-954 R2, Q1).
+  ricola: { categoryId: 'snacks', strong: false },
   iglo: { categoryId: 'frozen', strong: true },
 };
 
@@ -421,11 +518,35 @@ const compoundHeads = [...seedIndex.keys()]
   .filter((alias) => !alias.includes(' ') && alias.length >= 4)
   .sort((a, b) => b.length - a.length);
 
-function compoundHead(token: string): string | null {
+type CompoundHead = {
+  readonly head: string;
+  readonly modifier: 'confection' | 'known' | 'unknown';
+};
+
+function compoundHead(token: string): CompoundHead | null {
   // The remaining prefix must be a real word part (>= 3 letters), so "preis" never yields "reis".
-  return (
-    compoundHeads.find((alias) => token.length >= alias.length + 3 && token.endsWith(alias)) ?? null
+  const head = compoundHeads.find(
+    (alias) => token.length >= alias.length + 3 && token.endsWith(alias),
   );
+  if (!head) {
+    return null;
+  }
+  // Allow a German linking "s"/"n"/"en" between modifier and head ("Schokoladenbananen").
+  const prefix = token.slice(0, -head.length);
+  const stems = [prefix, prefix.replace(/(?:en|n|s)$/, '')];
+  const known = (stem: string) =>
+    compoundModifiers.has(stem) ||
+    seedIndex.has(stem) ||
+    abbreviations[stem] !== undefined ||
+    isFlavourToken(stem);
+  return {
+    head,
+    modifier: stems.some((stem) => confectionModifiers.has(stem))
+      ? 'confection'
+      : stems.some(known)
+        ? 'known'
+        : 'unknown',
+  };
 }
 
 const brandIndex = new Map(
@@ -459,16 +580,30 @@ function applyCategoryOverrides(match: AliasMatch, tokens: readonly string[]): A
       ? { alias: 'schokolade', categoryId: 'snacks', method: 'token', score: 0.75 }
       : match;
   }
-  if (tokens.includes('tiefkuehl')) {
+  if (tokens.some((token) => token === 'tiefkuehl' || frozenBrands.has(token))) {
     return { ...match, categoryId: 'frozen' };
   }
   if (chocolate) {
     return { ...match, categoryId: 'snacks' };
   }
-  if (match.categoryId === 'produce' && tokens.some((token) => cannedMarkers.has(token))) {
+  if (match.categoryId === 'produce' && isPreserved(match.alias, tokens)) {
     return { ...match, categoryId: 'canned' };
   }
   return match;
+}
+
+function isPreserved(alias: string | null, tokens: readonly string[]): boolean {
+  if (tokens.some((token) => freshMarkers.has(token))) {
+    return false;
+  }
+  if (tokens.some((token) => preservedMarkers.has(token))) {
+    return true;
+  }
+  return (
+    alias !== null &&
+    tomatoAliases.has(alias) &&
+    tokens.some((token) => processedMarkers.has(token))
+  );
 }
 
 // Scores map onto the existing confidence tiers: >=0.85 high, >=0.65 mid, else needs_review.
@@ -480,10 +615,12 @@ export function matchReceiptAlias(raw: string): AliasMatch {
   return applyCategoryOverrides(applyBrand(matchBaseAlias(norm, tokens), norm), tokens);
 }
 
-// A strong brand decides the category; any brand fills in when nothing else matched.
+// An explicit product word (exact, or a direct token that is not only a flavour) always wins.
+// A strong brand beats weaker evidence; any brand fills in when nothing else matched.
 function applyBrand(match: AliasMatch, norm: string): AliasMatch {
   const brand = findBrand(norm);
-  if (!brand || match.method === 'exact' || match.categoryId === brand.categoryId) {
+  const explicit = match.method === 'exact' || (match.method === 'token' && match.score >= 0.65);
+  if (!brand || explicit || match.categoryId === brand.categoryId) {
     return match;
   }
   if (match.categoryId && !brand.strong) {
@@ -504,22 +641,31 @@ type Candidate = {
   readonly start: number;
   readonly size: number;
   readonly flavourOnly: boolean;
+  readonly modifier: CompoundHead['modifier'] | null;
 };
 
 function collectCandidates(tokens: readonly string[]): Candidate[] {
   const candidates: Candidate[] = [];
   const isFlavourSpan = (start: number, size: number) =>
-    tokens.slice(start, start + size).every((token) => flavourTokens.has(token));
-  const push = (alias: string, method: Candidate['method'], start: number, size: number) => {
+    tokens.slice(start, start + size).every(isFlavourToken);
+  const push = (
+    alias: string,
+    method: Candidate['method'],
+    start: number,
+    size: number,
+    modifier: CompoundHead['modifier'] | null = null,
+  ) => {
     const categoryId = seedIndex.get(alias);
     if (categoryId && alias.length >= 3) {
       candidates.push({
         alias,
-        categoryId,
+        // A confection modifier makes the head a shape, not the product ("Schokobananen").
+        categoryId: modifier === 'confection' ? 'snacks' : categoryId,
         method,
         start,
         size,
         flavourOnly: isFlavourSpan(start, size),
+        modifier,
       });
     }
   };
@@ -537,13 +683,25 @@ function collectCandidates(tokens: readonly string[]): Candidate[] {
   // Unknown compounds whose head is a known alias ("Buttercroissant" -> "croissant").
   tokens.forEach((token, start) => {
     if (!seedIndex.has(token)) {
-      const head = compoundHead(token);
-      if (head) {
-        push(head, 'compound', start, 1);
+      const compound = compoundHead(token);
+      if (compound) {
+        push(compound.head, 'compound', start, 1, compound.modifier);
       }
     }
   });
   return candidates;
+}
+
+function candidateScore(candidate: Candidate): number {
+  // A flavour word alone ('Apfel Gala', 'XYZ Erdbeeren') is a weak signal: route it to review.
+  if (candidate.flavourOnly) {
+    return 0.55;
+  }
+  if (candidate.method === 'compound') {
+    // Only a recognised modifier earns mid confidence; unknown or confection modifiers go to review.
+    return candidate.modifier === 'known' ? 0.7 : 0.6;
+  }
+  return 0.75;
 }
 
 function matchBaseAlias(norm: string, tokens: readonly string[]): AliasMatch {
@@ -567,8 +725,7 @@ function matchBaseAlias(norm: string, tokens: readonly string[]): AliasMatch {
       alias: best.alias,
       categoryId: best.categoryId,
       method: best.method,
-      // A flavour word alone ('Apfel Gala') is a weak signal: always route it to review.
-      score: best.flavourOnly ? 0.55 : best.method === 'compound' ? 0.7 : 0.75,
+      score: candidateScore(best),
     };
   }
 
@@ -581,7 +738,7 @@ function matchBaseAlias(norm: string, tokens: readonly string[]): AliasMatch {
     for (const [alias, categoryId] of seedIndex) {
       const sim = trigramSimilarity(token, alias);
       if (sim >= fuzzyThreshold && (!fuzzy || sim > fuzzy.sim)) {
-        fuzzy = { alias, categoryId, sim, flavour: flavourTokens.has(token) };
+        fuzzy = { alias, categoryId, sim, flavour: isFlavourToken(token) };
       }
     }
   }
