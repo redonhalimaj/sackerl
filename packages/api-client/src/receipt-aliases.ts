@@ -11,7 +11,16 @@ export type NormalizedReceiptToken = {
   readonly tokens: readonly string[];
 };
 
-export type AliasMatchMethod = 'exact_chain' | 'exact' | 'token' | 'fuzzy' | 'none';
+// compound: a known alias is the head (last part) of a German compound ("Buttercroissant").
+// brand: only a well-known brand identified the category ("Kristallquelle").
+export type AliasMatchMethod =
+  | 'exact_chain'
+  | 'exact'
+  | 'token'
+  | 'compound'
+  | 'fuzzy'
+  | 'brand'
+  | 'none';
 
 export type AliasMatch = {
   readonly alias: string | null;
@@ -93,6 +102,83 @@ const abbreviations: Readonly<Record<string, string>> = {
   zuck: 'zucker',
   olivenoe: 'olivenoel',
   sonnenbl: 'sonnenblumenoel',
+  // SCKRL-954: further till-roll truncations.
+  schlago: 'schlagobers',
+  frischk: 'frischkaese',
+  teek: 'teekanne',
+  voesl: 'voeslauer',
+  maisw: 'maiswaffeln',
+  reisw: 'reiswaffeln',
+  erdb: 'erdbeere',
+  himb: 'himbeere',
+  vollk: 'vollkorn',
+};
+
+// SCKRL-954: chain-internal line codes printed before the product (BILLA "IC", "SRD", "WQ";
+// HOFER "ESL" for extended-shelf-life dairy). They carry no product meaning.
+const leadingChainCodes = /^(?:(?:ic|srd|wq|esl)\s+)+/;
+
+// SCKRL-954: flavour and seasoning words. On receipts they usually follow the product
+// ("Joghurt Erdbeer", "Chips Paprika"), so they only decide the category when nothing else does.
+const flavourTokens = new Set([
+  'erdbeer',
+  'erdbeere',
+  'himbeer',
+  'himbeere',
+  'heidelbeer',
+  'heidelbeere',
+  'kirsch',
+  'kirsche',
+  'mango',
+  'maracuja',
+  'vanille',
+  'zitrone',
+  'zitronen',
+  'orange',
+  'apfel',
+  'banane',
+  'pfirsich',
+  'marille',
+  'kokos',
+  'haselnuss',
+  'nuss',
+  'karamell',
+  'honig',
+  'natur',
+  'chili',
+  'paprika',
+  'curry',
+  'knoblauch',
+  'kraeuter',
+  'salz',
+  'zimt',
+]);
+
+// SCKRL-954: processing words that move fresh produce to canned/jarred goods.
+const cannedMarkers = new Set(['passiert', 'passierte', 'gehackt', 'gehackte', 'geschaelt']);
+
+// SCKRL-954: widely sold brands whose products sit in one category. "strong" brands decide the
+// category even when another word matched ("Teekanne Salbei-Thymian" is tea, not a spice);
+// the rest are used only when nothing else matched. Curated by hand; no catalogue data.
+const brandCategories: Readonly<Record<string, { categoryId: ItemCategoryId; strong: boolean }>> = {
+  teekanne: { categoryId: 'drinks', strong: true },
+  kristallquelle: { categoryId: 'drinks', strong: true },
+  voeslauer: { categoryId: 'drinks', strong: true },
+  roemerquelle: { categoryId: 'drinks', strong: true },
+  gasteiner: { categoryId: 'drinks', strong: true },
+  alpro: { categoryId: 'dairy', strong: true },
+  rama: { categoryId: 'dairy', strong: true },
+  mowi: { categoryId: 'meat', strong: true },
+  knorr: { categoryId: 'pantry', strong: false },
+  maggi: { categoryId: 'pantry', strong: false },
+  barilla: { categoryId: 'pantry', strong: false },
+  kinder: { categoryId: 'snacks', strong: false },
+  manner: { categoryId: 'snacks', strong: false },
+  haribo: { categoryId: 'snacks', strong: false },
+  milka: { categoryId: 'snacks', strong: false },
+  "fisherman's friend": { categoryId: 'snacks', strong: true },
+  ricola: { categoryId: 'snacks', strong: true },
+  iglo: { categoryId: 'frozen', strong: true },
 };
 
 // Short abbreviations that collide with real words or prefixes; only expanded when the
@@ -122,6 +208,12 @@ const noiseTokens = new Set([
   'kl',
   'gr',
   'gew',
+  'kg',
+  'bio',
+  'ic',
+  'srd',
+  'wq',
+  'esl',
   'a',
   'b',
   'c',
@@ -146,14 +238,18 @@ export function normalizeReceiptToken(raw: string): NormalizedReceiptToken {
     // multipliers like "2 x" / "2x"
     .replace(/\b\d+\s*x\b/g, ' ')
     // pack sizes, fat %, weight lines
-    .replace(/\b\d+(?:[,.]\d+)?\s*(?:kg|g|gr|mg|ml|cl|l|ltr|stk|st|%)(?=\s|$|[^a-z])/g, ' ')
+    .replace(/\b\d+(?:[,.]\d+)?\s*(?:kg|g|gr|mg|ml|cl|l|lt|ltr|stk|st|%)(?=\s|$|[^a-z])/g, ' ')
     .replace(/\b\d+(?:[,.]\d+)?\s*(?:kg|g)?\s*\/\s*kg\b/g, ' ')
+    // German elision: "Reis-/Maisw." and "Obst- und Gemuesesaft" share the last word's head,
+    // which decides the category, so the elided first part is dropped (SCKRL-954).
+    .replace(/\b[a-z]+-\s*(?:\/|und\b|&|,)\s*/g, '')
     .replace(/[!*/_()"'+:;,]/g, ' ')
     .replace(/\bh-milch\b/g, 'haltbarmilch')
     .replace(/-/g, ' ')
     .replace(/\b\d+\b/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+    .replace(leadingChainCodes, '');
 
   let chainHint: RetailChainId | null = null;
 
@@ -179,7 +275,7 @@ export function normalizeReceiptToken(raw: string): NormalizedReceiptToken {
       }
       return abbreviations[bare] ?? bare;
     })
-    .filter((token) => token.length > 0 && !noiseTokens.has(token));
+    .filter((token) => token.length > 1 && !noiseTokens.has(token));
 
   return { chainHint, norm: tokens.join(' '), tokens };
 }
@@ -202,7 +298,8 @@ export const austrianAliasSeed: readonly SeedEntry[] = [
       'schlagobers|obers|kaffeeobers|sauerrahm|creme fraiche|butter|teebutter|kaese|bergkaese|emmentaler|gouda|' +
       'edamer|mozzarella|feta|parmesan|frischkaese|camembert|brie|gorgonzola|raclette|schmelzkaese|hartkaese|' +
       'eier|freilandeier|bodenhaltung eier|pudding|milchreis|mascarpone|ricotta|halloumi|cottage cheese|' +
-      'trinkjoghurt|hafer drink|haferdrink|sojadrink|mandeldrink|almdudler joghurt',
+      'trinkjoghurt|hafer drink|haferdrink|sojadrink|mandeldrink|almdudler joghurt|kefirdrink|joghurtdrink|' +
+      'milchdrink|margarine|sojajoghurt',
   ),
   ...c(
     'produce',
@@ -228,7 +325,7 @@ export const austrianAliasSeed: readonly SeedEntry[] = [
     'brot|semmel|kaisersemmel|kornspitz|weckerl|baguette|ciabatta|toastbrot|toast|vollkornbrot|roggenbrot|' +
       'bauernbrot|schwarzbrot|mischbrot|croissant|kipferl|plunder|krapfen|brioche|striezel|laugenstange|' +
       'brezel|salzstangerl|knaeckebrot|tortilla|wraps|fladenbrot|zwieback|topfengolatsche|nussschnecke|' +
-      'mohnflesserl|bauernbrot laib|dinkelbrot|burger buns',
+      'mohnflesserl|bauernbrot laib|dinkelbrot|burger buns|broetchen|vollkornbroetchen|toastbroetchen',
   ),
   ...c(
     'drinks',
@@ -257,7 +354,7 @@ export const austrianAliasSeed: readonly SeedEntry[] = [
       'manner schnitten|waffeln|schnitten|schokolade|milka|ritter sport|lindt|mozartkugel|bensdorp|' +
       'gummibaerchen|haribo|bonbons|zuckerl|muesliriegel|nuesse|erdnuesse|cashews|studentenfutter|mandeln|' +
       'pralinen|lebkuchen|kuchen|muffin|donut|riegel|knabbergebaeck|salzstangen|reiswaffeln|' +
-      'mannerschnitten|kinder riegel|pick up|twix|snickers|mars',
+      'mannerschnitten|kinder riegel|pick up|twix|snickers|mars|cookies|maiswaffeln|hustenbonbons',
   ),
   ...c(
     'spices',
@@ -273,7 +370,8 @@ export const austrianAliasSeed: readonly SeedEntry[] = [
       'eiernudeln|spaetzle|gnocchi|lasagne|couscous|bulgur|quinoa|haferflocken|muesli|cornflakes|' +
       'oel|olivenoel|sonnenblumenoel|rapsoel|kernoel|kuerbiskernoel|linsen|semmelbroesel|paniermehl|' +
       'pesto|tomatensauce|nudelsauce|fertigsuppe|instantnudeln|kaffeepads|kapseln|puddingpulver|' +
-      'schokostreusel|backmischung|kakao pulver|maisstaerke|haferkleie|chiasamen|sonnenblumenkerne|kuerbiskerne',
+      'schokostreusel|backmischung|kakao pulver|maisstaerke|haferkleie|chiasamen|sonnenblumenkerne|kuerbiskerne|' +
+      'noodles|datteln|rosinen|trockenobst|mohn|zitronensaeure|natron|gelatine',
   ),
 ];
 
@@ -318,9 +416,41 @@ export function trigramSimilarity(a: string, b: string): number {
 
 export const fuzzyThreshold = 0.55;
 
+// Single-word aliases, longest first, for compound-head lookup ("mehrkornbroetchen" -> "broetchen").
+const compoundHeads = [...seedIndex.keys()]
+  .filter((alias) => !alias.includes(' ') && alias.length >= 4)
+  .sort((a, b) => b.length - a.length);
+
+function compoundHead(token: string): string | null {
+  // The remaining prefix must be a real word part (>= 3 letters), so "preis" never yields "reis".
+  return (
+    compoundHeads.find((alias) => token.length >= alias.length + 3 && token.endsWith(alias)) ?? null
+  );
+}
+
+const brandIndex = new Map(
+  Object.entries(brandCategories).map(([brand, value]) => [
+    normalizeReceiptToken(brand).norm,
+    value,
+  ]),
+);
+
+function findBrand(
+  norm: string,
+): { brand: string; categoryId: ItemCategoryId; strong: boolean } | null {
+  const padded = ` ${norm} `;
+  for (const [brand, value] of brandIndex) {
+    if (brand && padded.includes(` ${brand} `)) {
+      return { brand, ...value };
+    }
+  }
+  return null;
+}
+
 // Generic category overrides applied after a base match:
 // - a "tk"/"tiefkuehl" marker makes the item frozen ("TK Spinat", "Putenbr. TK");
-// - chocolate compounds are snacks even when they contain milk tokens ("Vollmilchschokolade").
+// - chocolate compounds are snacks even when they contain milk tokens ("Vollmilchschokolade");
+// - processed produce ("Passierte Tomaten", "Gehackte Paradeiser") is canned.
 function applyCategoryOverrides(match: AliasMatch, tokens: readonly string[]): AliasMatch {
   const chocolate = tokens.find((token) => token.includes('schokolade'));
   if (!match.categoryId) {
@@ -335,60 +465,136 @@ function applyCategoryOverrides(match: AliasMatch, tokens: readonly string[]): A
   if (chocolate) {
     return { ...match, categoryId: 'snacks' };
   }
+  if (match.categoryId === 'produce' && tokens.some((token) => cannedMarkers.has(token))) {
+    return { ...match, categoryId: 'canned' };
+  }
   return match;
 }
 
 // Scores map onto the existing confidence tiers: >=0.85 high, >=0.65 mid, else needs_review.
 export function matchReceiptAlias(raw: string): AliasMatch {
-  const { tokens } = normalizeReceiptToken(raw);
-  return applyCategoryOverrides(matchBaseAlias(raw), tokens);
+  const { norm, tokens } = normalizeReceiptToken(raw);
+  if (!norm || isNonItemLine(raw)) {
+    return { alias: null, categoryId: null, method: 'none', score: 0 };
+  }
+  return applyCategoryOverrides(applyBrand(matchBaseAlias(norm, tokens), norm), tokens);
 }
 
-function matchBaseAlias(raw: string): AliasMatch {
-  const { norm, tokens } = normalizeReceiptToken(raw);
-  const none: AliasMatch = { alias: null, categoryId: null, method: 'none', score: 0 };
-
-  if (!norm || isNonItemLine(raw)) {
-    return none;
+// A strong brand decides the category; any brand fills in when nothing else matched.
+function applyBrand(match: AliasMatch, norm: string): AliasMatch {
+  const brand = findBrand(norm);
+  if (!brand || match.method === 'exact' || match.categoryId === brand.categoryId) {
+    return match;
   }
+  if (match.categoryId && !brand.strong) {
+    return match;
+  }
+  return {
+    alias: brand.brand,
+    categoryId: brand.categoryId,
+    method: 'brand',
+    score: brand.strong ? 0.7 : 0.6,
+  };
+}
 
+type Candidate = {
+  readonly alias: string;
+  readonly categoryId: ItemCategoryId;
+  readonly method: 'token' | 'compound';
+  readonly start: number;
+  readonly size: number;
+  readonly flavourOnly: boolean;
+};
+
+function collectCandidates(tokens: readonly string[]): Candidate[] {
+  const candidates: Candidate[] = [];
+  const isFlavourSpan = (start: number, size: number) =>
+    tokens.slice(start, start + size).every((token) => flavourTokens.has(token));
+  const push = (alias: string, method: Candidate['method'], start: number, size: number) => {
+    const categoryId = seedIndex.get(alias);
+    if (categoryId && alias.length >= 3) {
+      candidates.push({
+        alias,
+        categoryId,
+        method,
+        start,
+        size,
+        flavourOnly: isFlavourSpan(start, size),
+      });
+    }
+  };
+
+  // Contiguous runs shorter than the whole line (the whole line is the exact check).
+  for (let size = tokens.length - 1; size >= 1; size -= 1) {
+    for (let start = 0; start + size <= tokens.length; start += 1) {
+      push(tokens.slice(start, start + size).join(' '), 'token', start, size);
+    }
+  }
+  // Compounds written as two words ("Muesli Riegel" -> "muesliriegel").
+  for (let start = 0; start + 1 < tokens.length; start += 1) {
+    push(`${tokens[start]}${tokens[start + 1]}`, 'token', start, 2);
+  }
+  // Unknown compounds whose head is a known alias ("Buttercroissant" -> "croissant").
+  tokens.forEach((token, start) => {
+    if (!seedIndex.has(token)) {
+      const head = compoundHead(token);
+      if (head) {
+        push(head, 'compound', start, 1);
+      }
+    }
+  });
+  return candidates;
+}
+
+function matchBaseAlias(norm: string, tokens: readonly string[]): AliasMatch {
   const exact = seedIndex.get(norm);
   if (exact) {
     return { alias: norm, categoryId: exact, method: 'exact', score: 0.9 };
   }
 
-  // Longest contiguous token run that is a known alias (e.g. "bergkaese gerieben").
-  for (let size = tokens.length - 1; size >= 1; size -= 1) {
-    for (let start = 0; start + size <= tokens.length; start += 1) {
-      const phrase = tokens.slice(start, start + size).join(' ');
-      const hit = seedIndex.get(phrase);
-      if (hit && phrase.length >= 3) {
-        return { alias: phrase, categoryId: hit, method: 'token', score: 0.75 };
-      }
-    }
+  // Prefer real product words over flavours, then the longest span, then a direct alias over a
+  // compound head, then the earliest position (receipts print the product before its variety).
+  const candidates = collectCandidates(tokens);
+  const product = candidates.filter((candidate) => !candidate.flavourOnly);
+  const [best] = (product.length > 0 ? product : candidates).sort(
+    (a, b) =>
+      b.size - a.size ||
+      Number(a.method === 'compound') - Number(b.method === 'compound') ||
+      a.start - b.start,
+  );
+  if (best) {
+    return {
+      alias: best.alias,
+      categoryId: best.categoryId,
+      method: best.method,
+      // A flavour word alone ('Apfel Gala') is a weak signal: always route it to review.
+      score: best.flavourOnly ? 0.55 : best.method === 'compound' ? 0.7 : 0.75,
+    };
   }
 
-  let best: { alias: string; categoryId: ItemCategoryId; sim: number } | null = null;
+  let fuzzy: { alias: string; categoryId: ItemCategoryId; sim: number; flavour: boolean } | null =
+    null;
   for (const token of tokens.length > 1 ? [norm, ...tokens] : [norm]) {
     if (token.length < 4) {
       continue;
     }
     for (const [alias, categoryId] of seedIndex) {
       const sim = trigramSimilarity(token, alias);
-      if (sim >= fuzzyThreshold && (!best || sim > best.sim)) {
-        best = { alias, categoryId, sim };
+      if (sim >= fuzzyThreshold && (!fuzzy || sim > fuzzy.sim)) {
+        fuzzy = { alias, categoryId, sim, flavour: flavourTokens.has(token) };
       }
     }
   }
 
-  if (best) {
+  if (fuzzy) {
     return {
-      alias: best.alias,
-      categoryId: best.categoryId,
+      alias: fuzzy.alias,
+      categoryId: fuzzy.categoryId,
       method: 'fuzzy',
-      score: Math.round((0.4 + best.sim * 0.4) * 1000) / 1000,
+      // A near-match on a flavour word ("XYZ Erdbeer") is as weak as a flavour-only match.
+      score: fuzzy.flavour ? 0.55 : Math.round((0.4 + fuzzy.sim * 0.4) * 1000) / 1000,
     };
   }
 
-  return none;
+  return { alias: null, categoryId: null, method: 'none', score: 0 };
 }

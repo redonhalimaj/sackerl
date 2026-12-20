@@ -6,7 +6,7 @@ tags: [code-map, generated]
 
 [[Sackerl Code Map]] · [[Method Correlations]] · [[Maintenance]]
 
-Generated from 96 runtime TypeScript files and 15 SQL migrations: **791 named callables**, **1444 resolved relationships**, **102 module notes**.
+Generated from 96 runtime TypeScript files and 15 SQL migrations: **797 named callables**, **1449 resolved relationships**, **102 module notes**.
 
 Open a module to see each method, its source line, what it calls and what uses it. In Obsidian, open its Local graph to explore connected modules.
 
@@ -100,7 +100,7 @@ Open a module to see each method, its source line, what it calls and what uses i
 | [[Methods - packages-api-client-src-auth\|packages/api-client/src/auth.ts]] | 15 |
 | [[Methods - packages-api-client-src-items\|packages/api-client/src/items.ts]] | 64 |
 | [[Methods - packages-api-client-src-profile\|packages/api-client/src/profile.ts]] | 24 |
-| [[Methods - packages-api-client-src-receipt-aliases\|packages/api-client/src/receipt-aliases.ts]] | 10 |
+| [[Methods - packages-api-client-src-receipt-aliases\|packages/api-client/src/receipt-aliases.ts]] | 16 |
 | [[Methods - packages-api-client-src-receipt-parsing\|packages/api-client/src/receipt-parsing.ts]] | 22 |
 | [[Methods - packages-api-client-src-receipt-placement\|packages/api-client/src/receipt-placement.ts]] | 11 |
 | [[Methods - packages-api-client-src-receipts\|packages/api-client/src/receipts.ts]] | 67 |

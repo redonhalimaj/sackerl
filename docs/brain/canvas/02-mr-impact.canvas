@@ -3,7 +3,7 @@
     {
       "id": "summary",
       "type": "text",
-      "text": "## Change impact · eb7d51146a → working tree\n\n0 changed source or test files · 0 pipelines to review · 0 unmapped\n\nMatches use file paths. Inspect the diff and indirect callers before choosing tests.",
+      "text": "## Change impact · eb7d51146a → working tree\n\n3 changed source or test files · 0 pipelines to review · 3 unmapped\n\nMatches use file paths. Inspect the diff and indirect callers before choosing tests.",
       "x": 0,
       "y": -250,
       "width": 1280,
@@ -11,14 +11,14 @@
       "color": "1"
     },
     {
-      "id": "empty",
+      "id": "unmapped",
       "type": "text",
-      "text": "### No source changes in this comparison\n\n[[canvas/01-pipelines.canvas|Browse pipelines]] · [[Sackerl/CODEMAP|Find a method]]",
-      "x": 0,
+      "text": "### Check by hand\n\n- `apps/web/package.json`\n- `packages/api-client/src/receipt-aliases.ts`\n- `packages/api-client/src/receipt-parsing.test.ts`",
+      "x": -720,
       "y": 0,
-      "width": 580,
-      "height": 180,
-      "color": "4"
+      "width": 650,
+      "height": 325,
+      "color": "2"
     }
   ],
   "edges": []

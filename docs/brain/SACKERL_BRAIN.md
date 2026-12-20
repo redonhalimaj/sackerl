@@ -33,4 +33,4 @@ Pick an action. Open its canvas for the step sequence or its note for requiremen
 
 ## Coverage
 
-22 workflows · 53 source files in explicit steps · 147 distinct step methods · 791 indexed callables. See [[COVERAGE]] for boundaries. Shared method counts exclude file-only matches.
+22 workflows · 53 source files in explicit steps · 147 distinct step methods · 797 indexed callables. See [[COVERAGE]] for boundaries. Shared method counts exclude file-only matches.

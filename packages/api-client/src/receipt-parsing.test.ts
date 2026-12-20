@@ -167,6 +167,54 @@ describe('SCKRL-921 Austrian receipt alias spike (synthetic fixtures)', () => {
     },
   );
 
+  // SCKRL-954: generic rules, synthetic lines only (no private receipt text).
+  it.each([
+    ['Dinkelbrötchen 4 Stk 1,99', 'bakery', 'compound'],
+    ['Bauernkrapfen 0,89', 'bakery', 'compound'],
+    ['Kirschsaft 1L 2,49', 'drinks', 'compound'],
+    ['Joghurt Erdbeer 500g 1,29', 'dairy', 'token'],
+    ['Chips Paprika 150g 1,99', 'snacks', 'token'],
+    ['Muesli Riegel 6 Stk 2,19', 'snacks', 'token'],
+    ['Gehackte Paradeiser 400g 0,99', 'canned', 'token'],
+    ['Obst- und Gemuesesaft 1L 1,79', 'drinks', 'compound'],
+    ['IC Clever Vollm. 1L 1,09', 'dairy', 'exact'],
+    ['ESL Schlago. 250ml 1,59', 'dairy', 'exact'],
+    ['Teekanne Rosmarin Ingwer 20 Btl 2,49', 'drinks', 'brand'],
+    ['Knorr Fix Bolognese 0,99', 'pantry', 'brand'],
+    ["Fisherman's Friend Mint 1,49", 'snacks', 'brand'],
+  ] as const)('SCKRL-954 matches %s', (raw, categoryId, method) => {
+    expect(matchReceiptAlias(raw)).toMatchObject({ categoryId, method });
+  });
+
+  it('drops chain line codes before house-brand detection', () => {
+    expect(normalizeReceiptToken('IC Clever Vollm. 1L 1,09')).toMatchObject({
+      chainHint: 'billa',
+      norm: 'vollmilch',
+    });
+  });
+
+  it('routes a flavour-only match to review', () => {
+    expect(matchReceiptAlias('Apfel Gala 1kg 2,49')).toMatchObject({
+      categoryId: 'produce',
+      score: 0.55,
+    });
+  });
+
+  it('routes a fuzzy flavour-word match to review', () => {
+    expect(matchReceiptAlias('XYZ Erdbeer 1,99')).toMatchObject({ method: 'fuzzy', score: 0.55 });
+  });
+
+  it('keeps a direct product word over a weak brand', () => {
+    expect(matchReceiptAlias('Knorr Suppenwuerfel 6 Stk 1,49')).toMatchObject({
+      categoryId: 'spices',
+      method: 'token',
+    });
+  });
+
+  it('never treats a short prefix as a compound ("Preis" is not "Reis")', () => {
+    expect(matchReceiptAlias('Preis 1,99').method).toBe('none');
+  });
+
   it('ships a seed of roughly 300 normalized aliases', () => {
     expect(aliasSeedSize()).toBeGreaterThanOrEqual(280);
   });
