@@ -73,6 +73,15 @@ jobs:
             exit 1
           fi
 
+      # SCKRL-934 / 933 B4: pin the CLI instead of using whatever is on the runner's PATH.
+      - name: Set up pinned Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.0.0
+
+      - name: Show Supabase CLI version
+        run: supabase --version
+
       - name: Show pending migrations
         run: supabase db push --dry-run --db-url "$SUPABASE_DB_URL"
 
