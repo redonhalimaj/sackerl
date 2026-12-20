@@ -89,4 +89,4 @@ later: add a `dependabot.yml` or turn off automatic security updates if the nois
 - Of GitHub's 152 alerts, 135 were already out of range on `dev` before this branch, and this branch
   fixes 14 more. 3 remain (`css-what`). See the
   [Codex QA entry](../agents/codex-claude-handoff.md#sckrl-934-r1-codex-to-claude).
-- The CI pin has only been reviewed statically. The first authorized `dev` push exercises it.
+- CI pin verified live on 2026-12-20: run `50613862717` (`b6cea65`) installed Supabase CLI 3.0.0 through `supabase/setup-cli@v1` and reported the remote database up to date.
