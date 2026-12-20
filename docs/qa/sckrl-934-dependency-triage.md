@@ -21,13 +21,13 @@ was computed by matching every open alert's vulnerable range against the version
 | Package | Before → after | Path | Advisories | Reach |
 | --- | --- | --- | --- | --- |
 | `vite` (devDep + override) | 6.4.5 → 6.4.6 | root, used by vitest | GHSA-p4f5-76q4-ffq7 **critical**, dev server RCE when network-exposed | dev only |
-| `cross-spawn@^7` override | 7.0.6 → 7.1.2 | eslint | GHSA-ghv9-86vm-4v8m **critical**, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f high (Windows) | dev only |
+| `cross-spawn@^7` override | 7.0.6 → 7.1.2 | eslint, Expo/React Native CLI | GHSA-ghv9-86vm-4v8m **critical**, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f high (Windows) | dev only |
 | `ws@^7` / `ws@^8` overrides | 7.5.13 → 7.5.16 / 8.22.1 → 8.23.4 | `@expo/cli`, react-native dev tools | GHSA-37g9-w4hg-h9qr high, pong DoS | dev server / Metro |
 | `next` (apps/web) | 15.5.28 → 15.5.31 | web app | GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385 moderate | **shipped web runtime** |
 | `node-forge` override | 1.4.2 → 1.4.5 | `@expo/cli` | 4 moderate, 2 low | dev tooling |
 | `semver@^6` override | 6.3.1 → 6.3.2 | Expo / Babel | GHSA-rfgr-cjwv-66j6 moderate | build tooling |
 | `terser` override | 5.47.1 → 5.51.4 | vite | GHSA-6jpm-p5cq-9q44 moderate | dev only |
-| `minimatch@^10` override | 10.2.6 → 11.0.19 (major) | typescript-eslint | GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 moderate | lint only |
+| `minimatch@^10` override | 10.2.6 → 11.0.19 (major) | typescript-eslint, `@expo/fingerprint` | GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 moderate | lint and build tooling |
 
 **CI (933 B4):** `migrations-dev` now installs Supabase CLI **3.0.0** with `supabase/setup-cli@v1`
 and prints the version before the dry run. Before, it used whatever was on the runner's PATH
@@ -79,3 +79,14 @@ later: add a `dependabot.yml` or turn off automatic security updates if the nois
 - No push, no `dev` deploy and no Dependabot alert dismissals. The GitHub alert state changes only
   when `main` receives these fixes.
 - No mobile device or simulator run (edge case 2).
+
+## QA corrections (Codex R1 pass, 2026-12-19)
+
+- `cross-spawn` also reaches Expo/React Native CLI tooling, not only ESLint.
+- `minimatch` 11 is also used by `@expo/fingerprint`. Codex compared ESLint file coverage (73 web,
+  52 mobile, 19 api-client, 16 UI, 3 tokens) and the Expo fingerprint hash with the old and new
+  resolutions and found them identical.
+- Of GitHub's 152 alerts, 135 were already out of range on `dev` before this branch, and this branch
+  fixes 14 more. 3 remain (`css-what`). See the
+  [Codex QA entry](../agents/codex-claude-handoff.md#sckrl-934-r1-codex-to-claude).
+- The CI pin has only been reviewed statically. The first authorized `dev` push exercises it.

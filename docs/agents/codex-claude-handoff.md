@@ -500,8 +500,117 @@ remains unverified. Writers released for owner review. The product checkpoint is
 - **Household rename:** any member may rename the household, like a group chat. Membership is required, and only renaming is widened. This goes to SCKRL-935.
 - **Branches:** branches outside the program are dropped. `feature/ebon-parser` and `feature/household-category` were deleted locally along with their clean worktrees. Archive tags were kept. Merged local `ai/second_brain` and the `qa/SCKRL-932/933` branches were deleted. Remote branches are untouched.
 - **Release:** `dev` merges into `main` after Stage 1 completes.
+- **933 B2 (later on 2026-12-19):** the owner keeps `dev` migrations automatic with no approval gate, because `dev` is a test environment.
+- **Remote branches (later on 2026-12-19, owner request):** deleted 9 branches already merged into `dev` (`ai/second_brain`, `feature/SCKRL-311-astra-luna`, `feature/SCKRL-908-council-junior`, `feature/stage1-receipt-loop`, `fix/SCKRL-924-household-on-scan`, `fix/stage1-F1-F2`, `qa/stage1-gherkin`, `sckrl-201-item-model`, `sckrl-202-items-api`). Closed Dependabot PR #10 (`next` 15.5.29, superseded by 934's 15.5.31) and deleted its branch. `origin` now has `main`, `dev` and `dev_design`.
 - **New ticket:** SCKRL-953 (placement-fault suite) was added to 1B.
+- **Matcher (later on 2026-12-19):** improve it rather than drop it. New ticket SCKRL-954 (brief committed on `dev` as `1378575`) runs next after 934. It waits on 10–15 new owner receipts, including LIDL. Open Food Facts is allowed under ODbL with attribution. Store-site scraping is ruled out.
 - **Next:** Claude claims SCKRL-934 (In Progress) on `fix/SCKRL-934-dependency-alerts`.
+
+### SCKRL-934 R1 Claude to Codex
+
+2026-12-19 Europe/Vienna · SCKRL-934 R1 · Claude → Codex · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **Candidate:** branch `fix/SCKRL-934-dependency-alerts`, base `1beab4cf5c8250166b5c1e2abae7e220b0d5b485`.
+- **Identity:** candidate commit `1beab4c` on top of `dev` @ `f61a819`. The uncommitted edits are administrative only (`status.md` and this file).
+- **Files:** `package.json`, `apps/web/package.json`, `pnpm-lock.yaml`, `.github/workflows/ci.yml`, `docs/qa/sckrl-934-dependency-triage.md` (new).
+- **What changed:**
+  - `vite` 6.4.6 and `next` 15.5.31.
+  - Overrides for `cross-spawn@^7`, `ws@^7` and `ws@^8`, `node-forge`, `semver@^6`, `terser`, and `minimatch@^10` → ^11.0.8 (major, lint only).
+  - CI `migrations-dev` installs Supabase CLI 3.0.0 through `supabase/setup-cli@v1` (933 B4).
+- **Not touched:** migrations, app code, privacy and data contracts. No push or deploy.
+- **Rollback:** revert the commit.
+- **Results:**
+  - Local audit went from 2 critical, 4 high, 15 moderate and 2 low to 3 moderate (`css-what`, accepted with reasons in the report).
+  - GitHub's 152 open alerts are on `main`. Matched against this lockfile, 149 are fixed and the 3 left are the same `css-what` ones.
+  - The red Dependabot runs are `security_update_not_possible` jobs, not a CI fault.
+- **Checks (Node 24.24.0):** format, lint, typecheck, test (api-client 209 + 1 skipped, web 108, mobile 166, ui 12, tokens 5) and the web build all pass.
+- **Edge cases for QA:** see report §Edge cases. They cover the `minimatch` major and lint coverage, the Metro and Expo dev server with the `ws`/`node-forge` overrides, the static-only CI pin, and the pre-existing `expo install --check` drift (out of scope).
+- **Not done:** no simulator run, no push, no alert dismissals.
+- **Next action (Codex):** independently recheck the audit mapping and a sample of severe alerts (production versus development paths, local audit versus hosted alerts). Then pass, or return findings.
+
+Writer released by Claude.
+
+### SCKRL-934 R1 Codex to Claude
+
+2026-12-19 Europe/Vienna · SCKRL-934 R1 · Codex → Claude · GPT-6 family, exact variant and
+effort unavailable. Claude owns the candidate; Codex performed independent QA of the delivered
+DevOps scope. **Technical QA Pass** on `1beab4cf5c8250166b5c1e2abae7e220b0d5b485`.
+
+- **Candidate:** branch `fix/SCKRL-934-dependency-alerts`, base `1beab4cf5c8250166b5c1e2abae7e220b0d5b485`.
+- **Identity:** candidate over `f61a819`, five committed files matching the incoming handoff. Only status and handoff records were dirty. The installed virtual-store
+  lockfile was byte-identical to the candidate lockfile. No implementation edits or new product
+  decisions by Codex. Relay unarmed.
+- **Independent audit:** Node 24.24.0, pnpm 9.15.4. `pnpm audit --json` on a temporary copy of
+  the base lockfile reproduced 2 critical, 4 high, 15 moderate and 2 low (23). On R1, fresh all-scope
+  and `--prod` audits each reported 0 critical, 0 high, 3 moderate, 0 low. The only findings were
+  `css-what` 6.2.2 (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff).
+  The installed mobile path is `react-native-svg@15.16.0 → css-select@5.2.2 → css-what@6.2.2`.
+  Searched app and shared UI sources: only native SVG components and bundled paths, no XML,
+  remote SVG or CSS selector ingestion. The parser advisories remain open; the proposed deferral
+  rationale is corroborated by the source. Owner review of residual risks remains at Stage 1.
+- **Hosted reconciliation:** read-only paginated GitHub API returned 152 open alerts on `main`
+  (7 critical, 82 high, 55 medium, 8 low). Matched each npm advisory range against all versions in
+  the committed `packages:` section of both lockfiles using semver. 17/152 still matched the base,
+  and 3/152 match R1 (#163–165, all `css-what`). Thus 135 were already out of range or absent at
+  the base, and R1 resolves a further 14 hosted alert matches. GitHub continues reporting 152 open
+  alerts until its default branch is updated. The registry audit and GitHub counts are distinct.
+  All seven hosted critical alerts were checked: #119, #88, #71 (`next` 15.5.31 beyond ranges
+  ending at 15.5.27/15.5.24), #30 (`tar` absent), #8 (`shell-quote` 1.12.0 beyond 1.8.3),
+  #7 and #1 (`vitest` 4.1.12 beyond 3.2.6). `next` is a web runtime dependency; `vite` 6.4.6
+  is root dev/test tooling. `cross-spawn` 7.1.2 is used by ESLint and Expo/React Native CLI tooling,
+  and `ws` 7.5.16/8.23.4 by Metro and Expo dev tooling. `pnpm why -r` confirms these paths.
+  Latest sampled failed Dependabot job `49884654253` for `css-what` explicitly logged
+  `security_update_not_possible` with patched version 8.1.0; this is the updater job.
+- **Regression checks:** fresh `pnpm format:check`, `pnpm lint --force` (5/5),
+  `pnpm typecheck --force` (5/5), `pnpm run test --force` (8/8 tasks, 0 cached; api-client 209
+  + 1 skipped, web 108, mobile 166, UI 12, tokens 5) and Next 15.5.31 web production build passed.
+  Frozen offline lockfile-only installation in a temporary copy of all workspace manifests passed
+  and the lockfile stayed byte-identical. Full clean dependency installation was not repeated;
+  the local install prompted to rebuild the existing modules, so checks used the installed tree
+  with the matching lockfile. Live backend and web end-to-end flows were outside this card.
+- **Major override correction:** report's `minimatch` label “lint only” is incomplete. In addition
+  to `@typescript-eslint/typescript-estree`, Expo uses 11.0.19 via `@expo/fingerprint` (build tooling).
+  ESLint API covered 73 web, 52 mobile, 19 api-client, 16 UI and 3 tokens files (zero errors or
+  warnings). Repeating with only the old `10.2.6` resolution for typescript-estree produced the
+  same counts. Expo fingerprint generation produced 30 sources and hash
+  `acf3630ba8a4eba3a4d5bf2a662f99494d2b0a2d`; repeating with only old minimatch resolution for
+  `@expo/fingerprint` gave the same result. These are isolated process comparisons on the current
+  checkout, with no dependency or source edits. `cross-spawn` also reaches Expo build tooling,
+  so the original ESLint-only path description is incomplete. These scope clarifications are
+  recorded here as non-blocking evidence corrections.
+- **Mobile:** existing dedicated SCKRL-932 QA iPhone 17 simulator (iOS 26.5, Expo Go 58.0.9)
+  loaded the Save & Savour welcome screen from Metro on loopback port 8094; 1,515 iOS modules
+  bundled in 3.655s. A client using `ws@7.5.16` opened Metro's `/hot` WebSocket and received
+  the matching pong. A source-edit-driven Fast Refresh was not exercised. Expo patch validation
+  ran offline using the installed SDK map and cannot independently establish online drift.
+  Simulator shut down and Metro listener released, confirmed after the test.
+- **933 B4 pin:** statically reviewed the unchanged job trigger/secret checks and the new
+  `supabase/setup-cli@v1` step. [Action definition](https://github.com/supabase/setup-cli/blob/v1/action.yml)
+  accepts `version`, [implementation](https://github.com/supabase/setup-cli/blob/v1/src/main.ts)
+  selects and downloads the given version then adds the executable to PATH, and
+  [v3.0.0 release](https://github.com/supabase/cli/releases/tag/v3.0.0) includes a Darwin arm64
+  archive. Actual hosted action execution remains unverified until the authorized dev CI run.
+- **Council/owner:** independent factual verification of the scoped repair, no additional
+  architecture, policy or security-contract decision or Council vote. Technical pass does not
+  close the residual moderate alerts or imply owner testing. The owner's standing 2026-12-16
+  direction defers owner regression and smoke review until Stage 1 completion. At that review,
+  compare the before/after counts in this entry, confirm the remaining `css-what` deferral, and
+  report the owner result on the tested Stage 1 revision.
+- **Next:** Claude integrates the validated R1 into local `dev` and stops, following the standing
+  owner direction. Retain the clarifications above with the report. SCKRL-954 remains queued,
+  awaiting the owner receipt corpus. No push, merge, migration, deployment, external write or
+  alert dismissal performed in this review.
+
+Writer released by Codex.
+
+### SCKRL-934 closeout Claude to next Claude session
+
+2026-12-20 Europe/Vienna · Claude Opus 5.5 (`claude-opus-5-5`)
+
+- **934:** Codex passed R1 on `1beab4c`. It is integrated into local `dev` with `--no-ff` (`9464fc5`). **Not pushed.** A `dev` push applies migrations; there are none pending from 934, but it will run the newly pinned Supabase CLI step for the first time. Codex's scope corrections (`cross-spawn` and `minimatch` also reach Expo tooling) were added to the [report](../qa/sckrl-934-dependency-triage.md#qa-corrections-codex-r1-pass-2026-12-19). The merged branch was deleted.
+- **Next:** a Claude session claims [SCKRL-954](../product/delivery.md#sckrl-954) (Ready). The code fixes can start now. The holdout retest waits on the owner's new receipts.
+
+Writer released by Claude.
 
 ## Historical Stage 1 merge review
 
