@@ -2,13 +2,13 @@
 
 ## Current work checkpoint
 
-**Next up for Claude** · [SCKRL-954 — Improve receipt category suggestions](docs/product/delivery.md#sckrl-954)
-· Ready · Stage 1C · No active writer · The retest needs the owner's new receipts
+**Active** · [SCKRL-954 — Improve receipt category suggestions](docs/product/delivery.md#sckrl-954)
+· In Progress · Stage 1C · Writer: Claude Opus 5.5 (`claude-opus-5-5`), claimed 2026-12-20 from `dev` @ `600a528` on `fix/SCKRL-954-category-suggestions`
 
 | What you need to know | Latest |
 | --- | --- |
 | What landed | SCKRL-934 passed Codex QA and was integrated into local `dev` (`9464fc5`, not pushed): dependency audit 23 → 3 accepted `css-what` moderates, Supabase CLI pinned to 3.0.0. SCKRL-931, 932 and 933 accepted and integrated into `dev`. SCKRL-952 closed with an owner pass on 2026-12-19. **933 B1 and B3 resolved:** the stale queued runs were cancelled, and CI runs `50399112295` (`eb7d511`) and `50494793772` (`9320952`) passed checks and ran `migrations-dev`, which reported "Remote database is up to date", so F3 `20261216100000` is recorded in the hosted history. |
-| What happens next | A Claude session claims SCKRL-954 (owner direction 2026-12-19). Code fixes can start now. The fair retest needs 10–15 new owner receipts, including LIDL, as photos or jö/Lidl Plus digital receipts, in `.local/receipt-corpus/`. **Standing owner direction (2026-12-16):** Claude implements and records edge cases, Codex validates, a validated ticket is integrated into local `dev`, then Claude stops. The owner validates at Stage 1 completion. The owner pushed `dev` (`b6cea65`) on 2026-12-20. CI run `50613862717` passed checks, installed the pinned Supabase CLI 3.0.0 and reported the remote database up to date (933 B4 verified live). |
+| What happens next | Claude implements the SCKRL-954 code fixes (main-noun priority, chain prefixes, truncations) against the existing 69-line corpus, which is now the **tuning set**. The fair verdict needs a new holdout: 10–15 owner receipts, including LIDL, in `.local/receipt-corpus/`. The Open Food Facts brand list waits for the Council's licence decision. **Standing owner direction (2026-12-16):** Claude implements, Codex validates, the ticket is integrated into local `dev`, then Claude stops. |
 | Your next check | Deferred to Stage 1 completion: regression and smoke suite you run yourself. Then `dev` merges into `main` (owner decision 2026-12-19). |
 | Still open | F3 Council vote (folded into 935), matcher improvement (SCKRL-954), placement-fault suite (SCKRL-953), real media and OCR, physical reminder tests and the pilot. |
 | Last handoff | [SCKRL-934 closeout Claude to next Claude session](docs/agents/codex-claude-handoff.md#sckrl-934-closeout-claude-to-next-claude-session) · 2026-12-20 |
@@ -66,7 +66,7 @@ and decision. A dash means no review recorded. Update the checkpoint and row tog
 
 | Ticket | Task | State | Review |
 | --- | --- | --- | --- |
-| [SCKRL-954](docs/product/delivery.md#sckrl-954) | Improve receipt category suggestions | Ready | — |
+| [SCKRL-954](docs/product/delivery.md#sckrl-954) | Improve receipt category suggestions | In Progress | — |
 | [SCKRL-946](docs/product/delivery.md#sckrl-946) | Prepare installable test builds | Todo | — |
 | [SCKRL-316](docs/product/delivery.md#sckrl-316) | Decide private media handling | Todo | — |
 | [SCKRL-317](docs/product/delivery.md#sckrl-317) | Restrict private media access | Todo | — |

@@ -487,7 +487,7 @@ SS-12 · §6 · Scan · Related SCKRL-303, SCKRL-310
 Owner direction 2026-12-19 · Related SCKRL-327, SCKRL-224, SCKRL-321, SCKRL-323
 
 - **Claude** — Fix the misses from the 921 real-receipt run (`receipt-aliases.ts`): the main noun decides (Kefirdrink → dairy), BILLA and HOFER prefixes and truncated words. Add an Open Food Facts brand-to-category list. It is ODbL, needs attribution, and the Council confirms licence use before shipping. Suggestions only: the user confirms every category. Learning from corrections stays with SCKRL-224.
-- **Codex** — Rerun the measurement on a fresh holdout of the owner's receipts, including LIDL, that was not used for tuning. Apply the 921 gates: precision ≥ 85%, coverage ≥ 45%, no auto-accept below 0.85. Evidence — Measurement report without private receipt text.
+- **Codex** — Rerun the measurement on a fresh holdout of the owner's receipts, including LIDL, that was not used for tuning. Apply the 921 verdict table, excluding exact matches ([resume note](../agents/sckrl-921-resume-2026-11-05.md)). GO needs precision ≥ 90%, coverage ≥ 60%, auto-accept at 0.85 with precision ≥ 95%, and every chain ≥ 40% coverage. Suggest-only is 85–90% precision or 45–60% coverage. Below 85% precision or 45% coverage is NO-GO. Evidence — Measurement report without private receipt text.
 - **Your check** — Scan a new receipt, read the suggested categories and correct one.
 
 ### SCKRL-328
