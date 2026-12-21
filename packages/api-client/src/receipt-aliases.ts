@@ -118,6 +118,13 @@ const abbreviations: Readonly<Record<string, string>> = {
 // HOFER "ESL" for extended-shelf-life dairy). They carry no product meaning.
 const leadingChainCodes = /^(?:(?:ic|srd|wq|esl)\s+)+/;
 
+// SCKRL-954 R3: fruit aliases of the produce seed. Every fruit is also a flavour word, so
+// "Birnen Joghurt" is yoghurt and "XYZ Birnen" goes to review, while exact "Birnen" stays produce.
+const fruitSeed =
+  'aepfel|apfel|bananen|banane|birnen|orangen|mandarinen|zitronen|limetten|trauben|weintrauben|' +
+  'erdbeeren|heidelbeeren|himbeeren|kiwi|ananas|mango|melone|wassermelone|nektarinen|pfirsiche|' +
+  'marillen|zwetschken|kirschen';
+
 // SCKRL-954: flavour and seasoning words. On receipts they usually follow the product
 // ("Joghurt Erdbeer", "Chips Paprika"), so they only decide the category when nothing else does.
 const flavourTokens = new Set([
@@ -168,20 +175,25 @@ const flavourTokens = new Set([
   'fenchel',
   'lavendel',
   // Irregular plurals that suffix stripping cannot reach.
-  'aepfel',
   'nuesse',
+  ...fruitSeed.split('|'),
 ]);
 
-// SCKRL-954 R2: flavour words also appear inflected ("Erdbeeren", "Orangen", "Pfirsiche").
+// SCKRL-954 R2/R3: flavour words also appear inflected, both as plurals of a listed stem
+// ("Orangen", "Pfirsiche") and as singulars or stems of a listed plural ("Birne", "Erdbeer").
 export function isFlavourToken(token: string): boolean {
   if (flavourTokens.has(token)) {
     return true;
   }
-  return ['en', 'n', 'e', 's'].some(
+  const stripped = ['en', 'n', 'e', 's'].some(
     (suffix) =>
       token.length > suffix.length + 3 &&
       token.endsWith(suffix) &&
       flavourTokens.has(token.slice(0, -suffix.length)),
+  );
+  return (
+    stripped ||
+    (token.length >= 4 && ['n', 'en'].some((suffix) => flavourTokens.has(token + suffix)))
   );
 }
 
@@ -193,12 +205,17 @@ const processedMarkers = new Set(['gehackt', 'gehackte', 'geschaelt', 'geschaelt
 const tomatoAliases = new Set(['paradeiser', 'tomaten', 'cherrytomaten', 'rispenparadeiser']);
 const freshMarkers = new Set(['frisch', 'frische', 'frischer', 'fresh']);
 
+// SCKRL-954 R3: products that also name a flavour. Alone they are the product ("Schokolade");
+// next to another product word they lose to it ("Schoko Pudding", "Kakao Kekse").
+const flavourLikeProducts = new Set(['schokolade', 'kakao']);
+
 // SCKRL-954 R2: brands sold only frozen in Austria act like a "TK" marker.
 const frozenBrands = new Set(['iglo']);
 
-// SCKRL-954 R2: a compound head only counts at mid confidence when its modifier is a known word.
-// Modifiers that name a confection material ("Schokobananen", "Marzipankartoffel") describe a
-// sweet shaped like the head, so the line becomes a snack suggestion for review instead.
+// SCKRL-954 R2/R3: a compound head only counts at mid confidence when its modifier is a known word.
+// A confection material in front of a fruit or vegetable ("Schokobananen", "Marzipankartoffel")
+// describes a sweet shaped like the head, so the line becomes a snack suggestion for review. In
+// front of any other product ("Schokojoghurt", "Karamellkaffee") it is only a flavour.
 const confectionModifiers = new Set([
   'schoko',
   'schokoladen',
@@ -400,9 +417,8 @@ export const austrianAliasSeed: readonly SeedEntry[] = [
   ),
   ...c(
     'produce',
-    'aepfel|apfel|bananen|banane|birnen|orangen|mandarinen|zitronen|limetten|trauben|weintrauben|erdbeeren|' +
-      'heidelbeeren|himbeeren|kiwi|ananas|mango|avocado|melone|wassermelone|nektarinen|pfirsiche|marillen|' +
-      'zwetschken|kirschen|paradeiser|tomaten|cherrytomaten|rispenparadeiser|gurke|gurken|salat|eisbergsalat|' +
+    `${fruitSeed}|avocado|` +
+      'paradeiser|tomaten|cherrytomaten|rispenparadeiser|gurke|gurken|salat|eisbergsalat|' +
       'vogerlsalat|rucola|blattsalat|kopfsalat|zwiebel|zwiebeln|rote zwiebel|knoblauch|karotten|karotte|' +
       'erdaepfel|kartoffel|speiseerdaepfel|paprika|zucchini|melanzani|brokkoli|karfiol|kohlrabi|lauch|porree|' +
       'jungzwiebel|sellerie|spinat|kohl|weisskraut|rotkraut|champignons|pilze|ingwer|kraeuter|petersilie|' +
@@ -514,8 +530,9 @@ export function trigramSimilarity(a: string, b: string): number {
 export const fuzzyThreshold = 0.55;
 
 // Single-word aliases, longest first, for compound-head lookup ("mehrkornbroetchen" -> "broetchen").
+// Three-letter heads ("tee", "eis") count only after a known modifier ("Kraeutertee").
 const compoundHeads = [...seedIndex.keys()]
-  .filter((alias) => !alias.includes(' ') && alias.length >= 4)
+  .filter((alias) => !alias.includes(' ') && alias.length >= 3)
   .sort((a, b) => b.length - a.length);
 
 type CompoundHead = {
@@ -525,28 +542,31 @@ type CompoundHead = {
 
 function compoundHead(token: string): CompoundHead | null {
   // The remaining prefix must be a real word part (>= 3 letters), so "preis" never yields "reis".
-  const head = compoundHeads.find(
-    (alias) => token.length >= alias.length + 3 && token.endsWith(alias),
-  );
-  if (!head) {
-    return null;
+  for (const head of compoundHeads) {
+    if (token.length < head.length + 3 || !token.endsWith(head)) {
+      continue;
+    }
+    const modifier = compoundModifier(token.slice(0, -head.length), head);
+    if (head.length >= 4 || modifier === 'known') {
+      return { head, modifier };
+    }
   }
+  return null;
+}
+
+function compoundModifier(prefix: string, head: string): CompoundHead['modifier'] {
   // Allow a German linking "s"/"n"/"en" between modifier and head ("Schokoladenbananen").
-  const prefix = token.slice(0, -head.length);
   const stems = [prefix, prefix.replace(/(?:en|n|s)$/, '')];
+  const confection = stems.some((stem) => confectionModifiers.has(stem));
+  if (confection && seedIndex.get(head) === 'produce') {
+    return 'confection';
+  }
   const known = (stem: string) =>
     compoundModifiers.has(stem) ||
     seedIndex.has(stem) ||
     abbreviations[stem] !== undefined ||
     isFlavourToken(stem);
-  return {
-    head,
-    modifier: stems.some((stem) => confectionModifiers.has(stem))
-      ? 'confection'
-      : stems.some(known)
-        ? 'known'
-        : 'unknown',
-  };
+  return confection || stems.some(known) ? 'known' : 'unknown';
 }
 
 const brandIndex = new Map(
@@ -583,13 +603,33 @@ function applyCategoryOverrides(match: AliasMatch, tokens: readonly string[]): A
   if (tokens.some((token) => token === 'tiefkuehl' || frozenBrands.has(token))) {
     return { ...match, categoryId: 'frozen' };
   }
-  if (chocolate) {
+  // Chocolate wins over milk words ("Milch Schoko" is milk chocolate) and over weak evidence, but a
+  // chocolate-flavoured product keeps its own category ("Schoko Pudding", "Schoko Croissant").
+  if (chocolate && (match.alias?.endsWith('milch') || !isExplicit(match))) {
     return { ...match, categoryId: 'snacks' };
+  }
+  const fresh = tokens.some((token) => freshMarkers.has(token));
+  if (fresh && match.categoryId === 'canned') {
+    // An explicit fresh marker beats a preserved phrase ("Gehackte Tomaten frisch"): suggest the
+    // produce word if there is one, otherwise keep canned but route it to review.
+    const produce = tokens.find((token) => seedIndex.get(token) === 'produce');
+    return produce
+      ? { alias: produce, categoryId: 'produce', method: 'token', score: 0.75 }
+      : { ...match, score: Math.min(match.score, 0.6) };
   }
   if (match.categoryId === 'produce' && isPreserved(match.alias, tokens)) {
     return { ...match, categoryId: 'canned' };
   }
   return match;
+}
+
+// Exact matches, direct non-flavour product words and compounds with a known modifier.
+function isExplicit(match: AliasMatch): boolean {
+  return (
+    match.method === 'exact' ||
+    (match.method === 'token' && match.score >= 0.65) ||
+    (match.method === 'compound' && match.score >= 0.65)
+  );
 }
 
 function isPreserved(alias: string | null, tokens: readonly string[]): boolean {
@@ -710,13 +750,15 @@ function matchBaseAlias(norm: string, tokens: readonly string[]): AliasMatch {
     return { alias: norm, categoryId: exact, method: 'exact', score: 0.9 };
   }
 
-  // Prefer real product words over flavours, then the longest span, then a direct alias over a
-  // compound head, then the earliest position (receipts print the product before its variety).
+  // Prefer real product words over flavours, then the longest span, then any product word over a
+  // flavour-like product ("Schoko Pudding" is pudding), then a direct alias over a compound head,
+  // then the earliest position (receipts print the product before its variety).
   const candidates = collectCandidates(tokens);
   const product = candidates.filter((candidate) => !candidate.flavourOnly);
   const [best] = (product.length > 0 ? product : candidates).sort(
     (a, b) =>
       b.size - a.size ||
+      Number(flavourLikeProducts.has(a.alias)) - Number(flavourLikeProducts.has(b.alias)) ||
       Number(a.method === 'compound') - Number(b.method === 'compound') ||
       a.start - b.start,
   );

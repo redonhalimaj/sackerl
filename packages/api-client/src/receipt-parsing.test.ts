@@ -238,6 +238,36 @@ describe('SCKRL-921 Austrian receipt alias spike (synthetic fixtures)', () => {
     expect(matchReceiptAlias(raw)).toMatchObject({ categoryId, method, score });
   });
 
+  // SCKRL-954 R3: Codex R2 findings Q2a, Q3a, Q4a, synthetic probes only.
+  it.each([
+    // Q2a: an explicit fresh marker beats a preserved seed phrase.
+    ['Gehackte Tomaten frisch 1,99', 'produce', 'token', 0.75],
+    ['Frische gehackte Tomaten 1,99', 'produce', 'token', 0.75],
+    ['Paradeiser passiert frisch 1,99', 'produce', 'token', 0.75],
+    ['Gehackte Tomaten 400g 0,99', 'canned', 'exact', 0.9],
+    ['Mais frisch 1,99', 'canned', 'token', 0.6],
+    // Q3a: a confection modifier is only a flavour in front of a non-produce head.
+    ['Schokopudding 1,99', 'dairy', 'compound', 0.7],
+    ['Schokojoghurt 1,99', 'dairy', 'compound', 0.7],
+    ['Karamelljoghurt 1,99', 'dairy', 'compound', 0.7],
+    ['Schokohaferdrink 1,99', 'dairy', 'compound', 0.7],
+    ['Schokocroissant 1,99', 'bakery', 'compound', 0.7],
+    ['Karamellkaffee 1,99', 'drinks', 'compound', 0.7],
+    ['Schoko Pudding 1,99', 'dairy', 'token', 0.75],
+    ['Schoko Banane 1,99', 'snacks', 'token', 0.75],
+    ['Schokolade 1,99', 'snacks', 'exact', 0.9],
+    // Q4a: every seed fruit is a flavour word; exact fruit lines stay produce.
+    ['Birnen Joghurt 1,99', 'dairy', 'token', 0.75],
+    ['Birne Joghurt 1,99', 'dairy', 'token', 0.75],
+    ['XYZ Birnen 1,99', 'produce', 'token', 0.55],
+    ['XYZ Trauben 1,99', 'produce', 'token', 0.55],
+    ['Birnen 1,99', 'produce', 'exact', 0.9],
+    // Three-letter heads count only after a known modifier.
+    ['Ricola Kraeutertee 1,99', 'drinks', 'compound', 0.7],
+  ] as const)('SCKRL-954 R3 matches %s', (raw, categoryId, method, score) => {
+    expect(matchReceiptAlias(raw)).toMatchObject({ categoryId, method, score });
+  });
+
   it.each([
     ['erdbeeren', true],
     ['orangen', true],
