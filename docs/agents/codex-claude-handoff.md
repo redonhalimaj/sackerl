@@ -1001,7 +1001,8 @@ Writer released by Codex.
 - **Resume checklist (next session, once receipts exist):**
   1. **Owner:** places 10–15 new receipts in `.local/receipt-corpus/holdout/`:
      - at least 3 LIDL, plus some BILLA and HOFER;
-     - bought after 2026-12-05, and none of the three eBon PDFs or the photos already used;
+     - any date, as long as the receipt was never used for tuning: not the three eBon PDFs and
+       not the three photos in `photos/`;
      - jö eBons, Lidl Plus receipts, photos or other people's receipts all count;
      - with card digits, the jö member number and the cashier name removed.
   2. **Claude:** transcribes the item lines into `.local/receipt-corpus/holdout/labels.jsonl`, using
@@ -1015,6 +1016,10 @@ Writer released by Codex.
      Council clarification. The Open Food Facts licence is separate and does not block the verdict.
   5. **Then:** an owner or Council verdict (GO, suggest-only or NO-GO), and only then integration
      into `dev`.
+- **Progress (2026-12-22):** 3 LIDL Lidl Plus receipts (2025-06-20, 2025-07-26, 2025-08-20) are
+  saved in `holdout/photos/`. 42 product lines are transcribed into `holdout/labels.jsonl` with
+  Claude-proposed labels. The LIDL minimum is met. Still needed: about 7–12 more receipts,
+  including BILLA and HOFER. The measurement has not been run, and runs once, on the complete set.
 - **Meanwhile:** the rest of Stage 1 continues. The matcher is not connected to the app, so nothing
   waits on this ticket.
 
